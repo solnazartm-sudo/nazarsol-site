@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" fill="none">
+  <defs>
+    <radialGradient id="bg" cx="0" cy="0" r="1" gradientTransform="matrix(70 0 0 70 80 80)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#2AD0DB" stop-opacity=".2"/>
+      <stop offset=".65" stop-color="#15336A" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#07101F" stop-opacity=".05"/>
+    </radialGradient>
+    <linearGradient id="metal" x1="28" y1="38" x2="132" y2="122" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#79F1F3"/>
+      <stop offset=".45" stop-color="#1E78C9"/>
+      <stop offset=".75" stop-color="#7A3EAA"/>
+      <stop offset="1" stop-color="#E5CF7A"/>
+    </linearGradient>
+  </defs>
+  <circle cx="80" cy="80" r="74" fill="url(#bg)" stroke="#62DDE8" stroke-opacity=".55" stroke-width="2"/>
+  <circle cx="80" cy="80" r="65" stroke="#69DCE8" stroke-opacity=".38" stroke-width="2" stroke-dasharray="2 5"/>
+  <path d="M20 80C36 48 57 34 80 34C103 34 124 48 140 80C124 112 103 126 80 126C57 126 36 112 20 80Z" fill="#09152D" stroke="url(#metal)" stroke-width="5"/>
+  <path d="M29 80C43 57 60 45 80 45C100 45 117 57 131 80C117 103 100 115 80 115C60 115 43 103 29 80Z" fill="#133C75" stroke="#7AE7EE" stroke-width="2"/>
+  <ellipse cx="80" cy="80" rx="31" ry="36" fill="#1B79B9" stroke="#65DDE9" stroke-width="3"/>
+  <ellipse cx="80" cy="80" rx="20" ry="25" fill="#E3C66D" stroke="#FFF0A4" stroke-width="4"/>
+  <ellipse cx="80" cy="80" rx="10" ry="14" fill="#050914"/>
+  <ellipse cx="76" cy="73" rx="4" ry="3" fill="#FFFFFF" opacity=".9" transform="rotate(-35 76 73)"/>
+  <circle cx="80" cy="10" r="3" fill="#E8C86F"/>
+  <circle cx="150" cy="80" r="3" fill="#62DDE8"/>
+  <circle cx="80" cy="150" r="3" fill="#E8C86F"/>
+  <circle cx="10" cy="80" r="3" fill="#62DDE8"/>
+</svg>
