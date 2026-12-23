@@ -192,7 +192,12 @@
       min-height: 460px;
       place-items: center;
       isolation: isolate;
+      perspective: 900px;
+      cursor: grab;
+      touch-action: pan-y;
+      user-select: none;
     }
+    .coin-stage:active { cursor: grabbing; }
     .coin-stage::before {
       position: absolute;
       z-index: -1;
@@ -203,14 +208,55 @@
       filter: blur(26px);
       content: "";
     }
+    .coin-stage::after {
+      position: absolute;
+      z-index: -1;
+      width: min(78%, 430px);
+      aspect-ratio: 1;
+      border: 1px solid rgba(103, 220, 232, .13);
+      border-radius: 50%;
+      box-shadow: 0 0 0 22px rgba(173, 145, 237, .018), 0 0 0 46px rgba(103, 220, 232, .012);
+      content: "";
+      transform: rotateX(68deg);
+      animation: orbit-breathe 5s ease-in-out infinite;
+    }
+    @keyframes orbit-breathe {
+      50% { opacity: .65; transform: rotateX(68deg) scale(.94); }
+    }
     .coin-art {
       width: min(490px, 100%);
       height: auto;
       overflow: visible;
       filter: drop-shadow(0 26px 38px rgba(0, 0, 0, .4));
-      animation: coin-float 7s ease-in-out infinite;
+      transform: rotateX(var(--coin-x, 0deg)) rotateY(var(--coin-y, 0deg)) translateY(var(--coin-lift, 0px));
+      transform-style: preserve-3d;
+      transition: transform .12s ease-out, filter .25s ease;
+      will-change: transform;
     }
-    @keyframes coin-float { 50% { transform: translateY(-9px) rotate(.6deg); } }
+    .coin-stage.is-dragging .coin-art { transition: none; filter: drop-shadow(0 34px 48px rgba(0, 0, 0, .48)) brightness(1.05); }
+    .drag-hint {
+      position: absolute;
+      left: 50%;
+      bottom: 1%;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transform: translateX(-50%);
+      color: #9298ad;
+      font-size: .67rem;
+      font-weight: 800;
+      letter-spacing: .11em;
+      text-transform: uppercase;
+      pointer-events: none;
+    }
+    .drag-hint::before,
+    .drag-hint::after {
+      width: 22px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--cyan));
+      content: "";
+    }
+    .drag-hint::after { transform: rotate(180deg); }
     .hero-caption { position: absolute; right: 3%; bottom: 4%; padding: 10px 14px; border: 1px solid var(--line); border-radius: 10px; color: #d4d3e2; background: rgba(12, 16, 29, .76); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; backdrop-filter: blur(10px); }
     .hero-caption strong { color: var(--cyan); }
 
@@ -425,9 +471,10 @@
         </div>
       </div>
 
-      <div class="coin-stage">
+      <div class="coin-stage" role="img" tabindex="0" aria-label="Interactive NAZARSOL coin. Drag or use left and right arrow keys to rotate.">
         <img class="coin-art" src="assets/nazarsol-coin.svg" alt="NAZARSOL coin emblem with a cybernetic Nazar eye">
         <span class="hero-caption"><strong>NAZAR</strong> / Solana token</span>
+        <span class="drag-hint" aria-hidden="true">Drag to rotate</span>
       </div>
     </section>
 
@@ -537,6 +584,59 @@
       }, 2200);
     }
     copyButton.addEventListener("click", copyAddress);
+
+    const coinStage = document.querySelector(".coin-stage");
+    const coinArt = document.querySelector(".coin-art");
+    let dragging = false;
+    let rotationX = 0;
+    let rotationY = 0;
+    let startX = 0;
+    let startY = 0;
+    let startRotationX = 0;
+    let startRotationY = 0;
+
+    function updateCoin() {
+      coinArt.style.setProperty("--coin-x", `${rotationX.toFixed(2)}deg`);
+      coinArt.style.setProperty("--coin-y", `${rotationY.toFixed(2)}deg`);
+    }
+
+    coinStage.addEventListener("pointerdown", (event) => {
+      if (reducedMotion.matches) return;
+      dragging = true;
+      startX = event.clientX;
+      startY = event.clientY;
+      startRotationX = rotationX;
+      startRotationY = rotationY;
+      coinStage.classList.add("is-dragging");
+      coinStage.setPointerCapture(event.pointerId);
+    });
+
+    coinStage.addEventListener("pointermove", (event) => {
+      if (!dragging) return;
+      const deltaX = event.clientX - startX;
+      const deltaY = event.clientY - startY;
+      rotationY = Math.max(-28, Math.min(28, startRotationY + deltaX * 0.15));
+      rotationX = Math.max(-18, Math.min(18, startRotationX - deltaY * 0.12));
+      updateCoin();
+    });
+
+    function endCoinDrag(event) {
+      if (!dragging) return;
+      dragging = false;
+      coinStage.classList.remove("is-dragging");
+      if (event && coinStage.hasPointerCapture(event.pointerId)) coinStage.releasePointerCapture(event.pointerId);
+    }
+    coinStage.addEventListener("pointerup", endCoinDrag);
+    coinStage.addEventListener("pointercancel", endCoinDrag);
+    coinStage.addEventListener("keydown", (event) => {
+      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight" && event.key !== "ArrowUp" && event.key !== "ArrowDown") return;
+      event.preventDefault();
+      if (event.key === "ArrowLeft") rotationY = Math.max(-28, rotationY - 4);
+      if (event.key === "ArrowRight") rotationY = Math.min(28, rotationY + 4);
+      if (event.key === "ArrowUp") rotationX = Math.max(-18, rotationX - 3);
+      if (event.key === "ArrowDown") rotationX = Math.min(18, rotationX + 3);
+      updateCoin();
+    });
 
     const canvas = document.querySelector("#particles");
     const context = canvas.getContext("2d");
