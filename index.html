@@ -208,25 +208,41 @@
       filter: blur(26px);
       content: "";
     }
-    .coin-stage::after {
+    .orbital-ring {
       position: absolute;
-      z-index: -1;
-      width: min(78%, 430px);
+      z-index: 0;
+      width: min(84%, 470px);
       aspect-ratio: 1;
-      border: 1px solid rgba(103, 220, 232, .13);
       border-radius: 50%;
-      box-shadow: 0 0 0 22px rgba(173, 145, 237, .018), 0 0 0 46px rgba(103, 220, 232, .012);
-      content: "";
-      transform: rotateX(68deg);
-      animation: orbit-breathe 5s ease-in-out infinite;
+      border: 1px solid rgba(103, 220, 232, .19);
+      box-shadow:
+        inset 0 0 18px rgba(103, 220, 232, .035),
+        0 0 0 14px rgba(173, 145, 237, .018),
+        0 0 0 30px rgba(103, 220, 232, .012);
+      pointer-events: none;
+      animation: ring-spin 36s linear infinite;
     }
-    @keyframes orbit-breathe {
-      50% { opacity: .65; transform: rotateX(68deg) scale(.94); }
+    .orbital-ring::before,
+    .orbital-ring::after {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border: 1px solid rgba(218, 235, 255, .8);
+      border-radius: 50%;
+      background: #10172d;
+      box-shadow: 0 0 14px rgba(103, 220, 232, .75);
+      content: "";
+    }
+    .orbital-ring::before { top: 8%; left: 23%; }
+    .orbital-ring::after { right: 8%; bottom: 23%; }
+    @keyframes ring-spin {
+      to { transform: rotate(360deg); }
     }
     .coin-art {
       width: min(490px, 100%);
       height: auto;
       overflow: visible;
+      z-index: 1;
       filter: drop-shadow(0 26px 38px rgba(0, 0, 0, .4));
       transform: rotateX(var(--coin-x, 0deg)) rotateY(var(--coin-y, 0deg)) translateY(var(--coin-lift, 0px));
       transform-style: preserve-3d;
@@ -430,6 +446,7 @@
         transition-duration: .01ms !important;
       }
       .coin-art { animation: none; }
+      .orbital-ring { animation: none; }
     }
   </style>
 </head>
@@ -472,6 +489,7 @@
       </div>
 
       <div class="coin-stage" role="img" tabindex="0" aria-label="Interactive NAZARSOL coin. Drag or use left and right arrow keys to rotate.">
+        <div class="orbital-ring" aria-hidden="true"></div>
         <img class="coin-art" src="assets/nazarsol-coin.svg" alt="NAZARSOL coin emblem with a cybernetic Nazar eye">
         <span class="hero-caption"><strong>NAZAR</strong> / Solana token</span>
         <span class="drag-hint" aria-hidden="true">Drag to rotate</span>
@@ -513,21 +531,34 @@
     <section class="lore" id="story" aria-labelledby="lore-title">
       <svg class="lore-icon" viewBox="0 0 80 80" aria-hidden="true">
         <defs>
-          <radialGradient id="loreAura" cx="50%" cy="45%" r="60%"><stop stop-color="#176bd2" stop-opacity=".55"/><stop offset="1" stop-color="#081a36" stop-opacity=".12"/></radialGradient>
-          <linearGradient id="loreIris" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#6cecff"/><stop offset=".55" stop-color="#2472d7"/><stop offset="1" stop-color="#12336d"/></linearGradient>
+          <radialGradient id="loreAura" cx="50%" cy="45%" r="60%">
+            <stop stop-color="#176bd2" stop-opacity=".55"/>
+            <stop offset="1" stop-color="#081a36" stop-opacity=".12"/>
+          </radialGradient>
+          <linearGradient id="loreIris" x1="0" y1="0" x2="1" y2="1">
+            <stop stop-color="#61daf3"/>
+            <stop offset=".45" stop-color="#1f74ce"/>
+            <stop offset=".72" stop-color="#5b2e9c"/>
+            <stop offset="1" stop-color="#101943"/>
+          </linearGradient>
+          <linearGradient id="loreGold" x1="0" y1="0" x2="1" y2="1">
+            <stop stop-color="#fff1a4"/>
+            <stop offset=".55" stop-color="#e1b744"/>
+            <stop offset="1" stop-color="#9d741f"/>
+          </linearGradient>
         </defs>
-        <circle cx="40" cy="40" r="37" fill="url(#loreAura)" stroke="#3be6ff" stroke-opacity=".8" stroke-width="1.5"/>
-        <circle cx="40" cy="40" r="31" fill="none" stroke="#53dfff" stroke-opacity=".62" stroke-width="1" stroke-dasharray="2 4"/>
-        <path d="M40 5v8m0 54v8M5 40h8m54 0h8" stroke="#ffd466" stroke-width="2" stroke-linecap="round" opacity=".85"/>
-        <circle cx="40" cy="40" r="24" fill="#0a2046" stroke="#ffd466" stroke-width="1.5"/>
-        <path d="M17 40Q40 18 63 40 40 62 17 40Z" fill="url(#loreIris)" stroke="#81efff" stroke-width="1.5"/>
-        <circle cx="40" cy="40" r="10" fill="#ffd466"/>
-        <circle cx="40" cy="40" r="5" fill="#061224"/>
-        <circle cx="37" cy="37" r="2.2" fill="#fff" opacity=".9"/>
-        <circle cx="40" cy="9" r="2" fill="#ffd466"/>
-        <circle cx="71" cy="40" r="2" fill="#48e5ff"/>
-        <circle cx="40" cy="71" r="2" fill="#ffd466"/>
-        <circle cx="9" cy="40" r="2" fill="#48e5ff"/>
+        <circle cx="40" cy="40" r="37" fill="url(#loreAura)" stroke="#69def0" stroke-opacity=".82" stroke-width="1.5"/>
+        <circle cx="40" cy="40" r="31" fill="none" stroke="#72e6ed" stroke-opacity=".58" stroke-width="1" stroke-dasharray="2 4"/>
+        <path d="M40 5v7m0 56v7M5 40h7m56 0h7" stroke="url(#loreGold)" stroke-width="1.7" stroke-linecap="round"/>
+        <path d="M13 40C20 25 29 17 40 17C51 17 60 25 67 40C60 55 51 63 40 63C29 63 20 55 13 40Z" fill="#09172f" stroke="url(#loreGold)" stroke-width="2"/>
+        <path d="M17 40C23 29 31 23 40 23C49 23 57 29 63 40C57 51 49 57 40 57C31 57 23 51 17 40Z" fill="url(#loreIris)" stroke="#8cebf3" stroke-width="1.2"/>
+        <ellipse cx="40" cy="40" rx="12" ry="15" fill="#091b44" stroke="url(#loreGold)" stroke-width="2"/>
+        <ellipse cx="40" cy="40" rx="7.5" ry="10" fill="#050914"/>
+        <ellipse cx="37" cy="36" rx="2.4" ry="1.7" fill="#fff" opacity=".9" transform="rotate(-35 37 36)"/>
+        <circle cx="40" cy="9" r="1.8" fill="#ffd466"/>
+        <circle cx="71" cy="40" r="1.8" fill="#48e5ff"/>
+        <circle cx="40" cy="71" r="1.8" fill="#ffd466"/>
+        <circle cx="9" cy="40" r="1.8" fill="#48e5ff"/>
       </svg>
       <div>
         <span class="section-kicker">The story behind the symbol</span>
@@ -594,10 +625,26 @@
     let startY = 0;
     let startRotationX = 0;
     let startRotationY = 0;
+    let lastMoveTime = 0;
+    let lastMoveX = 0;
+    let momentumY = 0;
+    let inertiaFrame = 0;
 
     function updateCoin() {
       coinArt.style.setProperty("--coin-x", `${rotationX.toFixed(2)}deg`);
       coinArt.style.setProperty("--coin-y", `${rotationY.toFixed(2)}deg`);
+    }
+
+    function normalizeRotation(value) {
+      return ((value % 360) + 360) % 360;
+    }
+
+    function releaseInertia() {
+      if (reducedMotion.matches || Math.abs(momentumY) < 0.02) return;
+      rotationY = normalizeRotation(rotationY + momentumY);
+      momentumY *= 0.94;
+      updateCoin();
+      inertiaFrame = requestAnimationFrame(releaseInertia);
     }
 
     coinStage.addEventListener("pointerdown", (event) => {
@@ -607,6 +654,10 @@
       startY = event.clientY;
       startRotationX = rotationX;
       startRotationY = rotationY;
+      lastMoveTime = performance.now();
+      lastMoveX = event.clientX;
+      momentumY = 0;
+      cancelAnimationFrame(inertiaFrame);
       coinStage.classList.add("is-dragging");
       coinStage.setPointerCapture(event.pointerId);
     });
@@ -615,8 +666,13 @@
       if (!dragging) return;
       const deltaX = event.clientX - startX;
       const deltaY = event.clientY - startY;
-      rotationY = Math.max(-28, Math.min(28, startRotationY + deltaX * 0.15));
-      rotationX = Math.max(-18, Math.min(18, startRotationX - deltaY * 0.12));
+      const now = performance.now();
+      const elapsed = Math.max(8, now - lastMoveTime);
+      rotationY = normalizeRotation(startRotationY + deltaX * 0.6);
+      rotationX = Math.max(-22, Math.min(22, startRotationX - deltaY * 0.18));
+      momentumY = ((event.clientX - lastMoveX) / elapsed) * 0.9;
+      lastMoveTime = now;
+      lastMoveX = event.clientX;
       updateCoin();
     });
 
@@ -625,16 +681,17 @@
       dragging = false;
       coinStage.classList.remove("is-dragging");
       if (event && coinStage.hasPointerCapture(event.pointerId)) coinStage.releasePointerCapture(event.pointerId);
+      releaseInertia();
     }
     coinStage.addEventListener("pointerup", endCoinDrag);
     coinStage.addEventListener("pointercancel", endCoinDrag);
     coinStage.addEventListener("keydown", (event) => {
       if (event.key !== "ArrowLeft" && event.key !== "ArrowRight" && event.key !== "ArrowUp" && event.key !== "ArrowDown") return;
       event.preventDefault();
-      if (event.key === "ArrowLeft") rotationY = Math.max(-28, rotationY - 4);
-      if (event.key === "ArrowRight") rotationY = Math.min(28, rotationY + 4);
-      if (event.key === "ArrowUp") rotationX = Math.max(-18, rotationX - 3);
-      if (event.key === "ArrowDown") rotationX = Math.min(18, rotationX + 3);
+      if (event.key === "ArrowLeft") rotationY = normalizeRotation(rotationY - 8);
+      if (event.key === "ArrowRight") rotationY = normalizeRotation(rotationY + 8);
+      if (event.key === "ArrowUp") rotationX = Math.max(-22, rotationX - 4);
+      if (event.key === "ArrowDown") rotationX = Math.min(22, rotationX + 4);
       updateCoin();
     });
 
