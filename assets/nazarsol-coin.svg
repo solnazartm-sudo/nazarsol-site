@@ -59,6 +59,8 @@
   </defs>
 
   <g filter="url(#coinShadow)">
+    <circle cx="326" cy="326" r="286" fill="#070B17" stroke="#202941" stroke-width="15"/>
+    <circle cx="323" cy="323" r="289" fill="#090F20" stroke="url(#rim)" stroke-opacity=".62" stroke-width="10"/>
     <circle cx="320" cy="320" r="286" fill="#080D1D" stroke="url(#rim)" stroke-width="18"/>
     <circle cx="320" cy="320" r="301" fill="none" stroke="url(#rim)" stroke-width="9" stroke-dasharray="2 4"/>
     <circle cx="320" cy="320" r="294" fill="none" stroke="#080D1D" stroke-opacity=".82" stroke-width="6" stroke-dasharray="3 5"/>
@@ -116,11 +118,15 @@
       <path d="M158 320C202 281 255 263 320 263C385 263 438 281 482 320" stroke="#F7F0C7" stroke-opacity=".34" stroke-width="3"/>
     </g>
 
-    <g fill="url(#gold)" stroke="#FFF0B0" stroke-opacity=".45" stroke-width="2">
-      <circle cx="320" cy="320" r="150" fill="none"/>
-      <circle cx="320" cy="320" r="139" fill="none" stroke="#61DAE4" stroke-opacity=".5"/>
+    <g fill="none">
+      <circle cx="320" cy="320" r="174" stroke="#050919" stroke-width="20"/>
+      <circle cx="320" cy="320" r="174" stroke="url(#gold)" stroke-width="8"/>
+      <circle cx="320" cy="320" r="164" stroke="#61DAE4" stroke-opacity=".8" stroke-width="3"/>
+      <circle cx="320" cy="320" r="155" stroke="#D8C8F6" stroke-opacity=".48" stroke-width="2"/>
+      <circle cx="320" cy="320" r="150" stroke="url(#gold)" stroke-width="7"/>
+      <circle cx="320" cy="320" r="139" stroke="#61DAE4" stroke-opacity=".58" stroke-width="3"/>
     </g>
 
-    <circle cx="320" cy="320" r="190" stroke="#D4C3F1" stroke-opacity=".17" stroke-width="2" stroke-dasharray="2 10"/>
+    <circle cx="320" cy="320" r="190" stroke="#D4C3F1" stroke-opacity=".12" stroke-width="2" stroke-dasharray="2 10"/>
   </g>
 </svg>
