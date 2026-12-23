@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" fill="none">
+  <defs>
+    <linearGradient id="edge" x1="86" y1="106" x2="564" y2="538" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#D8C8F6"/>
+      <stop offset=".28" stop-color="#645D83"/>
+      <stop offset=".58" stop-color="#69CED8"/>
+      <stop offset=".82" stop-color="#5E567E"/>
+      <stop offset="1" stop-color="#C5B7E9"/>
+    </linearGradient>
+    <linearGradient id="face" x1="130" y1="91" x2="520" y2="549" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#37314F"/>
+      <stop offset=".48" stop-color="#171D36"/>
+      <stop offset="1" stop-color="#312B49"/>
+    </linearGradient>
+    <linearGradient id="silver" x1="162" y1="144" x2="481" y2="494" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E7DDFB"/>
+      <stop offset=".3" stop-color="#978CB8"/>
+      <stop offset=".58" stop-color="#6AD6DD"/>
+      <stop offset=".8" stop-color="#8077A0"/>
+      <stop offset="1" stop-color="#D8C8F6"/>
+    </linearGradient>
+    <linearGradient id="eyeRing" x1="228" y1="237" x2="424" y2="417" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F0DB96"/>
+      <stop offset=".22" stop-color="#617AF6"/>
+      <stop offset=".55" stop-color="#292885"/>
+      <stop offset=".82" stop-color="#2DBFD5"/>
+      <stop offset="1" stop-color="#F3D990"/>
+    </linearGradient>
+    <radialGradient id="iris" cx="0" cy="0" r="1" gradientTransform="matrix(1 132 -132 1 320 319)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#91F6F1"/>
+      <stop offset=".35" stop-color="#35B8D1"/>
+      <stop offset=".72" stop-color="#1653B7"/>
+      <stop offset="1" stop-color="#171846"/>
+    </radialGradient>
+    <radialGradient id="pupil" cx="0" cy="0" r="1" gradientTransform="matrix(54 54 -54 54 300 298)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#50627C"/>
+      <stop offset=".3" stop-color="#1D243C"/>
+      <stop offset="1" stop-color="#070B17"/>
+    </radialGradient>
+    <filter id="shadow" x="30" y="34" width="580" height="580" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+      <feGaussianBlur in="BackgroundImageFix" stdDeviation="10"/>
+      <feComposite in2="SourceAlpha" operator="in" result="effect1_backgroundBlur"/>
+      <feColorMatrix in="SourceAlpha" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+      <feOffset dy="9"/>
+      <feGaussianBlur stdDeviation="13"/>
+      <feComposite in2="hardAlpha" operator="out"/>
+      <feColorMatrix values="0 0 0 0 0.01 0 0 0 0 0.02 0 0 0 0 0.07 0 0 0 0.58 0"/>
+      <feBlend in2="effect1_backgroundBlur" result="effect2_dropShadow"/>
+      <feBlend in="SourceGraphic" in2="effect2_dropShadow" result="shape"/>
+    </filter>
+    <path id="topText" d="M126 320a194 194 0 0 1 388 0"/>
+    <path id="bottomText" d="M145 320a175 175 0 0 0 350 0"/>
+    <g id="circuit">
+      <path d="M320 123v45m0 0h-43l-23 23v30m66-53h42l20 20v33"/>
+      <path d="M320 155v21m-67 30h-34l-22 22v31m156-53h33l25 25v29"/>
+      <path d="M235 229h-28l-19 19v27m217-46h28l19 19v27"/>
+      <circle cx="320" cy="168" r="4"/>
+      <circle cx="254" cy="221" r="4"/>
+      <circle cx="386" cy="221" r="4"/>
+      <circle cx="188" cy="275" r="4"/>
+      <circle cx="452" cy="275" r="4"/>
+    </g>
+  </defs>
+
+  <g filter="url(#shadow)">
+    <circle cx="320" cy="320" r="287" fill="#12172B" stroke="url(#edge)" stroke-width="14"/>
+    <circle cx="320" cy="320" r="273" fill="url(#face)" stroke="#D3C3F2" stroke-opacity=".42" stroke-width="2"/>
+    <circle cx="320" cy="320" r="260" stroke="url(#edge)" stroke-opacity=".8" stroke-width="4" stroke-dasharray="2 6"/>
+    <circle cx="320" cy="320" r="244" stroke="url(#silver)" stroke-opacity=".7" stroke-width="2"/>
+    <circle cx="320" cy="320" r="228" stroke="#77DDE2" stroke-opacity=".25" stroke-width="1"/>
+
+    <text fill="url(#silver)" font-family="Arial, Helvetica, sans-serif" font-size="39" font-weight="700" letter-spacing="7">
+      <textPath href="#topText" startOffset="50%" text-anchor="middle">NAZARSOL</textPath>
+    </text>
+    <text fill="url(#silver)" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="700" letter-spacing="8">
+      <textPath href="#bottomText" startOffset="50%" text-anchor="middle">$NAZAR</textPath>
+    </text>
+
+    <g stroke="url(#silver)" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" opacity=".8">
+      <use href="#circuit"/>
+      <use href="#circuit" transform="rotate(90 320 320)"/>
+      <use href="#circuit" transform="rotate(180 320 320)"/>
+      <use href="#circuit" transform="rotate(270 320 320)"/>
+    </g>
+    <g fill="#72E6E9">
+      <circle cx="320" cy="168" r="3"/><circle cx="452" cy="275" r="3"/>
+      <circle cx="320" cy="472" r="3"/><circle cx="188" cy="365" r="3"/>
+      <circle cx="239" cy="218" r="2.5"/><circle cx="401" cy="218" r="2.5"/>
+      <circle cx="239" cy="422" r="2.5"/><circle cx="401" cy="422" r="2.5"/>
+    </g>
+
+    <circle cx="320" cy="320" r="137" fill="#10152D" stroke="url(#silver)" stroke-width="4"/>
+    <circle cx="320" cy="320" r="125" fill="url(#eyeRing)" stroke="#F0DB96" stroke-width="5"/>
+    <circle cx="320" cy="320" r="103" fill="#101B54" stroke="#80E8F0" stroke-opacity=".8" stroke-width="3"/>
+    <circle cx="320" cy="320" r="88" fill="url(#iris)" stroke="#B6F6F0" stroke-opacity=".8" stroke-width="3"/>
+    <circle cx="320" cy="320" r="48" fill="#D9C579" stroke="#F5E5AD" stroke-width="5"/>
+    <circle cx="320" cy="320" r="35" fill="url(#pupil)" stroke="#57D8E5" stroke-width="3"/>
+    <ellipse cx="305" cy="303" rx="11" ry="7" fill="#F4FFFF" fill-opacity=".72" transform="rotate(-35 305 303)"/>
+    <circle cx="320" cy="320" r="151" stroke="#D7C6F0" stroke-opacity=".5" stroke-width="2"/>
+    <circle cx="320" cy="320" r="159" stroke="#68DAE5" stroke-opacity=".36" stroke-width="2" stroke-dasharray="2 9"/>
+  </g>
+</svg>
