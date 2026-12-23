@@ -1,0 +1,577 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07111f">
+  <meta name="description" content="NAZARSOL is a community-driven cyberpunk Web3 project on Solana, inspired by the ancient Nazar.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%231454d6' stroke='%234be8ff' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23ffd466'/%3E%3C/svg%3E">
+  <title>NAZARSOL ($NAZAR) — The Cyber Shield on Solana</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #f4f8ff;
+      --muted: #9fb4ca;
+      --night: #07111f;
+      --panel: rgba(10, 27, 45, .78);
+      --cyan: #48e5ff;
+      --cyan-dim: rgba(72, 229, 255, .2);
+      --gold: #ffd66e;
+      --line: rgba(72, 229, 255, .28);
+      --page-width: 1160px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      overflow-x: hidden;
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(ellipse at 76% 35%, rgba(14, 112, 184, .2), transparent 38rem),
+        radial-gradient(ellipse at 12% 8%, rgba(31, 187, 218, .13), transparent 34rem),
+        linear-gradient(145deg, #050b14, #091a2b 56%, #050b14);
+    }
+
+    a { color: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    a:focus-visible, button:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 4px;
+    }
+
+    .grid-bg, #particles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+    }
+    .grid-bg {
+      z-index: 0;
+      opacity: .6;
+      background-image:
+        linear-gradient(rgba(72, 229, 255, .055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(72, 229, 255, .055) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse at 58% 42%, #000 15%, transparent 82%);
+    }
+    #particles { z-index: 1; }
+
+    .page {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: clamp(28px, 5vw, 56px);
+      width: min(var(--page-width), 100%);
+      margin-inline: auto;
+      padding: 26px 28px 32px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      width: fit-content;
+      max-width: 100%;
+      padding: 11px 16px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--panel);
+      box-shadow: 0 0 30px rgba(27, 189, 221, .09);
+      backdrop-filter: blur(14px);
+    }
+    .brand, .network {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: .87rem;
+      font-weight: 800;
+      letter-spacing: .075em;
+      white-space: nowrap;
+    }
+    .brand svg { flex: 0 0 auto; }
+    .network { color: #dff8ff; }
+    .divider {
+      width: 1px;
+      height: 22px;
+      background: rgba(159, 180, 202, .34);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.08fr .92fr;
+      align-items: center;
+      gap: 20px;
+      min-height: 350px;
+    }
+    .eyebrow, .section-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--cyan);
+      font-size: .73rem;
+      font-weight: 800;
+      letter-spacing: .19em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before {
+      width: 25px;
+      height: 1px;
+      background: currentColor;
+      content: "";
+    }
+    h1 {
+      margin: 16px 0;
+      color: var(--gold);
+      font-size: clamp(2.6rem, 5vw, 4.2rem);
+      font-weight: 900;
+      letter-spacing: -.055em;
+      line-height: .98;
+      text-shadow: 0 0 30px rgba(255, 214, 110, .17);
+    }
+    .hero-copy {
+      max-width: 39rem;
+      margin: 0;
+      color: #d8e8f7;
+      font-size: clamp(1rem, 1.7vw, 1.18rem);
+      line-height: 1.7;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 26px;
+    }
+    .button {
+      display: inline-flex;
+      min-height: 46px;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 0 18px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      color: var(--ink);
+      font-size: .9rem;
+      font-weight: 750;
+      text-decoration: none;
+      transition: transform .18s ease, border-color .18s ease, background .18s ease;
+    }
+    .button:hover { transform: translateY(-2px); border-color: var(--cyan); }
+    .button-primary {
+      border-color: rgba(255, 214, 110, .7);
+      color: #15120a;
+      background: linear-gradient(135deg, #ffe89b, #e6ad3e);
+      box-shadow: 0 8px 25px rgba(255, 214, 110, .12);
+    }
+    .button-primary:hover { border-color: #fff0b9; background: #ffe89b; }
+    .button-secondary { background: rgba(9, 28, 47, .72); }
+
+    .shield-stage {
+      position: relative;
+      display: grid;
+      min-height: 370px;
+      place-items: center;
+      isolation: isolate;
+    }
+    .shield-stage::before {
+      position: absolute;
+      z-index: -1;
+      width: min(80%, 330px);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: rgba(24, 166, 215, .12);
+      filter: blur(42px);
+      content: "";
+    }
+    .shield-svg {
+      width: min(390px, 100%);
+      height: auto;
+      overflow: visible;
+      filter: drop-shadow(0 0 27px rgba(45, 209, 255, .28));
+    }
+    .orbit-slow { transform-origin: 210px 210px; animation: spin 36s linear infinite; }
+    .pulse-ring { transform-origin: 210px 210px; animation: pulse 4s ease-in-out infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes pulse { 50% { transform: scale(1.035); opacity: .87; } }
+
+    .ca-section {
+      display: grid;
+      gap: 11px;
+      justify-items: center;
+      text-align: center;
+    }
+    .ca-label {
+      color: var(--muted);
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+    .ca-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      width: min(800px, 100%);
+      padding: 9px 10px 9px 18px;
+      border: 1px solid rgba(72, 229, 255, .43);
+      border-radius: 13px;
+      background: rgba(4, 16, 29, .88);
+      box-shadow: 0 0 28px rgba(45, 209, 255, .11), inset 0 0 16px rgba(45, 209, 255, .04);
+    }
+    .ca-text {
+      overflow-wrap: anywhere;
+      color: #eaf7ff;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: clamp(.76rem, 1.3vw, .93rem);
+      text-align: left;
+    }
+    .copy-btn {
+      flex: 0 0 auto;
+      min-height: 40px;
+      padding: 0 15px;
+      border: 1px solid rgba(120, 238, 255, .58);
+      border-radius: 8px;
+      color: #fff;
+      background: linear-gradient(180deg, #237fa8, #164b6a);
+      font: inherit;
+      font-size: .85rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: box-shadow .2s ease, transform .2s ease;
+    }
+    .copy-btn:hover { transform: translateY(-1px); box-shadow: 0 0 18px var(--cyan-dim); }
+    .copy-btn.copied { background: linear-gradient(180deg, #1b9c72, #126147); }
+    .copy-status { min-height: 1.2em; color: var(--cyan); font-size: .82rem; }
+
+    .tokenomics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 15px;
+    }
+    .tok-card {
+      display: flex;
+      min-height: 112px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 17px;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      background: linear-gradient(150deg, rgba(14, 43, 68, .84), rgba(6, 20, 35, .88));
+      box-shadow: inset 0 0 18px rgba(45, 209, 255, .035);
+    }
+    .tok-left { display: flex; align-items: center; gap: 11px; min-width: 0; }
+    .tok-left svg { flex: 0 0 auto; }
+    .tok-title { color: #f3f8ff; font-size: .89rem; font-weight: 850; line-height: 1.4; }
+    .tok-sub { margin-top: 4px; color: var(--muted); font-size: .82rem; }
+    .tok-chart { flex: 0 0 auto; opacity: .86; }
+
+    .lore {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      align-items: center;
+      gap: 22px;
+      padding: 25px 28px;
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      background: linear-gradient(145deg, rgba(11, 39, 63, .82), rgba(5, 17, 30, .9));
+      box-shadow: 0 0 28px rgba(45, 209, 255, .08), inset 0 0 18px rgba(45, 209, 255, .035);
+    }
+    .lore-icon { width: 68px; height: 68px; }
+    .section-kicker { margin-bottom: 7px; color: var(--gold); font-size: .7rem; }
+    h2 {
+      margin: 0 0 9px;
+      color: #f3f8ff;
+      font-size: clamp(1.15rem, 2.5vw, 1.6rem);
+      font-weight: 850;
+      letter-spacing: -.02em;
+    }
+    .lore p { max-width: 78ch; margin: 0; color: #bfd2e4; font-size: .95rem; line-height: 1.7; }
+    .disclaimer { margin-top: 12px !important; color: #8fa7bc !important; font-size: .78rem !important; }
+
+    footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(159, 180, 202, .14);
+    }
+    .footer-note { color: #8198ad; font-size: .78rem; }
+    .socials { display: flex; align-items: center; gap: 18px; }
+    .socials a {
+      color: #d9e9f7;
+      font-size: .87rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: color .18s ease;
+    }
+    .socials a:hover { color: var(--gold); }
+
+    @media (max-width: 780px) {
+      .page { padding: 20px 18px 26px; gap: 35px; }
+      .hero { grid-template-columns: 1fr; gap: 0; text-align: center; }
+      .hero-copy { margin-inline: auto; }
+      .eyebrow { justify-content: center; }
+      .hero-actions { justify-content: center; }
+      .shield-stage { min-height: 290px; }
+      .shield-svg { width: min(330px, 90vw); }
+      .tokenomics { grid-template-columns: 1fr; }
+      .tok-card { min-height: 96px; }
+      .lore { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+      .lore p { margin-inline: auto; }
+      footer { flex-direction: column; }
+    }
+    @media (max-width: 480px) {
+      .page { padding-inline: 14px; }
+      .topbar { gap: 10px; padding: 10px 11px; }
+      .brand, .network { gap: 7px; font-size: .7rem; letter-spacing: .045em; }
+      .brand svg { width: 19px; height: 19px; }
+      .network svg { width: 17px; height: 17px; }
+      .divider { height: 18px; }
+      h1 { font-size: clamp(2.05rem, 10vw, 2.65rem); }
+      .ca-bar { align-items: stretch; flex-direction: column; padding: 13px; }
+      .ca-text { text-align: center; }
+      .copy-btn { width: 100%; }
+      .lore { padding: 22px 17px; }
+      .socials { gap: 13px; }
+      .footer-note { text-align: center; }
+    }
+    @media (max-width: 360px) {
+      .topbar { width: 100%; justify-content: center; flex-wrap: wrap; row-gap: 8px; }
+      .divider { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="grid-bg" aria-hidden="true"></div>
+  <canvas id="particles" aria-hidden="true"></canvas>
+
+  <main class="page">
+    <header class="topbar" aria-label="Project and network">
+      <div class="brand">
+        <svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true">
+          <circle cx="16" cy="16" r="14" fill="#1454d6" stroke="#4be8ff" stroke-width="2.5"/>
+          <circle cx="16" cy="16" r="7" fill="#ffd466"/><circle cx="16" cy="16" r="3.2" fill="#061224"/>
+        </svg>
+        <span>NAZARSOL <span style="color:var(--gold)">($NAZAR)</span></span>
+      </div>
+      <span class="divider" aria-hidden="true"></span>
+      <div class="network">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M5 7.5h12.5l2-2.5H7l-2 2.5zm0 5.7h14l-2-2.5H7l-2 2.5zm2 3.2l-2 2.5h12.5l2-2.5H7z" fill="url(#solGrad)"/>
+          <defs><linearGradient id="solGrad" x1="4" y1="4" x2="20" y2="20"><stop stop-color="#00ffa3"/><stop offset="1" stop-color="#dc1fff"/></linearGradient></defs>
+        </svg>
+        <span>SOLANA NETWORK</span>
+      </div>
+    </header>
+
+    <section class="hero" aria-labelledby="hero-title">
+      <div>
+        <span class="eyebrow">Ancient symbol. New frontier.</span>
+        <h1 id="hero-title">Cyber shield<br>for the on-chain<br>frontier.</h1>
+        <p class="hero-copy">NazarSol blends ancient protection, cyberpunk style, and Solana speed into a community shield against FUD—built for transparent, builder-backed growth.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#tokenomics">Explore the project <span aria-hidden="true">↓</span></a>
+          <a class="button button-secondary" href="#community">Join the community <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+
+      <div class="shield-stage">
+        <svg class="shield-svg" viewBox="0 0 420 420" role="img" aria-labelledby="shield-title">
+          <title id="shield-title">Glowing blue and gold Nazar eye surrounded by a cybernetic orbit</title>
+          <defs>
+            <radialGradient id="eyeBlue" cx="50%" cy="45%" r="55%"><stop stop-color="#358bff"/><stop offset=".65" stop-color="#1245b8"/><stop offset="1" stop-color="#081a4a"/></radialGradient>
+            <radialGradient id="goldCore" cx="45%" cy="40%" r="60%"><stop stop-color="#fff0a6"/><stop offset=".55" stop-color="#f2b830"/><stop offset="1" stop-color="#9e620c"/></radialGradient>
+            <linearGradient id="rimGold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe699"/><stop offset=".5" stop-color="#c98a22"/><stop offset="1" stop-color="#f8d46c"/></linearGradient>
+          </defs>
+          <g class="orbit-slow">
+            <circle cx="210" cy="210" r="184" fill="none" stroke="rgba(45,226,255,.35)" stroke-width="2" stroke-dasharray="10 12"/>
+            <circle cx="210" cy="26" r="16" fill="#0b233a" stroke="#3be6ff" stroke-width="2"/>
+            <circle cx="386" cy="148" r="16" fill="#0b233a" stroke="#3be6ff" stroke-width="2"/>
+            <circle cx="34" cy="272" r="16" fill="#0b233a" stroke="#3be6ff" stroke-width="2"/>
+            <circle cx="273" cy="383" r="16" fill="#0b233a" stroke="#3be6ff" stroke-width="2"/>
+          </g>
+          <g class="pulse-ring">
+            <circle cx="210" cy="210" r="146" fill="none" stroke="#39e5ff" stroke-width="6" opacity=".85"/>
+            <circle cx="210" cy="210" r="131" fill="none" stroke="url(#rimGold)" stroke-width="10"/>
+            <circle cx="210" cy="210" r="120" fill="url(#eyeBlue)"/>
+            <circle cx="210" cy="210" r="68" fill="#0a1833" stroke="#7ceeff" stroke-width="4"/>
+            <circle cx="210" cy="210" r="54" fill="url(#goldCore)"/>
+            <circle cx="210" cy="210" r="24" fill="#061224"/>
+            <circle cx="195" cy="193" r="9" fill="#fff" opacity=".85"/>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <section class="ca-section" aria-label="Token contract address">
+      <span class="ca-label">Official contract address</span>
+      <div class="ca-bar">
+        <span class="ca-text" id="caAddress">Gb9zznUJ1RVqtS48hb24sLCyGXbR7tPmjQx5YSotpump</span>
+        <button class="copy-btn" id="copyBtn" type="button" aria-describedby="copyStatus">Copy address</button>
+      </div>
+      <span class="copy-status" id="copyStatus" role="status" aria-live="polite"></span>
+    </section>
+
+    <section class="tokenomics" id="tokenomics" aria-label="Token allocation">
+      <article class="tok-card">
+        <div class="tok-left">
+          <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><path d="M18 4l11 5v8c0 8-4.7 13.4-11 15-6.3-1.6-11-7-11-15V9l11-5z" fill="#183f66" stroke="#45e6ff" stroke-width="2"/><path d="m13.5 18.5 3.2 3.2 6.2-6.6" fill="none" stroke="#ffd466" stroke-width="2.6" stroke-linecap="round"/></svg>
+          <div><div class="tok-title">COMMUNITY & LIQUIDITY — 85%</div><div class="tok-sub">Community and liquidity</div></div>
+        </div>
+        <svg class="tok-chart" width="60" height="30" viewBox="0 0 60 30" aria-hidden="true"><polyline points="2,24 16,18 29,21 44,10 58,5" fill="none" stroke="#3be6ff" stroke-width="2.5"/></svg>
+      </article>
+      <article class="tok-card">
+        <div class="tok-left">
+          <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><path d="M18 4l11 5v8c0 8-4.7 13.4-11 15-6.3-1.6-11-7-11-15V9l11-5z" fill="#4f3b14" stroke="#ffd466" stroke-width="2"/><path d="m19.5 11-7 8H18l-1.5 7 7-8H18l1.5-7z" fill="#ffd466"/></svg>
+          <div><div class="tok-title">TREASURY & ECOSYSTEM — 10%</div><div class="tok-sub">Treasury and ecosystem</div></div>
+        </div>
+        <svg class="tok-chart" width="60" height="30" viewBox="0 0 60 30" aria-hidden="true"><rect x="2" y="19" width="9" height="9" rx="1.5" fill="#2589b8"/><rect x="16" y="14" width="9" height="14" rx="1.5" fill="#32b8e6"/><rect x="30" y="9" width="9" height="19" rx="1.5" fill="#45e6ff"/><rect x="44" y="4" width="9" height="24" rx="1.5" fill="#ffd466"/></svg>
+      </article>
+      <article class="tok-card">
+        <div class="tok-left">
+          <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><path d="m7 20 14-7v14L7 20z" fill="#ffd466"/><rect x="21" y="15" width="5" height="10" rx="2" fill="#45e6ff"/><path d="m11 25 2 7h5l-1-7" fill="#d89b28"/></svg>
+          <div><div class="tok-title">MARKETING — 5%</div><div class="tok-sub">Growth and promotion</div></div>
+        </div>
+        <svg class="tok-chart" width="60" height="30" viewBox="0 0 60 30" aria-hidden="true"><rect x="2" y="20" width="9" height="8" rx="1.5" fill="#2589b8"/><rect x="16" y="15" width="9" height="13" rx="1.5" fill="#32b8e6"/><rect x="30" y="10" width="9" height="18" rx="1.5" fill="#45e6ff"/><polyline points="43,14 50,8 58,4" fill="none" stroke="#ffd466" stroke-width="2.5"/></svg>
+      </article>
+    </section>
+
+    <section class="lore" aria-labelledby="lore-title">
+      <svg class="lore-icon" viewBox="0 0 80 80" aria-hidden="true">
+        <defs>
+          <radialGradient id="loreAura" cx="50%" cy="45%" r="60%"><stop stop-color="#176bd2" stop-opacity=".55"/><stop offset="1" stop-color="#081a36" stop-opacity=".12"/></radialGradient>
+          <linearGradient id="loreIris" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#6cecff"/><stop offset=".55" stop-color="#2472d7"/><stop offset="1" stop-color="#12336d"/></linearGradient>
+        </defs>
+        <circle cx="40" cy="40" r="37" fill="url(#loreAura)" stroke="#3be6ff" stroke-opacity=".8" stroke-width="1.5"/>
+        <circle cx="40" cy="40" r="31" fill="none" stroke="#53dfff" stroke-opacity=".62" stroke-width="1" stroke-dasharray="2 4"/>
+        <path d="M40 5v8m0 54v8M5 40h8m54 0h8" stroke="#ffd466" stroke-width="2" stroke-linecap="round" opacity=".85"/>
+        <circle cx="40" cy="40" r="24" fill="#0a2046" stroke="#ffd466" stroke-width="1.5"/>
+        <path d="M17 40Q40 18 63 40 40 62 17 40Z" fill="url(#loreIris)" stroke="#81efff" stroke-width="1.5"/>
+        <circle cx="40" cy="40" r="10" fill="#ffd466"/>
+        <circle cx="40" cy="40" r="5" fill="#061224"/>
+        <circle cx="37" cy="37" r="2.2" fill="#fff" opacity=".9"/>
+        <circle cx="40" cy="9" r="2" fill="#ffd466"/>
+        <circle cx="71" cy="40" r="2" fill="#48e5ff"/>
+        <circle cx="40" cy="71" r="2" fill="#ffd466"/>
+        <circle cx="9" cy="40" r="2" fill="#48e5ff"/>
+      </svg>
+      <div>
+        <span class="section-kicker">The lore / ancient guardian</span>
+        <h2 id="lore-title">Ancient symbol. Digital era.</h2>
+        <p>For generations, the Nazar has represented watchfulness against envy and misfortune. NAZARSOL brings that symbol into a community-led Solana project, with a cyberpunk vision for the on-chain world.</p>
+        <p class="disclaimer">The Nazar is a symbol and the project’s theme; it does not provide wallet security or protection from scams. Always verify addresses and do your own research.</p>
+      </div>
+    </section>
+
+    <footer id="community">
+      <span class="footer-note">A community-driven Web3 project on Solana.</span>
+      <nav class="socials" aria-label="Community links">
+        <a href="https://x.com/NAZARSOLni" target="_blank" rel="noopener noreferrer">X <span aria-hidden="true">↗</span></a>
+        <a href="https://t.me/+oZ0I3MGZv1VlMTFk" target="_blank" rel="noopener noreferrer">Telegram <span aria-hidden="true">↗</span></a>
+      </nav>
+    </footer>
+  </main>
+
+  <script>
+    const address = "Gb9zznUJ1RVqtS48hb24sLCyGXbR7tPmjQx5YSotpump";
+    const copyButton = document.querySelector("#copyBtn");
+    const copyStatus = document.querySelector("#copyStatus");
+    let statusTimeout;
+
+    async function copyAddress() {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(address);
+        } else {
+          const field = document.createElement("textarea");
+          field.value = address;
+          field.setAttribute("readonly", "");
+          field.style.position = "fixed";
+          field.style.opacity = "0";
+          document.body.append(field);
+          field.select();
+          const copied = document.execCommand("copy");
+          field.remove();
+          if (!copied) throw new Error("Clipboard copy was not available.");
+        }
+        copyButton.textContent = "Copied!";
+        copyButton.classList.add("copied");
+        copyStatus.textContent = "Address copied to clipboard.";
+      } catch (error) {
+        copyStatus.textContent = "Could not copy automatically. Please select and copy the address.";
+        console.error("Unable to copy contract address:", error);
+      }
+      window.clearTimeout(statusTimeout);
+      statusTimeout = window.setTimeout(() => {
+        copyButton.textContent = "Copy address";
+        copyButton.classList.remove("copied");
+        copyStatus.textContent = "";
+      }, 2200);
+    }
+    copyButton.addEventListener("click", copyAddress);
+
+    const canvas = document.querySelector("#particles");
+    const context = canvas.getContext("2d");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let dots = [];
+    let frame;
+
+    function resizeCanvas() {
+      const ratio = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.floor(window.innerWidth * ratio);
+      canvas.height = Math.floor(window.innerHeight * ratio);
+      canvas.style.width = `${window.innerWidth}px`;
+      canvas.style.height = `${window.innerHeight}px`;
+      context.setTransform(ratio, 0, 0, ratio, 0, 0);
+      dots = Array.from({ length: Math.min(45, Math.floor(window.innerWidth / 24)) }, () => ({
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * window.innerHeight,
+        radius: Math.random() * 1.5 + .5,
+        vx: (Math.random() - .5) * .3,
+        vy: (Math.random() - .5) * .3,
+        alpha: Math.random() * .55 + .2
+      }));
+      if (reducedMotion.matches) drawParticles(false);
+    }
+
+    function drawParticles(animate = true) {
+      context.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      for (const dot of dots) {
+        if (animate) {
+          dot.x = (dot.x + dot.vx + window.innerWidth) % window.innerWidth;
+          dot.y = (dot.y + dot.vy + window.innerHeight) % window.innerHeight;
+        }
+        context.beginPath();
+        context.arc(dot.x, dot.y, dot.radius, 0, Math.PI * 2);
+        context.fillStyle = `rgba(110, 236, 255, ${dot.alpha})`;
+        context.fill();
+      }
+      if (animate) frame = window.requestAnimationFrame(() => drawParticles(true));
+    }
+
+    window.addEventListener("resize", resizeCanvas, { passive: true });
+    reducedMotion.addEventListener("change", () => {
+      window.cancelAnimationFrame(frame);
+      drawParticles(!reducedMotion.matches);
+    });
+    resizeCanvas();
+    if (!reducedMotion.matches) drawParticles(true);
+  </script>
+</body>
+</html>
