@@ -88,13 +88,20 @@
 
     <g filter="url(#traceShadow)" stroke="url(#circuit)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" opacity=".92">
       <path d="M258 140v24l14 14v20m6-68v31l12 12v21m8-74v31l8 8v23m14-51v44m14-37v31l-8 8v23m20-77v31l-12 12v21m18-67v24l-14 14v20"/>
-      <path d="M286 472v23l-16 16v17m32-54v33l-10 10v19m28-64v36m7-36v34l10 10v17m17-40v23l16 16v17"/>
+      <path d="M268 472v18l-12 12v8M286 472v22l-14 14v2M302 472v28l-9 9v1M320 472v38M338 472v28l9 9v1M354 472v22l14 14v2M372 472v18l12 12v8"/>
+      <path d="M255 500h-20l-14 14h-16m170-14h20l14 14h16"/>
     </g>
     <g filter="url(#traceShadow)" stroke="url(#circuit)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" opacity=".92">
       <path d="M104 205c15 8 25 19 37 34l17 19h34l18 18"/>
       <path d="M119 190c17 8 30 22 42 39l17 19h38l14 15"/>
       <path d="M145 178c13 12 24 27 35 44l17 24 16 17"/>
       <path d="M164 168c10 18 21 38 32 56l17 29"/>
+      <path d="M105 222c23 14 42 34 57 56"/>
+      <path d="M116 211c24 18 42 39 59 65"/>
+      <path d="M132 203c20 18 37 38 53 62"/>
+      <path d="M168 168a215 215 0 0 0 0 304"/>
+      <path d="M159 159a228 228 0 0 0 0 322"/>
+      <path d="M150 150a240 240 0 0 0 0 340"/>
       <path d="M78 282h57l17-18h35l16 16h13"/>
       <path d="M82 298h55l17-17h36l15 15h12"/>
       <path d="M88 315h52l17-17h35l14 14h12"/>
@@ -104,6 +111,7 @@
       <path d="M107 389h42l19 20h32l18 18h17"/>
       <path d="M119 409h38l20 21h31l18 18h15"/>
       <path d="M146 249v28m-13 3v27m-4 1v25m9 8v22m13 2v23m17 1v23m18-123v20m10 1v20"/>
+      <path d="M153 386v36l17 18m4-62v38l23 21m-3-67v32l22 20"/>
     </g>
 
     <g transform="translate(640 0) scale(-1 1)" filter="url(#traceShadow)" stroke="url(#circuit)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" opacity=".92">
@@ -111,6 +119,12 @@
       <path d="M119 190c17 8 30 22 42 39l17 19h38l14 15"/>
       <path d="M145 178c13 12 24 27 35 44l17 24 16 17"/>
       <path d="M164 168c10 18 21 38 32 56l17 29"/>
+      <path d="M105 222c23 14 42 34 57 56"/>
+      <path d="M116 211c24 18 42 39 59 65"/>
+      <path d="M132 203c20 18 37 38 53 62"/>
+      <path d="M168 168a215 215 0 0 0 0 304"/>
+      <path d="M159 159a228 228 0 0 0 0 322"/>
+      <path d="M150 150a240 240 0 0 0 0 340"/>
       <path d="M78 282h57l17-18h35l16 16h13"/>
       <path d="M82 298h55l17-17h36l15 15h12"/>
       <path d="M88 315h52l17-17h35l14 14h12"/>
@@ -120,6 +134,7 @@
       <path d="M107 389h42l19 20h32l18 18h17"/>
       <path d="M119 409h38l20 21h31l18 18h15"/>
       <path d="M146 249v28m-13 3v27m-4 1v25m9 8v22m13 2v23m17 1v23m18-123v20m10 1v20"/>
+      <path d="M153 386v36l17 18m4-62v38l23 21m-3-67v32l22 20"/>
     </g>
 
     <g fill="url(#gold)" stroke="#172445" stroke-width="2">
@@ -146,6 +161,8 @@
       <circle cx="119" cy="409" r="6"/>
       <circle cx="320" cy="160" r="6"/>
       <circle cx="320" cy="512" r="7"/>
+      <circle cx="205" cy="514" r="5"/>
+      <circle cx="435" cy="514" r="5"/>
     </g>
     <g transform="translate(640 0) scale(-1 1)" fill="none" stroke="#D7C8F0" stroke-width="3">
       <circle cx="104" cy="205" r="7"/>
@@ -159,7 +176,7 @@
       <circle cx="107" cy="389" r="7"/>
       <circle cx="119" cy="409" r="6"/>
     </g>
-    <g fill="#CFF9FA" stroke="#182342" stroke-width="2">
+    <g fill="#11172B">
       <circle cx="104" cy="205" r="2.5"/>
       <circle cx="119" cy="190" r="2"/>
       <circle cx="78" cy="282" r="2.5"/>
@@ -170,10 +187,12 @@
       <circle cx="96" cy="369" r="2"/>
       <circle cx="107" cy="389" r="2.5"/>
       <circle cx="119" cy="409" r="2"/>
-      <circle cx="320" cy="160" r="2"/>
+      <circle cx="320" cy="160" r="2.5"/>
       <circle cx="320" cy="512" r="2.5"/>
+      <circle cx="205" cy="514" r="2"/>
+      <circle cx="435" cy="514" r="2"/>
     </g>
-    <g transform="translate(640 0) scale(-1 1)" fill="#CFF9FA" stroke="#182342" stroke-width="2">
+    <g transform="translate(640 0) scale(-1 1)" fill="#11172B">
       <circle cx="104" cy="205" r="2.5"/>
       <circle cx="119" cy="190" r="2"/>
       <circle cx="78" cy="282" r="2.5"/>
@@ -184,6 +203,18 @@
       <circle cx="96" cy="369" r="2"/>
       <circle cx="107" cy="389" r="2.5"/>
       <circle cx="119" cy="409" r="2"/>
+    </g>
+    <g fill="#DDF8FA">
+      <circle cx="104" cy="205" r="3.5"/>
+      <circle cx="119" cy="190" r="3"/>
+      <circle cx="96" cy="369" r="3"/>
+      <circle cx="107" cy="389" r="3"/>
+    </g>
+    <g transform="translate(640 0) scale(-1 1)" fill="#DDF8FA">
+      <circle cx="104" cy="205" r="3.5"/>
+      <circle cx="119" cy="190" r="3"/>
+      <circle cx="96" cy="369" r="3"/>
+      <circle cx="107" cy="389" r="3"/>
     </g>
 
     <g filter="url(#eyeShadow)">
