@@ -25,37 +25,49 @@
     </linearGradient>
     <radialGradient id="iris" cx="0" cy="0" r="1" gradientTransform="matrix(0 -96 96 0 320 326)" gradientUnits="userSpaceOnUse">
       <stop stop-color="#A9FFFF"/>
-      <stop offset=".12" stop-color="#63DDE7"/>
-      <stop offset=".42" stop-color="#2788D0"/>
-      <stop offset=".68" stop-color="#24359A"/>
-      <stop offset=".86" stop-color="#4A1D78"/>
-      <stop offset="1" stop-color="#11152F"/>
+      <stop offset=".2" stop-color="#53D9E8"/>
+      <stop offset=".48" stop-color="#147BDD"/>
+      <stop offset=".74" stop-color="#282AA5"/>
+      <stop offset=".92" stop-color="#102760"/>
+      <stop offset="1" stop-color="#080D20"/>
     </radialGradient>
     <radialGradient id="pupil" cx="0" cy="0" r="1" gradientTransform="matrix(52 38 -38 52 306 310)" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#455265"/>
-      <stop offset=".28" stop-color="#171D32"/>
-      <stop offset=".72" stop-color="#090B14"/>
-      <stop offset="1" stop-color="#02040A"/>
+      <stop stop-color="#485A70"/>
+      <stop offset=".2" stop-color="#172239"/>
+      <stop offset=".62" stop-color="#080D1B"/>
+      <stop offset="1" stop-color="#010309"/>
     </radialGradient>
-    <linearGradient id="lid" x1="188" y1="278" x2="452" y2="362" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#D3BCEE"/>
-      <stop offset=".18" stop-color="#704F8F"/>
-      <stop offset=".42" stop-color="#9ADBE7"/>
-      <stop offset=".7" stop-color="#2D607D"/>
-      <stop offset=".88" stop-color="#E8C86F"/>
-      <stop offset="1" stop-color="#A38DB8"/>
+    <radialGradient id="irisInner" cx="0" cy="0" r="1" gradientTransform="matrix(-12 -62 62 -12 335 304)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E6FFFF"/>
+      <stop offset=".32" stop-color="#84F4F2"/>
+      <stop offset=".72" stop-color="#27B9DC"/>
+      <stop offset="1" stop-color="#1674C5"/>
+    </radialGradient>
+    <linearGradient id="eyeGold" x1="220" y1="218" x2="414" y2="420" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFF6C8"/>
+      <stop offset=".22" stop-color="#D8B75F"/>
+      <stop offset=".48" stop-color="#FFF0A5"/>
+      <stop offset=".72" stop-color="#A9782F"/>
+      <stop offset="1" stop-color="#F9E9A1"/>
     </linearGradient>
+    <linearGradient id="eyeMetal" x1="205" y1="211" x2="430" y2="423" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E6D8FA"/>
+      <stop offset=".28" stop-color="#7A7DA7"/>
+      <stop offset=".52" stop-color="#64EAF0"/>
+      <stop offset=".78" stop-color="#685A8A"/>
+      <stop offset="1" stop-color="#B8E8F0"/>
+    </linearGradient>
+    <filter id="eyeDepth" x="154" y="154" width="332" height="332" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="5" result="blur"/>
+      <feOffset dy="5"/>
+      <feComposite in2="SourceAlpha" operator="out" result="shadow"/>
+      <feColorMatrix values="0 0 0 0 0.01 0 0 0 0 0.02 0 0 0 0 0.08 0 0 0 .72 0"/>
+      <feBlend in2="SourceGraphic" mode="normal"/>
+    </filter>
     <filter id="coinShadow" x="20" y="20" width="600" height="600" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
       <feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#02030B" flood-opacity=".75"/>
       <feDropShadow dx="0" dy="0" stdDeviation="12" flood-color="#72DDE7" flood-opacity=".18"/>
     </filter>
-    <filter id="eyeGlow" x="155" y="195" width="330" height="250" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
-      <feGaussianBlur stdDeviation="8" result="blur"/>
-      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
-    </filter>
-    <clipPath id="eyeClip">
-      <path d="M158 320C190 244 250 213 320 213C390 213 450 244 482 320C450 396 390 427 320 427C250 427 190 396 158 320Z"/>
-    </clipPath>
   </defs>
 
   <g filter="url(#coinShadow)">
@@ -86,36 +98,45 @@
       <text x="320" y="542" text-anchor="middle" font-size="31" letter-spacing="8">$NAZAR</text>
     </g>
 
-    <g transform="translate(320 320) scale(.74) translate(-320 -320)" filter="url(#eyeGlow)">
-      <path d="M158 320C190 244 250 213 320 213C390 213 450 244 482 320C450 396 390 427 320 427C250 427 190 396 158 320Z" fill="#090E23" stroke="url(#lid)" stroke-width="10"/>
-      <path d="M158 320C190 244 250 213 320 213C390 213 450 244 482 320C450 396 390 427 320 427C250 427 190 396 158 320Z" fill="none" stroke="#DDEBFC" stroke-opacity=".38" stroke-width="2"/>
-      <g clip-path="url(#eyeClip)">
-        <ellipse cx="320" cy="320" rx="122" ry="112" fill="url(#iris)" stroke="url(#gold)" stroke-width="10"/>
-        <ellipse cx="320" cy="320" rx="82" ry="88" fill="#10184A" stroke="#69DDE6" stroke-width="3"/>
-        <g>
-          <ellipse cx="320" cy="320" rx="58" ry="76" fill="url(#pupil)" stroke="url(#gold)" stroke-width="5"/>
-          <ellipse cx="320" cy="320" rx="27" ry="43" fill="#050711"/>
-          <ellipse cx="291" cy="286" rx="18" ry="11" fill="#F6FFFF" fill-opacity=".82" transform="rotate(-35 291 286)"/>
-          <animateTransform attributeName="transform" type="translate" dur="7s" repeatCount="indefinite" keyTimes="0;0.18;0.36;0.54;0.72;1" values="0 0;11 -4;-8 5;7 7;-9 -3;0 0"/>
-        </g>
-        <ellipse cx="337" cy="345" rx="9" ry="16" fill="#72F1EE" fill-opacity=".18" transform="rotate(22 337 345)">
-          <animate attributeName="cx" dur="7s" repeatCount="indefinite" keyTimes="0;0.18;0.36;0.54;0.72;1" values="337;348;329;327;328;337"/>
-          <animate attributeName="cy" dur="7s" repeatCount="indefinite" keyTimes="0;0.18;0.36;0.54;0.72;1" values="345;341;350;352;342;345"/>
-        </ellipse>
-        <ellipse cx="320" cy="320" rx="128" ry="112" fill="#090E23" opacity="0">
-          <animate attributeName="ry" dur="7s" repeatCount="indefinite" keyTimes="0;0.44;0.47;0.50;0.53;1" values="112;112;112;8;112;112"/>
-          <animate attributeName="opacity" dur="7s" repeatCount="indefinite" keyTimes="0;0.44;0.47;0.50;0.53;1" values="0;0;0.96;0.96;0;0"/>
-        </ellipse>
-      </g>
-      <path d="M158 320C202 281 255 263 320 263C385 263 438 281 482 320" stroke="#F7F0C7" stroke-opacity=".34" stroke-width="3"/>
+    <g stroke="#86DCE6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity=".68">
+      <path d="M320 151v24l-26 26v13M320 151v24l26 26v13"/>
+      <path d="M151 320h24l26-26h13M489 320h-24l-26-26h-13"/>
+      <path d="M200 200l18 18M440 200l-18 18M200 440l18-18M440 440l-18-18"/>
+      <path d="M294 426v15l26 26 26-26v-15M214 346h-15l-26-26 26-26h15M426 346h15l26-26-26-26h-15"/>
+    </g>
+    <g fill="#BDECF2" opacity=".9">
+      <circle cx="320" cy="152" r="4"/>
+      <circle cx="320" cy="467" r="4"/>
+      <circle cx="152" cy="320" r="4"/>
+      <circle cx="488" cy="320" r="4"/>
+      <circle cx="218" cy="218" r="3.5"/>
+      <circle cx="422" cy="218" r="3.5"/>
+      <circle cx="218" cy="422" r="3.5"/>
+      <circle cx="422" cy="422" r="3.5"/>
+    </g>
+
+    <g filter="url(#eyeDepth)">
+      <circle cx="320" cy="320" r="165" fill="#070B1B" stroke="#242D4B" stroke-width="10"/>
+      <circle cx="320" cy="320" r="157" fill="#10182F" stroke="url(#eyeMetal)" stroke-width="5"/>
+      <circle cx="320" cy="320" r="148" fill="url(#iris)" stroke="#D9C7F0" stroke-opacity=".72" stroke-width="3"/>
+      <circle cx="320" cy="320" r="132" fill="#171E56" stroke="url(#eyeGold)" stroke-width="8"/>
+      <circle cx="320" cy="320" r="119" fill="url(#iris)" stroke="#1566C4" stroke-width="4"/>
+      <circle cx="320" cy="320" r="99" fill="url(#irisInner)" stroke="url(#eyeMetal)" stroke-width="6"/>
+      <circle cx="320" cy="320" r="80" fill="url(#eyeGold)" stroke="#FFF3B4" stroke-width="5"/>
+      <circle cx="320" cy="320" r="67" fill="#D4B45D" stroke="#664B25" stroke-width="4"/>
+      <circle cx="320" cy="320" r="57" fill="url(#irisInner)" stroke="#F8E8A0" stroke-width="5"/>
+      <circle cx="320" cy="320" r="43" fill="url(#pupil)" stroke="url(#eyeGold)" stroke-width="6"/>
+      <circle cx="320" cy="320" r="28" fill="#050811" stroke="#1C293A" stroke-width="3"/>
+      <ellipse cx="307" cy="301" rx="13" ry="8" fill="#F6FFFF" fill-opacity=".78" transform="rotate(-35 307 301)"/>
+      <ellipse cx="338" cy="340" rx="8" ry="15" fill="#72F1EE" fill-opacity=".19" transform="rotate(22 338 340)"/>
+      <circle cx="320" cy="320" r="151" fill="none" stroke="#F2E8FF" stroke-opacity=".3" stroke-width="2"/>
+      <path d="M213 251A148 148 0 0 1 427 251" stroke="#FFFFFF" stroke-opacity=".38" stroke-width="4" stroke-linecap="round"/>
     </g>
 
     <g fill="none">
-      <circle cx="320" cy="320" r="174" stroke="#050919" stroke-width="20"/>
-      <circle cx="320" cy="320" r="174" stroke="url(#gold)" stroke-width="8"/>
-      <circle cx="320" cy="320" r="164" stroke="#61DAE4" stroke-opacity=".8" stroke-width="3"/>
-      <circle cx="320" cy="320" r="150" stroke="url(#gold)" stroke-width="7"/>
-      <circle cx="320" cy="320" r="139" stroke="#61DAE4" stroke-opacity=".58" stroke-width="3"/>
+      <circle cx="320" cy="320" r="174" stroke="#050919" stroke-width="12"/>
+      <circle cx="320" cy="320" r="174" stroke="url(#gold)" stroke-width="5"/>
+      <circle cx="320" cy="320" r="168" stroke="#61DAE4" stroke-opacity=".8" stroke-width="2"/>
     </g>
 
     <circle cx="320" cy="320" r="190" stroke="#D4C3F1" stroke-opacity=".12" stroke-width="2" stroke-dasharray="2 10"/>
