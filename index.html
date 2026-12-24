@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#090d19">
+  <meta name="theme-color" content="#04040b">
   <meta name="description" content="NAZARSOL blends the ancient Nazar with cyberpunk design and Solana culture. Discover the token, verify its contract, and join the community.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="NAZARSOL — An ancient symbol for a new frontier">
@@ -15,7 +15,7 @@
       color-scheme: dark;
       --ink: #f7f6fc;
       --muted: #a4a8ba;
-      --night: #090d19;
+      --night: #04040b;
       --panel: rgba(15, 19, 34, .82);
       --cyan: #67dce8;
       --cyan-dim: rgba(103, 220, 232, .2);
@@ -35,11 +35,10 @@
       color: var(--ink);
       font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       background:
-        radial-gradient(ellipse at 78% 30%, rgba(73, 177, 218, .24), transparent 29rem),
-        radial-gradient(ellipse at 34% 62%, rgba(91, 93, 174, .22), transparent 32rem),
-        radial-gradient(ellipse at 88% 78%, rgba(54, 113, 173, .16), transparent 25rem),
-        radial-gradient(ellipse at 58% 20%, rgba(208, 160, 255, .09), transparent 22rem),
-        linear-gradient(145deg, #080c1a 0%, #0b1630 48%, #090d1d 78%, #07101d 100%);
+        radial-gradient(ellipse at 78% 25%, rgba(43, 82, 122, .16), transparent 28rem),
+        radial-gradient(ellipse at 24% 58%, rgba(79, 45, 114, .14), transparent 32rem),
+        radial-gradient(ellipse at 82% 84%, rgba(33, 73, 108, .12), transparent 28rem),
+        linear-gradient(145deg, #030307 0%, #070712 48%, #03040a 100%);
     }
 
     a { color: inherit; }
@@ -56,26 +55,23 @@
     }
     .nebula-bg {
       z-index: 0;
-      opacity: .46;
+      opacity: .62;
       background:
-        radial-gradient(ellipse at 68% 28%, rgba(76, 195, 220, .2), transparent 19%),
-        radial-gradient(ellipse at 72% 33%, rgba(122, 103, 210, .16), transparent 28%),
-        radial-gradient(ellipse at 37% 68%, rgba(66, 117, 204, .15), transparent 26%),
-        conic-gradient(from 220deg at 68% 35%, transparent 0deg, rgba(102, 143, 226, .12) 34deg, transparent 78deg, rgba(60, 184, 209, .09) 142deg, transparent 210deg);
-      filter: blur(42px);
-      mask-image: radial-gradient(ellipse at 66% 38%, #000 4%, transparent 76%);
+        radial-gradient(ellipse at 72% 30%, rgba(62, 114, 160, .18), transparent 24%),
+        radial-gradient(ellipse at 56% 41%, rgba(112, 62, 150, .15), transparent 28%),
+        radial-gradient(ellipse at 33% 65%, rgba(42, 84, 146, .12), transparent 26%),
+        radial-gradient(ellipse at 80% 75%, rgba(120, 71, 121, .09), transparent 22%);
+      filter: blur(52px);
     }
     .grid-bg {
       z-index: 1;
-      opacity: .42;
+      opacity: .55;
       background-image:
         radial-gradient(circle at 18% 22%, rgba(196, 222, 255, .9) 0 1px, transparent 1.5px),
         radial-gradient(circle at 72% 38%, rgba(164, 212, 255, .72) 0 1px, transparent 1.5px),
         radial-gradient(circle at 46% 76%, rgba(218, 198, 255, .62) 0 1px, transparent 1.5px),
-        linear-gradient(rgba(72, 229, 255, .035) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(72, 229, 255, .035) 1px, transparent 1px);
-      background-size: 260px 260px, 310px 310px, 280px 280px, 48px 48px, 48px 48px;
-      mask-image: radial-gradient(ellipse at 68% 38%, #000 20%, transparent 86%);
+        radial-gradient(circle at 82% 18%, rgba(255, 246, 224, .66) 0 .7px, transparent 1.2px);
+      background-size: 260px 260px, 310px 310px, 280px 280px, 190px 190px;
     }
     #particles { z-index: 1; }
 
@@ -264,7 +260,7 @@
       position: relative;
       z-index: 1;
       display: grid;
-      width: min(470px, 96%);
+      width: min(450px, 80%);
       aspect-ratio: 1;
       place-items: center;
       transform-style: preserve-3d;
@@ -485,7 +481,7 @@
       .hero-actions { justify-content: center; }
       .hero-meta { justify-content: center; }
       .coin-stage { min-height: clamp(500px, 62vw, 560px); }
-      .coin-art-shell { width: min(380px, 82vw); }
+      .coin-art-shell { width: min(340px, 76vw); }
       .orbital-ring { width: min(90vw, 420px); }
       .section-heading { align-items: start; flex-direction: column; gap: 9px; }
       .lore { grid-template-columns: 1fr; justify-items: center; text-align: center; }
@@ -502,7 +498,7 @@
       h1 { font-size: clamp(2.25rem, 10.4vw, 3.2rem); }
       .hero-meta { gap: 11px; font-size: .66rem; }
       .coin-stage { min-height: max(480px, 110vw); }
-      .coin-art-shell { width: min(380px, 86vw); }
+      .coin-art-shell { width: min(320px, 76vw); }
       .hero-caption { right: 50%; bottom: 18px; transform: translateX(50%); font-size: .62rem; white-space: nowrap; }
       .drag-hint { bottom: -20px; font-size: .62rem; white-space: nowrap; }
       .orbital-ring { width: min(90vw, 360px); }
@@ -569,7 +565,7 @@
       <div class="coin-stage" role="img" tabindex="0" aria-label="Interactive NAZARSOL coin. Drag or use left and right arrow keys to rotate.">
         <div class="orbital-ring" aria-hidden="true"></div>
         <div class="coin-art-shell">
-          <img class="coin-art" src="assets/nazarsol-coin.svg" alt="NAZARSOL coin emblem with a cybernetic Nazar eye">
+          <img class="coin-art" src="assets/nazarsol-hero-coin.svg" alt="NAZARSOL coin emblem with a cybernetic Nazar eye">
         </div>
         <span class="hero-caption"><strong>NAZAR</strong> / Solana token</span>
         <span class="drag-hint" aria-hidden="true">Drag to rotate</span>
