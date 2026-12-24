@@ -333,7 +333,21 @@
       content: "";
     }
     .drag-hint::after { transform: rotate(180deg); }
-    .hero-caption { position: absolute; right: 3%; bottom: 4%; padding: 10px 14px; border: 1px solid var(--line); border-radius: 10px; color: #d4d3e2; background: rgba(12, 16, 29, .76); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; backdrop-filter: blur(10px); }
+    .hero-caption {
+      position: absolute;
+      right: 3%;
+      bottom: -34px;
+      z-index: 4;
+      padding: 10px 14px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      color: #d4d3e2;
+      background: rgba(12, 16, 29, .76);
+      font-size: .72rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      backdrop-filter: blur(10px);
+    }
     .hero-caption strong { color: var(--cyan); }
 
     .ca-section {
@@ -489,7 +503,7 @@
       .hero-meta { gap: 11px; font-size: .66rem; }
       .coin-stage { min-height: max(320px, 95vw); }
       .coin-art-shell { width: min(380px, 86vw); }
-      .hero-caption { right: 0; bottom: 1%; font-size: .62rem; }
+      .hero-caption { right: 50%; bottom: -42px; transform: translateX(50%); font-size: .62rem; white-space: nowrap; }
       .drag-hint { bottom: -20px; font-size: .62rem; white-space: nowrap; }
       .orbital-ring { width: min(90vw, 360px); }
       .ca-bar { align-items: stretch; flex-direction: column; padding: 13px; }
