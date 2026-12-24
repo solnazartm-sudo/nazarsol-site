@@ -35,9 +35,11 @@
       color: var(--ink);
       font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       background:
-        radial-gradient(ellipse at 76% 27%, rgba(46, 159, 173, .16), transparent 35rem),
-        radial-gradient(ellipse at 18% 42%, rgba(132, 91, 174, .12), transparent 35rem),
-        linear-gradient(145deg, #090d19, #101427 55%, #090d19);
+        radial-gradient(ellipse at 78% 30%, rgba(73, 177, 218, .24), transparent 29rem),
+        radial-gradient(ellipse at 34% 62%, rgba(91, 93, 174, .22), transparent 32rem),
+        radial-gradient(ellipse at 88% 78%, rgba(54, 113, 173, .16), transparent 25rem),
+        radial-gradient(ellipse at 58% 20%, rgba(208, 160, 255, .09), transparent 22rem),
+        linear-gradient(145deg, #080c1a 0%, #0b1630 48%, #090d1d 78%, #07101d 100%);
     }
 
     a { color: inherit; }
@@ -47,19 +49,33 @@
       outline-offset: 4px;
     }
 
-    .grid-bg, #particles {
+    .nebula-bg, .grid-bg, #particles {
       position: fixed;
       inset: 0;
       pointer-events: none;
     }
-    .grid-bg {
+    .nebula-bg {
       z-index: 0;
-      opacity: .6;
+      opacity: .46;
+      background:
+        radial-gradient(ellipse at 68% 28%, rgba(76, 195, 220, .2), transparent 19%),
+        radial-gradient(ellipse at 72% 33%, rgba(122, 103, 210, .16), transparent 28%),
+        radial-gradient(ellipse at 37% 68%, rgba(66, 117, 204, .15), transparent 26%),
+        conic-gradient(from 220deg at 68% 35%, transparent 0deg, rgba(102, 143, 226, .12) 34deg, transparent 78deg, rgba(60, 184, 209, .09) 142deg, transparent 210deg);
+      filter: blur(42px);
+      mask-image: radial-gradient(ellipse at 66% 38%, #000 4%, transparent 76%);
+    }
+    .grid-bg {
+      z-index: 1;
+      opacity: .42;
       background-image:
-        linear-gradient(rgba(72, 229, 255, .055) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(72, 229, 255, .055) 1px, transparent 1px);
-      background-size: 48px 48px;
-      mask-image: radial-gradient(ellipse at 58% 42%, #000 15%, transparent 82%);
+        radial-gradient(circle at 18% 22%, rgba(196, 222, 255, .9) 0 1px, transparent 1.5px),
+        radial-gradient(circle at 72% 38%, rgba(164, 212, 255, .72) 0 1px, transparent 1.5px),
+        radial-gradient(circle at 46% 76%, rgba(218, 198, 255, .62) 0 1px, transparent 1.5px),
+        linear-gradient(rgba(72, 229, 255, .035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(72, 229, 255, .035) 1px, transparent 1px);
+      background-size: 260px 260px, 310px 310px, 280px 280px, 48px 48px, 48px 48px;
+      mask-image: radial-gradient(ellipse at 68% 38%, #000 20%, transparent 86%);
     }
     #particles { z-index: 1; }
 
@@ -189,29 +205,32 @@
     .coin-stage {
       position: relative;
       display: grid;
-      min-height: 460px;
+      min-height: 520px;
       place-items: center;
       isolation: isolate;
       perspective: 900px;
       cursor: grab;
       touch-action: pan-y;
       user-select: none;
+      overflow: clip;
     }
     .coin-stage:active { cursor: grabbing; }
     .coin-stage::before {
       position: absolute;
       z-index: -1;
-      width: min(82%, 360px);
+      width: min(96%, 520px);
       aspect-ratio: 1;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(113, 97, 180, .27), rgba(39, 144, 158, .14) 48%, transparent 72%);
-      filter: blur(26px);
+      background:
+        radial-gradient(circle at 44% 55%, rgba(92, 202, 241, .22) 0 8%, rgba(72, 102, 191, .16) 18%, transparent 35%),
+        radial-gradient(circle, rgba(113, 97, 180, .18), rgba(39, 144, 158, .12) 48%, transparent 72%);
+      filter: blur(18px);
       content: "";
     }
     .orbital-ring {
       position: absolute;
       z-index: 0;
-      width: min(58%, 300px);
+      width: min(96%, 520px);
       aspect-ratio: 1;
       border-radius: 50%;
       border: 2px solid rgba(103, 220, 232, .24);
@@ -220,7 +239,24 @@
         0 0 0 10px rgba(173, 145, 237, .018),
         0 0 0 20px rgba(103, 220, 232, .012);
       pointer-events: none;
+    }
+    .orbital-ring::before,
+    .orbital-ring::after {
+      position: absolute;
+      inset: -1px;
+      border-radius: 50%;
+      content: "";
+    }
+    .orbital-ring::before {
+      border: 2px dashed rgba(123, 232, 239, .42);
+      border-right-color: rgba(207, 190, 255, .8);
+      border-left-color: rgba(207, 190, 255, .8);
       animation: ring-spin 36s linear infinite;
+    }
+    .orbital-ring::after {
+      inset: 12px;
+      border: 1px solid rgba(164, 199, 255, .12);
+      box-shadow: 0 0 22px rgba(103, 220, 232, .08);
     }
     @keyframes ring-spin {
       to { transform: rotate(360deg); }
@@ -233,18 +269,23 @@
       aspect-ratio: 1;
       place-items: center;
       transform-style: preserve-3d;
+      isolation: isolate;
       pointer-events: none;
+      transform: rotateX(var(--coin-x, 0deg)) rotateY(calc(var(--coin-y, 0deg) + var(--coin-auto-y, 0deg)));
+      transition: transform .12s ease-out;
+      will-change: transform;
     }
     .coin-art-shell::before,
     .coin-art-shell::after {
       position: absolute;
-      width: 84%;
+      width: 98%;
       aspect-ratio: 1;
       border-radius: 50%;
       content: "";
       transform: translateZ(-16px);
     }
     .coin-art-shell::before {
+      z-index: -1;
       border: 18px solid #3e4964;
       box-shadow:
         0 0 0 4px #151a2c,
@@ -253,22 +294,23 @@
         inset 0 0 12px #080b16;
     }
     .coin-art-shell::after {
-      width: 81%;
-      border: 5px dashed rgba(221, 202, 247, .72);
+      z-index: -2;
+      width: 94%;
+      border: 4px dashed rgba(221, 202, 247, .72);
       box-shadow: 0 0 0 4px rgba(103, 220, 232, .13);
-      transform: translateZ(-24px);
+      transform: translateZ(-22px);
     }
     .coin-art {
+      position: relative;
+      z-index: 1;
       width: 100%;
       height: auto;
       overflow: visible;
       filter: drop-shadow(0 26px 38px rgba(0, 0, 0, .4));
-      transform: rotateX(var(--coin-x, 0deg)) rotateY(calc(var(--coin-y, 0deg) + var(--coin-auto-y, 0deg))) translateY(var(--coin-lift, 0px));
-      transform-style: preserve-3d;
-      transition: transform .12s ease-out, filter .25s ease;
-      will-change: transform;
+      transition: filter .25s ease;
     }
-    .coin-stage.is-dragging .coin-art { transition: none; filter: drop-shadow(0 34px 48px rgba(0, 0, 0, .48)) brightness(1.05); }
+    .coin-stage.is-dragging .coin-art-shell { transition: none; }
+    .coin-stage.is-dragging .coin-art { filter: drop-shadow(0 34px 48px rgba(0, 0, 0, .48)) brightness(1.05); }
     .drag-hint {
       position: absolute;
       left: 50%;
@@ -429,8 +471,9 @@
       .eyebrow { justify-content: center; }
       .hero-actions { justify-content: center; }
       .hero-meta { justify-content: center; }
-      .coin-stage { min-height: 350px; }
+      .coin-stage { min-height: clamp(360px, 55vw, 430px); }
       .coin-art-shell { width: min(380px, 82vw); }
+      .orbital-ring { width: min(90vw, 420px); }
       .section-heading { align-items: start; flex-direction: column; gap: 9px; }
       .lore { grid-template-columns: 1fr; justify-items: center; text-align: center; }
       .lore p { margin-inline: auto; }
@@ -445,9 +488,10 @@
       .header-cta { padding: 9px 10px; font-size: .71rem !important; }
       h1 { font-size: clamp(2.25rem, 10.4vw, 3.2rem); }
       .hero-meta { gap: 11px; font-size: .66rem; }
-      .coin-stage { min-height: 300px; }
-      .coin-art-shell { width: min(316px, 86vw); }
+      .coin-stage { min-height: max(320px, 95vw); }
+      .coin-art-shell { width: min(380px, 86vw); }
       .hero-caption { right: 0; bottom: 1%; font-size: .62rem; }
+      .orbital-ring { width: min(90vw, 360px); }
       .ca-bar { align-items: stretch; flex-direction: column; padding: 13px; }
       .ca-text { text-align: center; }
       .copy-btn { width: 100%; }
@@ -464,13 +508,14 @@
         animation-iteration-count: 1 !important;
         transition-duration: .01ms !important;
       }
-      .coin-art { animation: none; }
+      .coin-art-shell { transition: none; }
       .orbital-ring { animation: none; }
     }
   </style>
 </head>
 <body>
   <div class="grid-bg" aria-hidden="true"></div>
+  <div class="nebula-bg" aria-hidden="true"></div>
   <canvas id="particles" aria-hidden="true"></canvas>
 
   <main class="page" id="top">
@@ -610,6 +655,7 @@
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const coinStage = document.querySelector(".coin-stage");
     const coinArt = document.querySelector(".coin-art");
+    const coinShell = document.querySelector(".coin-art-shell");
     let dragging = false;
     let rotationX = 0;
     let rotationY = 0;
@@ -625,15 +671,15 @@
     let autoSpinFrame = 0;
 
     function updateCoin() {
-      coinArt.style.setProperty("--coin-x", `${rotationX.toFixed(2)}deg`);
-      coinArt.style.setProperty("--coin-y", `${rotationY.toFixed(2)}deg`);
+      coinShell.style.setProperty("--coin-x", `${rotationX.toFixed(2)}deg`);
+      coinShell.style.setProperty("--coin-y", `${rotationY.toFixed(2)}deg`);
     }
 
     function runAutoSpin() {
       if (!reducedMotion.matches) {
         if (!dragging) {
           autoRotationY = normalizeRotation(autoRotationY + 0.08);
-          coinArt.style.setProperty("--coin-auto-y", `${autoRotationY.toFixed(2)}deg`);
+          coinShell.style.setProperty("--coin-auto-y", `${autoRotationY.toFixed(2)}deg`);
         }
         autoSpinFrame = requestAnimationFrame(runAutoSpin);
       }
