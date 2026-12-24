@@ -1,144 +1,143 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" fill="none">
   <defs>
-    <radialGradient id="bg" cx="0" cy="0" r="1" gradientTransform="matrix(310 0 0 310 320 320)" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#243A69"/>
-      <stop offset=".48" stop-color="#111936"/>
-      <stop offset=".82" stop-color="#17122D"/>
-      <stop offset="1" stop-color="#090D1C"/>
+    <radialGradient id="face" cx="0" cy="0" r="1" gradientTransform="matrix(0 278 -278 0 320 115)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#29274E"/>
+      <stop offset=".62" stop-color="#171A35"/>
+      <stop offset="1" stop-color="#0B1022"/>
     </radialGradient>
-    <linearGradient id="rim" x1="88" y1="98" x2="552" y2="536" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#CFEFFF"/>
-      <stop offset=".14" stop-color="#6683B8"/>
-      <stop offset=".32" stop-color="#E3DCF3"/>
-      <stop offset=".52" stop-color="#6AE2E9"/>
-      <stop offset=".72" stop-color="#584E79"/>
-      <stop offset=".88" stop-color="#9AD9EA"/>
-      <stop offset="1" stop-color="#D9C4F5"/>
+    <linearGradient id="rim" x1="70" y1="83" x2="564" y2="555" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#EBD6FF"/>
+      <stop offset=".2" stop-color="#8577B8"/>
+      <stop offset=".43" stop-color="#61D9E8"/>
+      <stop offset=".66" stop-color="#51466F"/>
+      <stop offset=".84" stop-color="#9A8AC7"/>
+      <stop offset="1" stop-color="#62DDE8"/>
     </linearGradient>
-    <linearGradient id="gold" x1="210" y1="204" x2="430" y2="456" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#FFF2B2"/>
-      <stop offset=".18" stop-color="#CDAE5C"/>
-      <stop offset=".42" stop-color="#7A6031"/>
-      <stop offset=".62" stop-color="#F1D783"/>
-      <stop offset=".82" stop-color="#A47D39"/>
+    <linearGradient id="eyeBlue" x1="217" y1="214" x2="421" y2="423" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#142A9C"/>
+      <stop offset=".34" stop-color="#164FDB"/>
+      <stop offset=".66" stop-color="#2529A5"/>
+      <stop offset="1" stop-color="#10194D"/>
+    </linearGradient>
+    <radialGradient id="eyeCyan" cx="0" cy="0" r="1" gradientTransform="matrix(25 68 -68 25 299 274)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#D9FFFF"/>
+      <stop offset=".28" stop-color="#82F4F1"/>
+      <stop offset=".7" stop-color="#29BCD9"/>
+      <stop offset="1" stop-color="#1386C3"/>
+    </radialGradient>
+    <radialGradient id="eyeGold" cx="0" cy="0" r="1" gradientTransform="matrix(-42 55 -55 -42 349 289)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFF5C4"/>
+      <stop offset=".5" stop-color="#E1C572"/>
+      <stop offset="1" stop-color="#A87835"/>
+    </radialGradient>
+    <radialGradient id="pupil" cx="0" cy="0" r="1" gradientTransform="matrix(24 25 -25 24 306 304)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#25394D"/>
+      <stop offset=".58" stop-color="#09111D"/>
+      <stop offset="1" stop-color="#02040A"/>
+    </radialGradient>
+    <linearGradient id="circuit" x1="175" y1="205" x2="294" y2="435" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E5D2FF"/>
+      <stop offset=".48" stop-color="#70DDE9"/>
+      <stop offset="1" stop-color="#A690D4"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="210" y1="190" x2="435" y2="450" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFF4B8"/>
+      <stop offset=".22" stop-color="#CDAE5C"/>
+      <stop offset=".5" stop-color="#F3DB8D"/>
+      <stop offset=".78" stop-color="#A47D39"/>
       <stop offset="1" stop-color="#F8E9A8"/>
     </linearGradient>
-    <radialGradient id="iris" cx="0" cy="0" r="1" gradientTransform="matrix(0 -96 96 0 320 326)" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#A9FFFF"/>
-      <stop offset=".2" stop-color="#53D9E8"/>
-      <stop offset=".48" stop-color="#147BDD"/>
-      <stop offset=".74" stop-color="#282AA5"/>
-      <stop offset=".92" stop-color="#102760"/>
-      <stop offset="1" stop-color="#080D20"/>
-    </radialGradient>
-    <radialGradient id="pupil" cx="0" cy="0" r="1" gradientTransform="matrix(52 38 -38 52 306 310)" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#485A70"/>
-      <stop offset=".2" stop-color="#172239"/>
-      <stop offset=".62" stop-color="#080D1B"/>
-      <stop offset="1" stop-color="#010309"/>
-    </radialGradient>
-    <radialGradient id="irisInner" cx="0" cy="0" r="1" gradientTransform="matrix(-12 -62 62 -12 335 304)" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#E6FFFF"/>
-      <stop offset=".32" stop-color="#84F4F2"/>
-      <stop offset=".72" stop-color="#27B9DC"/>
-      <stop offset="1" stop-color="#1674C5"/>
-    </radialGradient>
-    <linearGradient id="eyeGold" x1="220" y1="218" x2="414" y2="420" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#FFF6C8"/>
-      <stop offset=".22" stop-color="#D8B75F"/>
-      <stop offset=".48" stop-color="#FFF0A5"/>
-      <stop offset=".72" stop-color="#A9782F"/>
-      <stop offset="1" stop-color="#F9E9A1"/>
-    </linearGradient>
-    <linearGradient id="eyeMetal" x1="205" y1="211" x2="430" y2="423" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#E6D8FA"/>
-      <stop offset=".28" stop-color="#7A7DA7"/>
-      <stop offset=".52" stop-color="#64EAF0"/>
-      <stop offset=".78" stop-color="#685A8A"/>
-      <stop offset="1" stop-color="#B8E8F0"/>
-    </linearGradient>
-    <filter id="eyeDepth" x="154" y="154" width="332" height="332" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
-      <feGaussianBlur in="SourceAlpha" stdDeviation="5" result="blur"/>
-      <feOffset dy="5"/>
-      <feComposite in2="SourceAlpha" operator="out" result="shadow"/>
-      <feColorMatrix values="0 0 0 0 0.01 0 0 0 0 0.02 0 0 0 0 0.08 0 0 0 .72 0"/>
-      <feBlend in2="SourceGraphic" mode="normal"/>
+    <filter id="coinShadow" x="13" y="12" width="614" height="626" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="17" stdDeviation="13" flood-color="#02030B" flood-opacity=".72"/>
     </filter>
-    <filter id="coinShadow" x="20" y="20" width="600" height="600" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
-      <feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#02030B" flood-opacity=".75"/>
-      <feDropShadow dx="0" dy="0" stdDeviation="12" flood-color="#72DDE7" flood-opacity=".18"/>
+    <filter id="eyeShadow" x="159" y="159" width="322" height="324" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#020613" flood-opacity=".8"/>
     </filter>
+    <path id="topText" d="M91 320a229 229 0 0 1 458 0"/>
+    <path id="bottomText" d="M91 320a229 229 0 0 0 458 0"/>
   </defs>
 
   <g filter="url(#coinShadow)">
-    <circle cx="326" cy="326" r="286" fill="#070B17" stroke="#202941" stroke-width="15"/>
-    <circle cx="323" cy="323" r="289" fill="#090F20" stroke="url(#rim)" stroke-opacity=".62" stroke-width="10"/>
-    <circle cx="320" cy="320" r="286" fill="#080D1D" stroke="url(#rim)" stroke-width="18"/>
-    <circle cx="320" cy="320" r="301" fill="none" stroke="url(#rim)" stroke-width="9" stroke-dasharray="2 4"/>
-    <circle cx="320" cy="320" r="294" fill="none" stroke="#080D1D" stroke-opacity=".82" stroke-width="6" stroke-dasharray="3 5"/>
-    <circle cx="320" cy="320" r="289" fill="none" stroke="#E0D4F5" stroke-opacity=".34" stroke-width="3" stroke-dasharray="1 7"/>
-    <circle cx="320" cy="320" r="274" fill="url(#bg)" stroke="#E1D6FA" stroke-opacity=".38" stroke-width="3"/>
-    <circle cx="320" cy="320" r="257" stroke="url(#rim)" stroke-opacity=".78" stroke-width="5" stroke-dasharray="3 8"/>
-    <circle cx="320" cy="320" r="244" stroke="#7AE1E9" stroke-opacity=".18" stroke-width="2"/>
+    <circle cx="320" cy="320" r="294" fill="#080B16" stroke="#232943" stroke-width="15"/>
+    <circle cx="320" cy="320" r="294" fill="none" stroke="url(#rim)" stroke-width="8" stroke-dasharray="2 4"/>
+    <circle cx="320" cy="320" r="283" fill="#111629" stroke="url(#rim)" stroke-width="12"/>
+    <circle cx="320" cy="320" r="270" fill="url(#face)" stroke="#DAD1F2" stroke-opacity=".55" stroke-width="3"/>
+    <circle cx="320" cy="320" r="255" stroke="url(#rim)" stroke-opacity=".74" stroke-width="5" stroke-dasharray="3 7"/>
+    <circle cx="320" cy="320" r="244" stroke="#71DDE7" stroke-opacity=".25" stroke-width="2"/>
 
-    <g stroke="#9AE6ED" stroke-width="2" stroke-linecap="round" opacity=".68">
-      <path d="M320 76v42M320 522v42M76 320h42M522 320h42"/>
-      <path d="M147 147l30 30M463 463l30 30M493 147l-30 30M177 463l-30 30"/>
+    <g stroke="#9AE6ED" stroke-width="2" stroke-linecap="round" opacity=".7">
+      <path d="M320 57v34M320 549v34M57 320h34M549 320h34"/>
+      <path d="m134 134 25 25m347 347 25 25m0-397-25 25M159 481l-25 25"/>
+    </g>
+    <g fill="#D5F7F7">
+      <circle cx="320" cy="58" r="3"/>
+      <circle cx="320" cy="582" r="3"/>
+      <circle cx="58" cy="320" r="3"/>
+      <circle cx="582" cy="320" r="3"/>
     </g>
 
-    <g fill="#BDECF2" opacity=".88">
-      <circle cx="320" cy="77" r="4"/>
-      <circle cx="320" cy="563" r="4"/>
-      <circle cx="77" cy="320" r="4"/>
-      <circle cx="563" cy="320" r="4"/>
+    <text fill="url(#rim)" font-family="Arial, Helvetica, sans-serif" font-size="38" font-weight="800" letter-spacing="5">
+      <textPath href="#topText" startOffset="50%" text-anchor="middle">NAZARSOL</textPath>
+    </text>
+    <text fill="url(#rim)" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="800" letter-spacing="6">
+      <textPath href="#bottomText" startOffset="50%" text-anchor="middle">$NAZAR</textPath>
+    </text>
+
+    <g stroke="url(#circuit)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".88">
+      <path d="M100 237h35l17 17h25l17 17h12"/>
+      <path d="M91 253h43l17 17h22"/>
+      <path d="M98 274h33l18 18h23"/>
+      <path d="M82 291h50l17 17h20"/>
+      <path d="M92 318h48l18-18h18"/>
+      <path d="M88 338h52l19 19h19"/>
+      <path d="M98 361h37l18 18h25l18 18h16"/>
+      <path d="M108 383h37l17 17h26"/>
+      <path d="M112 404h39l19 19h18"/>
+      <path d="M153 221v20m-18 12v22m-3 20v21m8 22v20m13 22v18m18 1v17"/>
+    </g>
+    <g transform="translate(640 0) scale(-1 1)" stroke="url(#circuit)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".88">
+      <path d="M100 237h35l17 17h25l17 17h12"/>
+      <path d="M91 253h43l17 17h22"/>
+      <path d="M98 274h33l18 18h23"/>
+      <path d="M82 291h50l17 17h20"/>
+      <path d="M92 318h48l18-18h18"/>
+      <path d="M88 338h52l19 19h19"/>
+      <path d="M98 361h37l18 18h25l18 18h16"/>
+      <path d="M108 383h37l17 17h26"/>
+      <path d="M112 404h39l19 19h18"/>
+      <path d="M153 221v20m-18 12v22m-3 20v21m8 22v20m13 22v18m18 1v17"/>
+    </g>
+    <g fill="#DDF8FA" stroke="#172445" stroke-width="2">
+      <circle cx="100" cy="237" r="5"/>
+      <circle cx="91" cy="253" r="5"/>
+      <circle cx="82" cy="291" r="5"/>
+      <circle cx="92" cy="318" r="5"/>
+      <circle cx="88" cy="338" r="5"/>
+      <circle cx="98" cy="361" r="5"/>
+      <circle cx="108" cy="383" r="5"/>
+      <circle cx="112" cy="404" r="5"/>
+    </g>
+    <g transform="translate(640 0) scale(-1 1)" fill="#DDF8FA" stroke="#172445" stroke-width="2">
+      <circle cx="100" cy="237" r="5"/>
+      <circle cx="91" cy="253" r="5"/>
+      <circle cx="82" cy="291" r="5"/>
+      <circle cx="92" cy="318" r="5"/>
+      <circle cx="88" cy="338" r="5"/>
+      <circle cx="98" cy="361" r="5"/>
+      <circle cx="108" cy="383" r="5"/>
+      <circle cx="112" cy="404" r="5"/>
     </g>
 
-    <g font-family="Arial, Helvetica, sans-serif" font-weight="800" letter-spacing="7" fill="url(#rim)">
-      <text x="320" y="132" text-anchor="middle" font-size="38">NAZARSOL</text>
-      <text x="320" y="542" text-anchor="middle" font-size="31" letter-spacing="8">$NAZAR</text>
+    <g filter="url(#eyeShadow)">
+      <circle cx="320" cy="320" r="153" fill="#0D1230" stroke="#302746" stroke-width="8"/>
+      <circle cx="320" cy="320" r="145" fill="url(#eyeBlue)" stroke="url(#gold)" stroke-width="6"/>
+      <circle cx="320" cy="320" r="111" fill="url(#eyeCyan)" stroke="#8BF4F4" stroke-width="5"/>
+      <circle cx="320" cy="320" r="80" fill="url(#eyeGold)" stroke="#FFF0A4" stroke-width="6"/>
+      <circle cx="320" cy="320" r="49" fill="url(#pupil)" stroke="url(#gold)" stroke-width="6"/>
+      <circle cx="320" cy="320" r="33" fill="#03060D" stroke="#1C293A" stroke-width="3"/>
+      <ellipse cx="309" cy="305" rx="12" ry="8" fill="#F6FFFF" fill-opacity=".82" transform="rotate(-35 309 305)"/>
+      <ellipse cx="335" cy="338" rx="6" ry="11" fill="#67E5EA" fill-opacity=".23" transform="rotate(22 335 338)"/>
+      <path d="M219 263a143 143 0 0 1 202 0" stroke="#FFFFFF" stroke-opacity=".3" stroke-width="3" stroke-linecap="round"/>
     </g>
-
-    <g stroke="#86DCE6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity=".68">
-      <path d="M320 151v24l-26 26v13M320 151v24l26 26v13"/>
-      <path d="M151 320h24l26-26h13M489 320h-24l-26-26h-13"/>
-      <path d="M200 200l18 18M440 200l-18 18M200 440l18-18M440 440l-18-18"/>
-      <path d="M294 426v15l26 26 26-26v-15M214 346h-15l-26-26 26-26h15M426 346h15l26-26-26-26h-15"/>
-    </g>
-    <g fill="#BDECF2" opacity=".9">
-      <circle cx="320" cy="152" r="4"/>
-      <circle cx="320" cy="467" r="4"/>
-      <circle cx="152" cy="320" r="4"/>
-      <circle cx="488" cy="320" r="4"/>
-      <circle cx="218" cy="218" r="3.5"/>
-      <circle cx="422" cy="218" r="3.5"/>
-      <circle cx="218" cy="422" r="3.5"/>
-      <circle cx="422" cy="422" r="3.5"/>
-    </g>
-
-    <g filter="url(#eyeDepth)">
-      <circle cx="320" cy="320" r="165" fill="#070B1B" stroke="#242D4B" stroke-width="10"/>
-      <circle cx="320" cy="320" r="157" fill="#10182F" stroke="url(#eyeMetal)" stroke-width="5"/>
-      <circle cx="320" cy="320" r="148" fill="url(#iris)" stroke="#D9C7F0" stroke-opacity=".72" stroke-width="3"/>
-      <circle cx="320" cy="320" r="132" fill="#171E56" stroke="url(#eyeGold)" stroke-width="8"/>
-      <circle cx="320" cy="320" r="119" fill="url(#iris)" stroke="#1566C4" stroke-width="4"/>
-      <circle cx="320" cy="320" r="99" fill="url(#irisInner)" stroke="url(#eyeMetal)" stroke-width="6"/>
-      <circle cx="320" cy="320" r="80" fill="url(#eyeGold)" stroke="#FFF3B4" stroke-width="5"/>
-      <circle cx="320" cy="320" r="67" fill="#D4B45D" stroke="#664B25" stroke-width="4"/>
-      <circle cx="320" cy="320" r="57" fill="url(#irisInner)" stroke="#F8E8A0" stroke-width="5"/>
-      <circle cx="320" cy="320" r="43" fill="url(#pupil)" stroke="url(#eyeGold)" stroke-width="6"/>
-      <circle cx="320" cy="320" r="28" fill="#050811" stroke="#1C293A" stroke-width="3"/>
-      <ellipse cx="307" cy="301" rx="13" ry="8" fill="#F6FFFF" fill-opacity=".78" transform="rotate(-35 307 301)"/>
-      <ellipse cx="338" cy="340" rx="8" ry="15" fill="#72F1EE" fill-opacity=".19" transform="rotate(22 338 340)"/>
-      <circle cx="320" cy="320" r="151" fill="none" stroke="#F2E8FF" stroke-opacity=".3" stroke-width="2"/>
-      <path d="M213 251A148 148 0 0 1 427 251" stroke="#FFFFFF" stroke-opacity=".38" stroke-width="4" stroke-linecap="round"/>
-    </g>
-
-    <g fill="none">
-      <circle cx="320" cy="320" r="174" stroke="#050919" stroke-width="12"/>
-      <circle cx="320" cy="320" r="174" stroke="url(#gold)" stroke-width="5"/>
-      <circle cx="320" cy="320" r="168" stroke="#61DAE4" stroke-opacity=".8" stroke-width="2"/>
-    </g>
-
-    <circle cx="320" cy="320" r="190" stroke="#D4C3F1" stroke-opacity=".12" stroke-width="2" stroke-dasharray="2 10"/>
   </g>
 </svg>
