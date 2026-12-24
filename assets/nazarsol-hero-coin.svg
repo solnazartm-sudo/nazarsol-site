@@ -84,6 +84,31 @@
     </text>
 
     <g stroke="url(#circuit)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".88">
+      <path d="M174 213h31l18-18h20v-18h19v-16"/>
+      <path d="M184 231h39l16-16h23v-16h15"/>
+      <path d="M198 249h30l15-15h22"/>
+      <path d="M205 190v20m38-31v18"/>
+    </g>
+    <g transform="translate(640 0) scale(-1 1)" stroke="url(#circuit)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".88">
+      <path d="M174 213h31l18-18h20v-18h19v-16"/>
+      <path d="M184 231h39l16-16h23v-16h15"/>
+      <path d="M198 249h30l15-15h22"/>
+      <path d="M205 190v20m38-31v18"/>
+    </g>
+    <g fill="#DDF8FA" stroke="#172445" stroke-width="2">
+      <circle cx="174" cy="213" r="5"/>
+      <circle cx="184" cy="231" r="5"/>
+      <circle cx="198" cy="249" r="5"/>
+      <circle cx="243" cy="177" r="4"/>
+    </g>
+    <g transform="translate(640 0) scale(-1 1)" fill="#DDF8FA" stroke="#172445" stroke-width="2">
+      <circle cx="174" cy="213" r="5"/>
+      <circle cx="184" cy="231" r="5"/>
+      <circle cx="198" cy="249" r="5"/>
+      <circle cx="243" cy="177" r="4"/>
+    </g>
+
+    <g stroke="url(#circuit)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".88">
       <path d="M100 237h35l17 17h25l17 17h12"/>
       <path d="M91 253h43l17 17h22"/>
       <path d="M98 274h33l18 18h23"/>
