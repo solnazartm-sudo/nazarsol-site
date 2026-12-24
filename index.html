@@ -210,27 +210,57 @@
       user-select: none;
     }
     .coin-stage:active { cursor: grabbing; }
-    .coin-art-shell {
+    .coin-scene {
       position: relative;
-      z-index: 1;
       display: grid;
       width: min(470px, 96%);
       aspect-ratio: 1;
+      margin: 0 auto;
       place-items: center;
+      perspective: 1000px;
       transform-style: preserve-3d;
-      pointer-events: none;
-      transform: rotateX(var(--coin-x, 0deg)) rotateY(calc(var(--coin-y, 0deg) + var(--coin-auto-y, 0deg)));
+      transform: rotateX(var(--coin-x, 0deg)) rotateY(var(--coin-y, 0deg));
       transition: transform .12s ease-out;
       will-change: transform;
     }
-    .coin-art {
+    .coin {
       position: relative;
-      z-index: 1;
       width: 100%;
-      height: auto;
-      overflow: visible;
+      height: 100%;
+      transform-style: preserve-3d;
+      animation: spinCoin 10s linear infinite;
     }
-    .coin-stage.is-dragging .coin-art-shell { transition: none; }
+    .coin-face {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      border: 2px solid rgba(0, 210, 255, .4);
+      border-radius: 50%;
+      backface-visibility: hidden;
+      box-shadow: 0 0 35px rgba(0, 210, 255, .35), inset 0 0 15px rgba(245, 197, 66, .4);
+    }
+    .coin-face img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.18);
+    }
+    .coin-front { transform: translateZ(10px); }
+    .coin-back { transform: rotateY(180deg) translateZ(10px); }
+    .coin-edge {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: linear-gradient(90deg, #1b2845, #00d2ff, #f5c542, #7c3aed, #1b2845);
+      transform: translateZ(0);
+      box-shadow: 0 0 20px rgba(0, 210, 255, .5);
+    }
+    @keyframes spinCoin {
+      to { transform: rotateY(360deg); }
+    }
+    .coin-stage:hover .coin,
+    .coin-stage.is-dragging .coin { animation-play-state: paused; }
+    .coin-stage.is-dragging .coin-scene { transition: none; }
     .drag-hint {
       position: absolute;
       left: 50%;
@@ -406,7 +436,7 @@
       .hero-actions { justify-content: center; }
       .hero-meta { justify-content: center; }
       .coin-stage { min-height: clamp(500px, 62vw, 560px); }
-      .coin-art-shell { width: min(380px, 96%); }
+      .coin-scene { width: min(380px, 96%); }
       .section-heading { align-items: start; flex-direction: column; gap: 9px; }
       .lore { grid-template-columns: 1fr; justify-items: center; text-align: center; }
       .lore p { margin-inline: auto; }
@@ -422,7 +452,7 @@
       h1 { font-size: clamp(2.25rem, 10.4vw, 3.2rem); }
       .hero-meta { gap: 11px; font-size: .66rem; }
       .coin-stage { min-height: max(480px, 110vw); }
-      .coin-art-shell { width: min(380px, 96%); }
+      .coin-scene { width: min(380px, 96%); }
       .hero-caption { right: 50%; bottom: 18px; transform: translateX(50%); font-size: .62rem; white-space: nowrap; }
       .drag-hint { bottom: -20px; font-size: .62rem; white-space: nowrap; }
       .ca-bar { align-items: stretch; flex-direction: column; padding: 13px; }
@@ -441,7 +471,8 @@
         animation-iteration-count: 1 !important;
         transition-duration: .01ms !important;
       }
-      .coin-art-shell { transition: none; }
+      .coin-scene { transition: none; }
+      .coin { animation: none; }
     }
   </style>
 </head>
@@ -485,8 +516,16 @@
       </div>
 
       <div class="coin-stage" role="img" tabindex="0" aria-label="Interactive NAZARSOL coin. Drag or use left and right arrow keys to rotate.">
-        <div class="coin-art-shell">
-          <img class="coin-art" src="assets/nazarsol-hero-coin.svg?v=11" alt="NAZARSOL coin with a concentric blue Nazar eye">
+        <div class="coin-scene">
+          <div class="coin">
+            <div class="coin-face coin-front">
+              <img src="assets/nazarsol-hero-coin.svg?v=12" alt="NAZARSOL coin front">
+            </div>
+            <div class="coin-face coin-back">
+              <img src="assets/nazarsol-hero-coin.svg?v=12" alt="NAZARSOL coin reverse">
+            </div>
+            <div class="coin-edge" aria-hidden="true"></div>
+          </div>
         </div>
         <span class="hero-caption"><strong>NAZAR</strong> / Solana token</span>
         <span class="drag-hint" aria-hidden="true">Drag to rotate</span>
@@ -585,8 +624,7 @@
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const coinStage = document.querySelector(".coin-stage");
-    const coinArt = document.querySelector(".coin-art");
-    const coinShell = document.querySelector(".coin-art-shell");
+    const coinShell = document.querySelector(".coin-scene");
     let dragging = false;
     let rotationX = 0;
     let rotationY = 0;
@@ -598,22 +636,10 @@
     let lastMoveX = 0;
     let momentumY = 0;
     let inertiaFrame = 0;
-    let autoRotationY = 0;
-    let autoSpinFrame = 0;
 
     function updateCoin() {
       coinShell.style.setProperty("--coin-x", `${rotationX.toFixed(2)}deg`);
       coinShell.style.setProperty("--coin-y", `${rotationY.toFixed(2)}deg`);
-    }
-
-    function runAutoSpin() {
-      if (!reducedMotion.matches) {
-        if (!dragging) {
-          autoRotationY = normalizeRotation(autoRotationY + 0.08);
-          coinShell.style.setProperty("--coin-auto-y", `${autoRotationY.toFixed(2)}deg`);
-        }
-        autoSpinFrame = requestAnimationFrame(runAutoSpin);
-      }
     }
 
     function normalizeRotation(value) {
@@ -674,12 +700,6 @@
       if (event.key === "ArrowUp") rotationX = Math.max(-22, rotationX - 4);
       if (event.key === "ArrowDown") rotationX = Math.min(22, rotationX + 4);
       updateCoin();
-    });
-
-    runAutoSpin();
-    reducedMotion.addEventListener("change", () => {
-      cancelAnimationFrame(autoSpinFrame);
-      if (!reducedMotion.matches) runAutoSpin();
     });
 
     const canvas = document.querySelector("#particles");
