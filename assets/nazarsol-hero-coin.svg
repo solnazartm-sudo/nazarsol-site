@@ -53,6 +53,9 @@
     <filter id="eyeShadow" x="159" y="159" width="322" height="324" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
       <feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#020613" flood-opacity=".8"/>
     </filter>
+    <filter id="traceShadow" x="40" y="130" width="560" height="390" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="2" stdDeviation="1.2" flood-color="#080B1D" flood-opacity=".9"/>
+    </filter>
     <path id="topText" d="M91 320a229 229 0 0 1 458 0"/>
     <path id="bottomText" d="M91 320a229 229 0 0 0 458 0"/>
   </defs>
@@ -83,74 +86,104 @@
       <textPath href="#bottomText" startOffset="50%" text-anchor="middle">$NAZAR</textPath>
     </text>
 
-    <g stroke="url(#circuit)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".88">
-      <path d="M174 213h31l18-18h20v-18h19v-16"/>
-      <path d="M184 231h39l16-16h23v-16h15"/>
-      <path d="M198 249h30l15-15h22"/>
-      <path d="M205 190v20m38-31v18"/>
+    <g filter="url(#traceShadow)" stroke="url(#circuit)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" opacity=".92">
+      <path d="M258 140v24l14 14v20m6-68v31l12 12v21m8-74v31l8 8v23m14-51v44m14-37v31l-8 8v23m20-77v31l-12 12v21m18-67v24l-14 14v20"/>
+      <path d="M286 472v23l-16 16v17m32-54v33l-10 10v19m28-64v36m7-36v34l10 10v17m17-40v23l16 16v17"/>
     </g>
-    <g transform="translate(640 0) scale(-1 1)" stroke="url(#circuit)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".88">
-      <path d="M174 213h31l18-18h20v-18h19v-16"/>
-      <path d="M184 231h39l16-16h23v-16h15"/>
-      <path d="M198 249h30l15-15h22"/>
-      <path d="M205 190v20m38-31v18"/>
-    </g>
-    <g fill="#DDF8FA" stroke="#172445" stroke-width="2">
-      <circle cx="174" cy="213" r="5"/>
-      <circle cx="184" cy="231" r="5"/>
-      <circle cx="198" cy="249" r="5"/>
-      <circle cx="243" cy="177" r="4"/>
-    </g>
-    <g transform="translate(640 0) scale(-1 1)" fill="#DDF8FA" stroke="#172445" stroke-width="2">
-      <circle cx="174" cy="213" r="5"/>
-      <circle cx="184" cy="231" r="5"/>
-      <circle cx="198" cy="249" r="5"/>
-      <circle cx="243" cy="177" r="4"/>
+    <g filter="url(#traceShadow)" stroke="url(#circuit)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" opacity=".92">
+      <path d="M104 205c15 8 25 19 37 34l17 19h34l18 18"/>
+      <path d="M119 190c17 8 30 22 42 39l17 19h38l14 15"/>
+      <path d="M145 178c13 12 24 27 35 44l17 24 16 17"/>
+      <path d="M164 168c10 18 21 38 32 56l17 29"/>
+      <path d="M78 282h57l17-18h35l16 16h13"/>
+      <path d="M82 298h55l17-17h36l15 15h12"/>
+      <path d="M88 315h52l17-17h35l14 14h12"/>
+      <path d="M79 331h57l18 18h36l17 17h14"/>
+      <path d="M85 349h52l19 19h38l17 17h13"/>
+      <path d="M96 369h44l19 20h33l18 18h14"/>
+      <path d="M107 389h42l19 20h32l18 18h17"/>
+      <path d="M119 409h38l20 21h31l18 18h15"/>
+      <path d="M146 249v28m-13 3v27m-4 1v25m9 8v22m13 2v23m17 1v23m18-123v20m10 1v20"/>
     </g>
 
-    <g stroke="url(#circuit)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".88">
-      <path d="M100 237h35l17 17h25l17 17h12"/>
-      <path d="M91 253h43l17 17h22"/>
-      <path d="M98 274h33l18 18h23"/>
-      <path d="M82 291h50l17 17h20"/>
-      <path d="M92 318h48l18-18h18"/>
-      <path d="M88 338h52l19 19h19"/>
-      <path d="M98 361h37l18 18h25l18 18h16"/>
-      <path d="M108 383h37l17 17h26"/>
-      <path d="M112 404h39l19 19h18"/>
-      <path d="M153 221v20m-18 12v22m-3 20v21m8 22v20m13 22v18m18 1v17"/>
+    <g transform="translate(640 0) scale(-1 1)" filter="url(#traceShadow)" stroke="url(#circuit)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" opacity=".92">
+      <path d="M104 205c15 8 25 19 37 34l17 19h34l18 18"/>
+      <path d="M119 190c17 8 30 22 42 39l17 19h38l14 15"/>
+      <path d="M145 178c13 12 24 27 35 44l17 24 16 17"/>
+      <path d="M164 168c10 18 21 38 32 56l17 29"/>
+      <path d="M78 282h57l17-18h35l16 16h13"/>
+      <path d="M82 298h55l17-17h36l15 15h12"/>
+      <path d="M88 315h52l17-17h35l14 14h12"/>
+      <path d="M79 331h57l18 18h36l17 17h14"/>
+      <path d="M85 349h52l19 19h38l17 17h13"/>
+      <path d="M96 369h44l19 20h33l18 18h14"/>
+      <path d="M107 389h42l19 20h32l18 18h17"/>
+      <path d="M119 409h38l20 21h31l18 18h15"/>
+      <path d="M146 249v28m-13 3v27m-4 1v25m9 8v22m13 2v23m17 1v23m18-123v20m10 1v20"/>
     </g>
-    <g transform="translate(640 0) scale(-1 1)" stroke="url(#circuit)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".88">
-      <path d="M100 237h35l17 17h25l17 17h12"/>
-      <path d="M91 253h43l17 17h22"/>
-      <path d="M98 274h33l18 18h23"/>
-      <path d="M82 291h50l17 17h20"/>
-      <path d="M92 318h48l18-18h18"/>
-      <path d="M88 338h52l19 19h19"/>
-      <path d="M98 361h37l18 18h25l18 18h16"/>
-      <path d="M108 383h37l17 17h26"/>
-      <path d="M112 404h39l19 19h18"/>
-      <path d="M153 221v20m-18 12v22m-3 20v21m8 22v20m13 22v18m18 1v17"/>
+
+    <g fill="url(#gold)" stroke="#172445" stroke-width="2">
+      <path d="M99 262h43l12 8h-43z"/>
+      <path d="M105 278h43l12 8h-43z"/>
+      <path d="M111 294h43l12 8h-43z"/>
     </g>
-    <g fill="#DDF8FA" stroke="#172445" stroke-width="2">
-      <circle cx="100" cy="237" r="5"/>
-      <circle cx="91" cy="253" r="5"/>
-      <circle cx="82" cy="291" r="5"/>
-      <circle cx="92" cy="318" r="5"/>
-      <circle cx="88" cy="338" r="5"/>
-      <circle cx="98" cy="361" r="5"/>
-      <circle cx="108" cy="383" r="5"/>
-      <circle cx="112" cy="404" r="5"/>
+    <g transform="translate(640 0) scale(-1 1)" fill="url(#gold)" stroke="#172445" stroke-width="2">
+      <path d="M99 262h43l12 8h-43z"/>
+      <path d="M105 278h43l12 8h-43z"/>
+      <path d="M111 294h43l12 8h-43z"/>
     </g>
-    <g transform="translate(640 0) scale(-1 1)" fill="#DDF8FA" stroke="#172445" stroke-width="2">
-      <circle cx="100" cy="237" r="5"/>
-      <circle cx="91" cy="253" r="5"/>
-      <circle cx="82" cy="291" r="5"/>
-      <circle cx="92" cy="318" r="5"/>
-      <circle cx="88" cy="338" r="5"/>
-      <circle cx="98" cy="361" r="5"/>
-      <circle cx="108" cy="383" r="5"/>
-      <circle cx="112" cy="404" r="5"/>
+
+    <g fill="none" stroke="#D7C8F0" stroke-width="3">
+      <circle cx="104" cy="205" r="7"/>
+      <circle cx="119" cy="190" r="6"/>
+      <circle cx="78" cy="282" r="7"/>
+      <circle cx="82" cy="298" r="6"/>
+      <circle cx="88" cy="315" r="7"/>
+      <circle cx="79" cy="331" r="6"/>
+      <circle cx="85" cy="349" r="7"/>
+      <circle cx="96" cy="369" r="6"/>
+      <circle cx="107" cy="389" r="7"/>
+      <circle cx="119" cy="409" r="6"/>
+      <circle cx="320" cy="160" r="6"/>
+      <circle cx="320" cy="512" r="7"/>
+    </g>
+    <g transform="translate(640 0) scale(-1 1)" fill="none" stroke="#D7C8F0" stroke-width="3">
+      <circle cx="104" cy="205" r="7"/>
+      <circle cx="119" cy="190" r="6"/>
+      <circle cx="78" cy="282" r="7"/>
+      <circle cx="82" cy="298" r="6"/>
+      <circle cx="88" cy="315" r="7"/>
+      <circle cx="79" cy="331" r="6"/>
+      <circle cx="85" cy="349" r="7"/>
+      <circle cx="96" cy="369" r="6"/>
+      <circle cx="107" cy="389" r="7"/>
+      <circle cx="119" cy="409" r="6"/>
+    </g>
+    <g fill="#CFF9FA" stroke="#182342" stroke-width="2">
+      <circle cx="104" cy="205" r="2.5"/>
+      <circle cx="119" cy="190" r="2"/>
+      <circle cx="78" cy="282" r="2.5"/>
+      <circle cx="82" cy="298" r="2"/>
+      <circle cx="88" cy="315" r="2.5"/>
+      <circle cx="79" cy="331" r="2"/>
+      <circle cx="85" cy="349" r="2.5"/>
+      <circle cx="96" cy="369" r="2"/>
+      <circle cx="107" cy="389" r="2.5"/>
+      <circle cx="119" cy="409" r="2"/>
+      <circle cx="320" cy="160" r="2"/>
+      <circle cx="320" cy="512" r="2.5"/>
+    </g>
+    <g transform="translate(640 0) scale(-1 1)" fill="#CFF9FA" stroke="#182342" stroke-width="2">
+      <circle cx="104" cy="205" r="2.5"/>
+      <circle cx="119" cy="190" r="2"/>
+      <circle cx="78" cy="282" r="2.5"/>
+      <circle cx="82" cy="298" r="2"/>
+      <circle cx="88" cy="315" r="2.5"/>
+      <circle cx="79" cy="331" r="2"/>
+      <circle cx="85" cy="349" r="2.5"/>
+      <circle cx="96" cy="369" r="2"/>
+      <circle cx="107" cy="389" r="2.5"/>
+      <circle cx="119" cy="409" r="2"/>
     </g>
 
     <g filter="url(#eyeShadow)">
