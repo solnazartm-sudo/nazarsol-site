@@ -97,6 +97,12 @@
         .joy-knob { position: absolute; left: 50%; top: 50%; width: 52px; height: 52px; margin: -26px 0 0 -26px; border-radius: 50%;
             background: radial-gradient(circle at 35% 30%, #e8fdff, #27d3ee 55%, #05577a); box-shadow: 0 0 16px rgba(0,240,255,0.8); pointer-events: none; }
         .rocket.idle .g-flame { opacity: 0.3; }
+        html.playing, html.playing body { overflow: hidden; height: 100%; }
+        html.playing .hero-viewport, html.playing .section-container, html.playing .site-footer, html.playing #rockets-bg { visibility: hidden; }
+        .g-bolt { position: absolute; left: 0; top: 0; width: 5px; height: 20px; border-radius: 3px; pointer-events: none; will-change: transform;
+            background: linear-gradient(180deg, #fff, #00f0ff); box-shadow: 0 0 10px #00f0ff, 0 0 18px rgba(0,240,255,0.6); }
+        .g-boom { position: absolute; left: 0; top: 0; border-radius: 50%; pointer-events: none;
+            background: radial-gradient(circle, #fff 0%, #ffd978 30%, rgba(255,90,20,0.8) 60%, transparent 72%); }
         .g-obj { position: absolute; left: 0; top: 0; border-radius: 50%; pointer-events: none; will-change: transform; }
         .g-coin { display: flex; align-items: center; justify-content: center; font: 900 15px 'Orbitron', sans-serif; color: #5a3a00;
             background: radial-gradient(circle at 35% 30%, #fff5cf, #e5b85c 60%, #9a6a1c); box-shadow: 0 0 16px rgba(229,184,92,0.9); }
@@ -761,7 +767,7 @@
     <div class="rockets burst" id="rockets-burst" aria-hidden="true"></div>
     <button class="pilot-btn" id="pilot-btn" type="button">🎮 PLAY THE GAME</button>
     <div class="pilot-hud" id="pilot-hud">
-        <div class="pilot-hint">Collect $ coins, dodge asteroids • Joystick / Arrows / WASD</div>
+        <div class="pilot-hint">Slide left / right • joystick, ← →, A D • auto-fire at asteroids</div>
         <div class="joy" id="joy"><div class="joy-knob" id="joy-knob"></div></div>
     </div>
     <div class="game-score" id="game-score"></div>
@@ -1690,29 +1696,32 @@
                     boom(r.left + r.width / 2, r.top + r.height / 2);
                 });
             });
-            // Game: steer the giant rocket, collect coins, dodge asteroids
+            // Game: ship slides along the bottom and shoots falling asteroids
             const pBtn = document.getElementById('pilot-btn');
             const pHud = document.getElementById('pilot-hud');
             const scoreEl = document.getElementById('game-score');
             const overEl = document.getElementById('game-over');
-            const keys = { u: 0, d: 0, l: 0, r: 0 };
-            const keyMap = { ArrowUp: 'u', w: 'u', W: 'u', ArrowDown: 'd', s: 'd', S: 'd', ArrowLeft: 'l', a: 'l', A: 'l', ArrowRight: 'r', d: 'r', D: 'r' };
+            const keys = { l: 0, r: 0, fire: 0 };
+            const keyMap = { ArrowLeft: 'l', a: 'l', A: 'l', ArrowRight: 'r', d: 'r', D: 'r', ' ': 'fire' };
             let g = null, raf = 0;
             const best = () => +(localStorage.getItem('nazarBest') || 0);
             function hud() { scoreEl.textContent = `SCORE ${g.score}  •  LIVES ${'♥'.repeat(g.lives)}  •  BEST ${Math.max(best(), g.score)}`; }
+            const shipY = () => innerHeight - (innerWidth <= 768 ? 170 : 110);
             function startGame() {
                 overEl.classList.remove('on');
                 bg.querySelectorAll('.giant').forEach(e => e.remove());
                 gameOn = true;
-                const size = Math.min(115, innerWidth * 0.22);
+                document.documentElement.classList.add('playing');
+                scrollTo(0, 0);
+                const size = Math.min(70, innerWidth * 0.16);
                 const el = document.createElement('div');
-                el.className = 'rocket giant idle';
+                el.className = 'rocket giant';
                 el.style.fontSize = size + 'px';
                 el.style.opacity = 1;
                 el.innerHTML = GIANT_SVG;
                 burst.appendChild(el);
-                g = { el, size, x: innerWidth * 0.3, y: innerHeight / 2, ang: 0, v: 0, last: performance.now(),
-                      score: 0, lives: 3, inv: 0, objs: [], tCoin: 0, tRock: 0 };
+                g = { el, size, x: innerWidth / 2, vx: 0, last: performance.now(), score: 0, lives: 3, inv: 0,
+                      rocks: [], bolts: [], tRock: 0.5, tFire: 0 };
                 pHud.classList.add('on'); scoreEl.classList.add('on');
                 pBtn.textContent = '■ QUIT GAME';
                 hud();
@@ -1723,9 +1732,10 @@
                 cancelAnimationFrame(raf);
                 if (g.score > best()) localStorage.setItem('nazarBest', g.score);
                 const finalScore = g.score, bestScore = best();
-                g.el.remove(); g.objs.forEach(o => o.el.remove());
+                g.el.remove(); g.rocks.forEach(o => o.el.remove()); g.bolts.forEach(o => o.el.remove());
                 g = null; gameOn = false;
-                Object.keys(keys).forEach(k => keys[k] = 0);
+                document.documentElement.classList.remove('playing');
+                keys.l = keys.r = keys.fire = 0;
                 pHud.classList.remove('on'); scoreEl.classList.remove('on');
                 pBtn.textContent = '🎮 PLAY THE GAME';
                 if (showOver) {
@@ -1734,64 +1744,75 @@
                 }
                 setTimeout(() => ambient(true), 3000);
             }
-            function spawn(type) {
-                const w = innerWidth, h = innerHeight;
-                const side = Math.floor(Math.random() * 4);
-                let x, y;
-                if (side === 0) { x = -60; y = rnd(0, h); } else if (side === 1) { x = w + 60; y = rnd(0, h); }
-                else if (side === 2) { x = rnd(0, w); y = -60; } else { x = rnd(0, w); y = h + 60; }
-                const ang = Math.atan2(rnd(h * 0.2, h * 0.8) - y, rnd(w * 0.2, w * 0.8) - x);
-                const sp = type === 'coin' ? rnd(70, 130) : rnd(110, 230) + Math.min(120, g.score);
-                const r = type === 'coin' ? 17 : rnd(18, 32);
+            function boom(x, y, r) {
                 const el = document.createElement('div');
-                el.className = 'g-obj ' + (type === 'coin' ? 'g-coin' : 'g-rock');
+                el.className = 'g-boom';
                 el.style.width = el.style.height = r * 2 + 'px';
-                if (type === 'coin') el.textContent = '$';
+                el.style.transform = `translate(${x - r}px,${y - r}px)`;
                 burst.appendChild(el);
-                g.objs.push({ el, type, x, y, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp, r });
+                const a = el.animate([{ opacity: 1, transform: `translate(${x - r}px,${y - r}px) scale(0.4)` }, { opacity: 0, transform: `translate(${x - r}px,${y - r}px) scale(1.7)` }], { duration: 380 });
+                a.onfinish = () => el.remove();
             }
             function tick(now) {
                 if (!g) return;
                 const dt = Math.min((now - g.last) / 1000, 0.05);
                 g.last = now;
-                let dx = keys.r - keys.l, dy = keys.d - keys.u, mag = 1;
-                if (joy.mag > 0.15) { dx = joy.x; dy = joy.y; mag = joy.mag; }
-                const moving = dx !== 0 || dy !== 0;
-                if (moving) {
-                    let diff = Math.atan2(dy, dx) - g.ang;
-                    diff = Math.atan2(Math.sin(diff), Math.cos(diff));
-                    g.ang += diff * Math.min(1, dt * 7);
-                    const target = 240 * mag;
-                    g.v = g.v < target ? Math.min(target, g.v + 500 * dt) : Math.max(target, g.v - 500 * dt);
-                } else {
-                    g.v = Math.max(0, g.v - 500 * dt);
-                }
-                g.x = Math.min(innerWidth - 20, Math.max(20, g.x + Math.cos(g.ang) * g.v * dt));
-                g.y = Math.min(innerHeight - 20, Math.max(20, g.y + Math.sin(g.ang) * g.v * dt));
-                const flip = Math.cos(g.ang) < 0 ? ' scaleY(-1)' : '';
-                g.el.style.transform = `translate(${g.x - g.size / 2}px,${g.y - g.size / 2}px) rotate(${g.ang}rad)${flip}`;
-                g.el.classList.toggle('idle', !moving && g.v < 5);
+                const W = innerWidth, y = shipY(), S = g.size;
+                let input = keys.r - keys.l;
+                if (joy.mag > 0.15) input = joy.x;
+                const targetV = input * 420;
+                g.vx += (targetV - g.vx) * Math.min(1, dt * 9);
+                g.x = Math.min(W - S * 0.4, Math.max(S * 0.4, g.x + g.vx * dt));
+                g.el.style.transform = `translate(${g.x - S / 2}px,${y - S / 2}px) rotate(-90deg)`;
+                g.el.classList.toggle('idle', Math.abs(g.vx) < 8);
                 g.inv = Math.max(0, g.inv - dt);
                 g.el.classList.toggle('hit', g.inv > 0);
 
-                g.tCoin -= dt; g.tRock -= dt;
-                if (g.tCoin <= 0) { spawn('coin'); g.tCoin = 1.1; }
-                if (g.tRock <= 0) { spawn('rock'); g.tRock = Math.max(0.45, 1.2 - g.score / 400); }
+                g.tRock -= dt;
+                if (g.tRock <= 0) {
+                    const r = rnd(18, 34);
+                    const el = document.createElement('div');
+                    el.className = 'g-obj g-rock';
+                    el.style.width = el.style.height = r * 2 + 'px';
+                    burst.appendChild(el);
+                    g.rocks.push({ el, x: rnd(r, W - r), y: -r * 2, vx: rnd(-40, 40), vy: rnd(90, 170) + Math.min(130, g.score * 0.6), r });
+                    g.tRock = Math.max(0.5, 1.15 - g.score / 500);
+                }
 
-                // Hit circles along the rocket's body: tail, center, nose
-                const c = Math.cos(g.ang), sn = Math.sin(g.ang), S = g.size;
-                const pts = [[-0.3, 0.14], [0.05, 0.16], [0.45, 0.14]].map(([o, r]) => [g.x + c * o * S, g.y + sn * o * S, r * S]);
-                for (let i = g.objs.length - 1; i >= 0; i--) {
-                    const o = g.objs[i];
+                // Auto-fire when an asteroid is in the ship's lane; Space fires manually
+                g.tFire -= dt;
+                const lane = g.rocks.some(o => o.y < y && Math.abs(o.x - g.x) < o.r + 16);
+                if ((lane || keys.fire) && g.tFire <= 0) {
+                    const el = document.createElement('div');
+                    el.className = 'g-bolt';
+                    burst.appendChild(el);
+                    g.bolts.push({ el, x: g.x, y: y - S * 0.7 });
+                    g.tFire = 0.26;
+                }
+                for (let i = g.bolts.length - 1; i >= 0; i--) {
+                    const b = g.bolts[i];
+                    b.y -= 760 * dt;
+                    b.el.style.transform = `translate(${b.x - 2.5}px,${b.y}px)`;
+                    if (b.y < -30) { b.el.remove(); g.bolts.splice(i, 1); }
+                }
+                const pts = [[0.4, 0.15], [0.05, 0.17], [-0.3, 0.14]].map(([o, r]) => [g.x, y - o * S, r * S]);
+                for (let i = g.rocks.length - 1; i >= 0; i--) {
+                    const o = g.rocks[i];
                     o.x += o.vx * dt; o.y += o.vy * dt;
                     o.el.style.transform = `translate(${o.x - o.r}px,${o.y - o.r}px)`;
-                    const out = o.x < -120 || o.x > innerWidth + 120 || o.y < -120 || o.y > innerHeight + 120;
-                    let hit = false;
-                    for (const [px, py, pr] of pts) if (Math.hypot(px - o.x, py - o.y) < pr + o.r) { hit = true; break; }
-                    if (hit && o.type === 'coin') { g.score += 10; hud(); }
-                    else if (hit && g.inv <= 0) { g.lives--; g.inv = 1.5; hud(); if (g.lives <= 0) { endGame(true); return; } }
-                    else hit = false;
-                    if (hit || out) { o.el.remove(); g.objs.splice(i, 1); }
+                    let dead = o.y > innerHeight + 80;
+                    for (let j = g.bolts.length - 1; j >= 0 && !dead; j--) {
+                        const b = g.bolts[j];
+                        if (Math.hypot(b.x - o.x, b.y + 10 - o.y) < o.r + 8) {
+                            b.el.remove(); g.bolts.splice(j, 1);
+                            g.score += 10; hud(); boom(o.x, o.y, o.r * 1.4); dead = true;
+                        }
+                    }
+                    if (!dead && g.inv <= 0 && pts.some(([px, py, pr]) => Math.hypot(px - o.x, py - o.y) < pr + o.r)) {
+                        g.lives--; g.inv = 1.5; hud(); boom(o.x, o.y, o.r * 1.4); dead = true;
+                        if (g.lives <= 0) { o.el.remove(); endGame(true); return; }
+                    }
+                    if (dead) { o.el.remove(); g.rocks.splice(i, 1); }
                 }
                 raf = requestAnimationFrame(tick);
             }
