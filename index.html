@@ -80,6 +80,34 @@
         @keyframes gPuff { 0% { transform: translateX(0) scale(0.4); opacity: 0.6; } 100% { transform: translateX(-90px) scale(2); opacity: 0; } }
         @keyframes flameFlicker { from { transform: scaleX(0.75) scaleY(0.85); } to { transform: scaleX(1.15) scaleY(1.1); } }
         @media (prefers-reduced-motion: reduce) { .rockets { display: none; } }
+        .pilot-btn {
+            position: fixed; left: 18px; bottom: 18px; z-index: 70; cursor: pointer;
+            font-family: 'Orbitron', sans-serif; font-weight: 800; font-size: 0.72rem; letter-spacing: 1px;
+            color: #02111e; background: linear-gradient(135deg, #e5b85c, #ffd978 50%, #00f0ff);
+            border: 1px solid rgba(255,243,196,0.85); border-radius: 10px; padding: 11px 16px;
+            box-shadow: 0 0 22px rgba(0,240,255,0.5); transition: 0.25s;
+        }
+        .pilot-btn:hover { transform: translateY(-2px); box-shadow: 0 0 32px rgba(0,240,255,0.9); }
+        .pilot-hud { position: fixed; right: 18px; bottom: 18px; z-index: 70; display: none; flex-direction: column; align-items: center; gap: 8px; }
+        .pilot-hud.on { display: flex; }
+        .pilot-hint { font-family: 'Rajdhani', sans-serif; font-weight: 700; font-size: 0.95rem; color: #cfe6f7; text-shadow: 0 2px 8px #000; }
+        .dpad { display: grid; grid-template-columns: repeat(3, 54px); grid-template-rows: repeat(3, 54px); gap: 6px; touch-action: none; }
+        .dpad button {
+            border-radius: 12px; border: 1px solid rgba(0,240,255,0.6); background: rgba(2,12,28,0.72);
+            color: #7df9ff; font-size: 1.2rem; cursor: pointer; box-shadow: 0 0 14px rgba(0,240,255,0.3);
+            touch-action: none; user-select: none; -webkit-user-select: none;
+        }
+        .dpad button:active { background: rgba(0,240,255,0.3); }
+        .dpad .u { grid-column: 2; grid-row: 1; } .dpad .l { grid-column: 1; grid-row: 2; }
+        .dpad .r { grid-column: 3; grid-row: 2; } .dpad .d { grid-column: 2; grid-row: 3; }
+        .rocket.idle .g-flame { opacity: 0.3; }
+        .g-flame { transition: opacity 0.3s; }
+        @media (max-width: 768px) {
+            .dpad { grid-template-columns: repeat(3, 46px); grid-template-rows: repeat(3, 46px); }
+            .pilot-btn { font-size: 0.62rem; padding: 9px 11px; left: 10px; bottom: 10px; }
+            .pilot-hud { right: 10px; bottom: 10px; }
+            .pilot-hint { display: none; }
+        }
         #galaxy-canvas {
             position: fixed; inset: 0; width: 100%; height: 100%;
             z-index: -3; pointer-events: none;
@@ -720,6 +748,16 @@
     <canvas id="galaxy-canvas"></canvas>
     <div class="rockets" id="rockets-bg" aria-hidden="true"></div>
     <div class="rockets burst" id="rockets-burst" aria-hidden="true"></div>
+    <button class="pilot-btn" id="pilot-btn" type="button">🚀 PILOT THE ROCKET</button>
+    <div class="pilot-hud" id="pilot-hud">
+        <div class="pilot-hint">Arrow keys / WASD or buttons</div>
+        <div class="dpad">
+            <button class="u" data-dir="u" aria-label="Up">▲</button>
+            <button class="l" data-dir="l" aria-label="Left">◀</button>
+            <button class="r" data-dir="r" aria-label="Right">▶</button>
+            <button class="d" data-dir="d" aria-label="Down">▼</button>
+        </div>
+    </div>
     <div class="bg-vignette"></div>
 
     <div class="hero-viewport">
@@ -1637,6 +1675,65 @@
                     const r = btn.getBoundingClientRect();
                     boom(r.left + r.width / 2, r.top + r.height / 2);
                 });
+            });
+            // User-piloted giant rocket
+            const pBtn = document.getElementById('pilot-btn');
+            const pHud = document.getElementById('pilot-hud');
+            const keys = { u: 0, d: 0, l: 0, r: 0 };
+            let pilot = null, raf = 0;
+            const keyMap = { ArrowUp: 'u', w: 'u', W: 'u', ArrowDown: 'd', s: 'd', S: 'd', ArrowLeft: 'l', a: 'l', A: 'l', ArrowRight: 'r', d: 'r', D: 'r' };
+            function startPilot() {
+                const size = Math.min(190, innerWidth * 0.3);
+                const el = document.createElement('div');
+                el.className = 'rocket giant idle';
+                el.style.fontSize = size + 'px';
+                el.style.opacity = 1;
+                el.innerHTML = GIANT_SVG;
+                burst.appendChild(el);
+                pilot = { el, size, x: innerWidth / 2, y: innerHeight / 2, ang: 0, v: 0, last: performance.now() };
+                pHud.classList.add('on');
+                pBtn.textContent = '🛬 LAND THE ROCKET';
+                raf = requestAnimationFrame(tick);
+            }
+            function stopPilot() {
+                cancelAnimationFrame(raf);
+                pilot.el.remove(); pilot = null;
+                Object.keys(keys).forEach(k => keys[k] = 0);
+                pHud.classList.remove('on');
+                pBtn.textContent = '🚀 PILOT THE ROCKET';
+            }
+            function tick(now) {
+                if (!pilot) return;
+                const dt = Math.min((now - pilot.last) / 1000, 0.05);
+                pilot.last = now;
+                const dx = keys.r - keys.l, dy = keys.d - keys.u;
+                const moving = dx !== 0 || dy !== 0;
+                if (moving) {
+                    const target = Math.atan2(dy, dx);
+                    let diff = target - pilot.ang;
+                    diff = Math.atan2(Math.sin(diff), Math.cos(diff));
+                    pilot.ang += diff * Math.min(1, dt * 8);
+                    pilot.v = Math.min(420, pilot.v + 900 * dt);
+                } else {
+                    pilot.v = Math.max(0, pilot.v - 700 * dt);
+                }
+                pilot.x = Math.min(innerWidth - 20, Math.max(20, pilot.x + Math.cos(pilot.ang) * pilot.v * dt));
+                pilot.y = Math.min(innerHeight - 20, Math.max(20, pilot.y + Math.sin(pilot.ang) * pilot.v * dt));
+                const flip = Math.cos(pilot.ang) < 0 ? ' scaleY(-1)' : '';
+                pilot.el.style.transform = `translate(${pilot.x - pilot.size / 2}px,${pilot.y - pilot.size / 2}px) rotate(${pilot.ang}rad)${flip}`;
+                pilot.el.classList.toggle('idle', !moving && pilot.v < 5);
+                raf = requestAnimationFrame(tick);
+            }
+            pBtn.addEventListener('click', () => (pilot ? stopPilot() : startPilot()));
+            addEventListener('keydown', e => {
+                if (!pilot || !keyMap[e.key]) return;
+                keys[keyMap[e.key]] = 1; e.preventDefault();
+            });
+            addEventListener('keyup', e => { if (keyMap[e.key]) keys[keyMap[e.key]] = 0; });
+            pHud.querySelectorAll('.dpad button').forEach(b => {
+                const k = b.dataset.dir;
+                b.addEventListener('pointerdown', e => { e.preventDefault(); keys[k] = 1; });
+                ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => b.addEventListener(ev, () => { keys[k] = 0; }));
             });
         })();
     </script>
