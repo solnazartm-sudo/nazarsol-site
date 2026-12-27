@@ -62,17 +62,8 @@
             filter: blur(50px); transform: rotate(-14deg);
         }
         .rockets { position: fixed; inset: 0; z-index: -3; pointer-events: none; overflow: hidden; }
-        .rocket {
-            position: absolute; left: var(--x); bottom: -60px; font-size: var(--s);
-            opacity: 0; filter: drop-shadow(0 0 8px rgba(0,240,255,0.6));
-            animation: rocketFly var(--d) linear var(--delay) infinite;
-        }
-        @keyframes rocketFly {
-            0% { transform: translate(0, 0) rotate(0deg); opacity: 0; }
-            8% { opacity: 0.75; }
-            92% { opacity: 0.75; }
-            100% { transform: translate(var(--dx), -115vh) rotate(0deg); opacity: 0; }
-        }
+        .rockets.burst { z-index: 60; }
+        .rocket { position: absolute; left: 0; top: 0; opacity: 0; will-change: transform, opacity; filter: drop-shadow(0 0 8px rgba(0,240,255,0.6)); }
         @media (prefers-reduced-motion: reduce) { .rockets { display: none; } }
         #galaxy-canvas {
             position: fixed; inset: 0; width: 100%; height: 100%;
@@ -712,14 +703,8 @@
     <div class="nebula-clouds"></div>
     <div class="cosmic-ribbon"></div>
     <canvas id="galaxy-canvas"></canvas>
-    <div class="rockets" aria-hidden="true">
-        <i class="fa-solid fa-rocket rocket" style="--x:8%;--s:16px;--d:19s;--delay:0s;--dx:12vw;color:#7df9ff"></i>
-        <i class="fa-solid fa-rocket rocket" style="--x:22%;--s:12px;--d:24s;--delay:5s;--dx:-8vw;color:#e5b85c"></i>
-        <i class="fa-solid fa-rocket rocket" style="--x:40%;--s:18px;--d:21s;--delay:9s;--dx:10vw;color:#a855f7"></i>
-        <i class="fa-solid fa-rocket rocket" style="--x:58%;--s:13px;--d:26s;--delay:2s;--dx:-12vw;color:#7df9ff"></i>
-        <i class="fa-solid fa-rocket rocket" style="--x:74%;--s:15px;--d:20s;--delay:12s;--dx:8vw;color:#e5b85c"></i>
-        <i class="fa-solid fa-rocket rocket" style="--x:90%;--s:11px;--d:23s;--delay:7s;--dx:-10vw;color:#14f195"></i>
-    </div>
+    <div class="rockets" id="rockets-bg" aria-hidden="true"></div>
+    <div class="rockets burst" id="rockets-burst" aria-hidden="true"></div>
     <div class="bg-vignette"></div>
 
     <div class="hero-viewport">
@@ -1546,6 +1531,58 @@
             requestAnimationFrame(renderGalaxy);
         }
         renderGalaxy();
+        // Rockets: drift in random directions; burst on BUY click
+        (function () {
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            const bg = document.getElementById('rockets-bg');
+            const burst = document.getElementById('rockets-burst');
+            const colors = ['#7df9ff', '#e5b85c', '#a855f7', '#14f195', '#ffffff'];
+            const rnd = (a, b) => a + Math.random() * (b - a);
+            // Font Awesome rocket points up-right (-45deg)
+            function fly(layer, x, y, angle, dist, size, dur, peak) {
+                const el = document.createElement('i');
+                el.className = 'fa-solid fa-rocket rocket';
+                el.style.fontSize = size + 'px';
+                el.style.color = colors[Math.floor(Math.random() * colors.length)];
+                layer.appendChild(el);
+                const rot = angle * 180 / Math.PI + 45;
+                const tx = x + Math.cos(angle) * dist, ty = y + Math.sin(angle) * dist;
+                const anim = el.animate([
+                    { transform: `translate(${x}px,${y}px) rotate(${rot}deg)`, opacity: 0 },
+                    { transform: `translate(${x + (tx - x) * 0.1}px,${y + (ty - y) * 0.1}px) rotate(${rot}deg)`, opacity: peak, offset: 0.1 },
+                    { transform: `translate(${x + (tx - x) * 0.9}px,${y + (ty - y) * 0.9}px) rotate(${rot}deg)`, opacity: peak, offset: 0.9 },
+                    { transform: `translate(${tx}px,${ty}px) rotate(${rot}deg)`, opacity: 0 }
+                ], { duration: dur, easing: 'linear' });
+                anim.onfinish = () => el.remove();
+            }
+            function ambient() {
+                const w = innerWidth, h = innerHeight;
+                const dirs = [
+                    () => [-30, rnd(0, h), rnd(-0.5, 0.5)],            // left -> right
+                    () => [w + 30, rnd(0, h), Math.PI + rnd(-0.5, 0.5)], // right -> left
+                    () => [rnd(0, w), -30, Math.PI / 2 + rnd(-0.6, 0.6)], // top -> down
+                    () => [rnd(0, w), h + 30, -Math.PI / 2 + rnd(-0.6, 0.6)] // bottom -> up
+                ];
+                const [x, y, ang] = dirs[Math.floor(Math.random() * 4)]();
+                fly(bg, x, y, ang, Math.max(w, h) * 1.3, rnd(11, 20), rnd(14000, 24000), 0.7);
+            }
+            for (let i = 0; i < 5; i++) setTimeout(ambient, i * 700);
+            setInterval(() => { if (!document.hidden && bg.children.length < 10) ambient(); }, 2200);
+
+            function boom(cx, cy) {
+                const n = innerWidth < 600 ? 30 : 50;
+                for (let i = 0; i < n; i++) {
+                    const ang = rnd(0, Math.PI * 2);
+                    setTimeout(() => fly(burst, cx, cy, ang, rnd(250, Math.max(innerWidth, innerHeight)), rnd(14, 30), rnd(1800, 3600), 1), i * 20);
+                }
+            }
+            document.querySelectorAll('.btn-buy-top, a[href="#how-to-buy"]').forEach(btn => {
+                btn.addEventListener('click', e => {
+                    const r = btn.getBoundingClientRect();
+                    boom(r.left + r.width / 2, r.top + r.height / 2);
+                });
+            });
+        })();
     </script>
 </body>
 </html>
