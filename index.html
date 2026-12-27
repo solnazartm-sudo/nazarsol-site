@@ -1728,7 +1728,38 @@
                 <ellipse cx="50" cy="76" rx="22" ry="14" fill="#e8a8a0" stroke="#1a0a05" stroke-width="2"/>
                 <ellipse cx="41" cy="74" rx="4" ry="5" fill="#511"/><ellipse cx="59" cy="74" rx="4" ry="5" fill="#511"/>
                 <circle cx="50" cy="88" r="7" fill="none" stroke="#ffd24d" stroke-width="3"/>${eyes}</svg>`;
-            const monster = h => (Math.random() < 0.5 ? bear : bull)(h);
+            const rug = h => `<svg viewBox="0 0 100 100"><g stroke="#3a0a0a" stroke-width="3"><rect x="14" y="30" width="72" height="56" rx="4" fill="hsl(${h},70%,38%)"/>
+                <ellipse cx="50" cy="30" rx="36" ry="9" fill="hsl(${h},70%,50%)"/></g>
+                <rect x="22" y="38" width="56" height="42" fill="none" stroke="#ffd24d" stroke-width="3" stroke-dasharray="6 3"/>
+                <path d="M18 86 V96 M26 86 V96 M34 86 V96 M42 86 V96 M50 86 V96 M58 86 V96 M66 86 V96 M74 86 V96 M82 86 V96" stroke="#ffd24d" stroke-width="3"/>${eyes}
+                <path d="M34 72 L42 66 L50 72 L58 66 L66 72" fill="none" stroke="#fff" stroke-width="3"/></svg>`;
+            const ghost = h => `<svg viewBox="0 0 100 100"><path d="M18 92 V46 C18 8 82 8 82 46 V92 L71 82 L60 92 L50 82 L40 92 L29 82 Z" fill="#d8dcff" stroke="#4a3a9a" stroke-width="3"/>
+                <ellipse cx="38" cy="44" rx="8" ry="11" fill="#111"/><ellipse cx="62" cy="44" rx="8" ry="11" fill="#111"/>
+                <circle cx="38" cy="46" r="3" fill="#f33"/><circle cx="62" cy="46" r="3" fill="#f33"/>
+                <ellipse cx="50" cy="70" rx="11" ry="13" fill="#111"/><path d="M26 30 L44 38 M74 30 L56 38" stroke="#4a3a9a" stroke-width="4" stroke-linecap="round"/></svg>`;
+            const robber = h => `<svg viewBox="0 0 100 100"><circle cx="50" cy="60" r="32" fill="#e8c39e" stroke="#3a2210" stroke-width="3"/>
+                <ellipse cx="50" cy="36" rx="42" ry="9" fill="#222" stroke="#000" stroke-width="2"/><path d="M26 36 C26 10 74 10 74 36 Z" fill="#333" stroke="#000" stroke-width="2"/><rect x="26" y="30" width="48" height="6" fill="#c22"/>
+                <rect x="17" y="46" width="66" height="16" rx="6" fill="#111"/><ellipse cx="36" cy="54" rx="7" ry="4" fill="#fff"/><ellipse cx="64" cy="54" rx="7" ry="4" fill="#fff"/>
+                <circle cx="37" cy="54" r="3" fill="#e00"/><circle cx="63" cy="54" r="3" fill="#e00"/>
+                <path d="M30 74 Q50 92 70 74 Z" fill="#fff" stroke="#200" stroke-width="2"/><rect x="45" y="75" width="6" height="6" fill="#ffd24d"/>
+                <text x="50" y="26" text-anchor="middle" font-size="14" font-weight="900" fill="#ffd24d" font-family="Orbitron,sans-serif">$</text></svg>`;
+            const hacker = h => `<svg viewBox="0 0 100 100"><path d="M8 96 C8 70 20 60 50 60 C80 60 92 70 92 96 Z" fill="#111" stroke="#0f0" stroke-width="2"/>
+                <circle cx="50" cy="46" r="38" fill="#0b0b0b" stroke="#0f0" stroke-width="3"/><ellipse cx="50" cy="50" rx="26" ry="28" fill="#031a08" stroke="#0a5" stroke-width="2"/>
+                <text x="26" y="36" font-size="9" fill="#0f0" font-family="monospace">01 10</text><text x="30" y="82" font-size="9" fill="#0f0" font-family="monospace">1011</text>
+                <path d="M30 46 L46 52 L30 56 Z M70 46 L54 52 L70 56 Z" fill="#0f0"/><circle cx="38" cy="51" r="2" fill="#000"/><circle cx="62" cy="51" r="2" fill="#000"/>
+                <path d="M34 68 L42 64 L50 68 L58 64 L66 68" fill="none" stroke="#0f0" stroke-width="3"/></svg>`;
+            const whale = h => `<svg viewBox="0 0 100 100"><path d="M30 28 L30 12 M30 28 L20 16 M30 28 L40 16" stroke="#7fd8ff" stroke-width="3" stroke-linecap="round"/>
+                <path d="M6 60 C6 34 58 26 78 46 C84 52 90 42 96 30 C98 50 94 62 88 66 C94 72 98 80 96 90 C88 86 82 82 78 78 C58 94 6 90 6 60 Z" fill="#3a78c8" stroke="#10305a" stroke-width="3"/>
+                <path d="M10 66 C30 82 60 82 76 72 C60 90 20 88 10 66 Z" fill="#cfe8ff"/><ellipse cx="30" cy="54" rx="6" ry="7" fill="#fff"/><circle cx="31" cy="55" r="3.5" fill="#e00"/>
+                <path d="M20 44 L38 52" stroke="#10305a" stroke-width="4" stroke-linecap="round"/>
+                <path d="M8 66 Q28 76 50 70 L46 76 L42 71 L36 77 L32 72 L26 77 L22 72 L16 76 Z" fill="#fff" stroke="#200" stroke-width="1.5"/></svg>`;
+            const agent = h => `<svg viewBox="0 0 100 100"><path d="M10 98 C10 76 26 70 50 70 C74 70 90 76 90 98 Z" fill="#14204a" stroke="#000" stroke-width="2"/><path d="M44 72 L50 98 L56 72 Z" fill="#c22"/>
+                <circle cx="50" cy="52" r="28" fill="#e8c39e" stroke="#3a2210" stroke-width="3"/>
+                <path d="M18 38 C20 8 80 8 82 38 Z" fill="#14204a" stroke="#000" stroke-width="2"/><rect x="14" y="36" width="72" height="7" rx="3" fill="#0a1230"/>
+                <circle cx="50" cy="24" r="8" fill="#ffd24d" stroke="#7a4a00" stroke-width="2"/><text x="50" y="28" text-anchor="middle" font-size="9" font-weight="900" fill="#14204a" font-family="Orbitron,sans-serif">$</text>
+                <circle cx="38" cy="54" r="9" fill="#fff" stroke="#000" stroke-width="3"/><circle cx="62" cy="54" r="9" fill="#fff" stroke="#000" stroke-width="3"/>
+                <circle cx="38" cy="55" r="4" fill="#e00"/><circle cx="62" cy="55" r="4" fill="#e00"/><path d="M26 44 L46 50 M74 44 L54 50" stroke="#000" stroke-width="4" stroke-linecap="round"/>
+                <path d="M36 76 Q50 66 64 76" fill="none" stroke="#300" stroke-width="3"/></svg>`;
             const BOSS_SVG = `<svg viewBox="0 0 120 120"><defs><radialGradient id="bg" cx="50%" cy="40%"><stop offset="0" stop-color="#7a2a2a"/><stop offset="1" stop-color="#230808"/></radialGradient></defs>
                 <g fill="url(#bg)" stroke="#ff1744" stroke-width="3"><circle cx="22" cy="26" r="16"/><circle cx="98" cy="26" r="16"/>
                 <path d="M60 10 L70 22 L84 14 L86 30 L106 34 L98 52 L112 66 L96 76 C100 100 80 114 60 114 C40 114 20 100 24 76 L8 66 L22 52 L14 34 L34 30 L36 14 L50 22 Z"/></g>
@@ -1739,7 +1770,7 @@
                 <ellipse cx="60" cy="74" rx="9" ry="6" fill="#111"/>
                 <path d="M40 88 Q60 108 80 88 L76 104 L70 92 L64 108 L60 94 L56 108 L50 92 L44 104 Z" fill="#fff" stroke="#200" stroke-width="2"/>
                 <path d="M48 32 L44 48 M56 30 L52 46 M64 30 L68 46" stroke="#ff1744" stroke-width="3" stroke-linecap="round"/></svg>`;
-            const FUDS = [['RUG PULL', 0], ['FUD', 280], ['SCAM', 100], ['HACK', 200], ['DUMP', 330], ['SEC', 40], ['BEAR', 20]];
+            const FUDS = [['RUG PULL', rug, 0], ['FUD', ghost, 0], ['SCAM', robber, 0], ['HACK', hacker, 0], ['DUMP', whale, 0], ['SEC', agent, 0], ['BEAR', bear, 20], ['BULL TRAP', bull, 30]];
             let g = null, raf = 0;
             const best = () => +(localStorage.getItem('nazarBest') || 0);
             function hud() { scoreEl.textContent = `SCORE ${g.score}  •  LIVES ${'♥'.repeat(g.lives)}  •  BEST ${Math.max(best(), g.score)}`; }
@@ -1861,7 +1892,7 @@
                     el.className = 'g-obj g-rock';
                     el.style.width = el.style.height = r * 2.6 + 'px';
                     const f = FUDS[Math.floor(Math.random() * FUDS.length)];
-                    el.innerHTML = monster(f[1]) + `<span class="g-tag">📉 ${f[0]}</span>`;
+                    el.innerHTML = f[1](f[2]) + `<span class="g-tag">📉 ${f[0]}</span>`;
                     burst.appendChild(el);
                     g.rocks.push({ el, x: rnd(r, W - r), y: -r * 2, vx: rnd(-40, 40), vy: rnd(90, 170) + Math.min(130, g.score * 0.6), r });
                     g.tRock = Math.max(1.1, 2.0 - g.score / 400);
