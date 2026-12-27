@@ -1790,7 +1790,7 @@
                 el.innerHTML = GIANT_SVG;
                 burst.appendChild(el);
                 g = { el, size, x: innerWidth / 2, vx: 0, last: performance.now(), score: 0, lives: 3, inv: 0,
-                      rocks: [], bolts: [], tRock: 0.6, tFire: 0, boss: null, kills: 0, nextBoss: 100, ebolts: [] };
+                      rocks: [], bolts: [], tRock: 0.6, tFire: 0, boss: null, kills: 0, nextBoss: 300, ebolts: [] };
                 pHud.classList.add('on'); scoreEl.classList.add('on');
                 pBtn.textContent = '■ QUIT GAME';
                 hud();
@@ -1839,7 +1839,7 @@
                 g.inv = Math.max(0, g.inv - dt);
                 g.el.classList.toggle('hit', g.inv > 0);
 
-                if (!g.boss && g.kills >= g.nextBoss) {
+                if (!g.boss && g.score >= g.nextBoss) {
                     const el = document.createElement('div');
                     el.className = 'g-boss';
                     el.innerHTML = BOSS_SVG + '<span class="g-tag">📉 BEAR MARKET</span>';
@@ -1887,7 +1887,7 @@
                     }
                     if (B.hp <= 0) {
                         boom(B.x, B.y, 90); B.el.remove(); g.boss = null; bossBar.style.display = 'none';
-                        g.score += 100; g.nextBoss = g.kills + 100; g.tRock = 1; hud();
+                        g.score += 100; g.nextBoss = g.score + 300; g.tRock = 1; hud();
                     }
                 }
                 for (let i = g.ebolts.length - 1; i >= 0; i--) {
