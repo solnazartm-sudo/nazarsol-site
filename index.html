@@ -767,7 +767,7 @@
     <div class="rockets burst" id="rockets-burst" aria-hidden="true"></div>
     <button class="pilot-btn" id="pilot-btn" type="button">🎮 PLAY THE GAME</button>
     <div class="pilot-hud" id="pilot-hud">
-        <div class="pilot-hint">The ship moves left / right: drag it • ← →, A D • auto-fire • defeat the boss at 100 pts</div>
+        <div class="pilot-hint">The ship moves left / right: drag it • ← →, A D • auto-fire • boss at 50 pts</div>
     </div>
     <div class="game-score" id="game-score"></div>
     <div class="g-bossbar" id="boss-bar"><i></i></div>
@@ -1722,7 +1722,7 @@
                 el.innerHTML = GIANT_SVG;
                 burst.appendChild(el);
                 g = { el, size, x: innerWidth / 2, vx: 0, last: performance.now(), score: 0, lives: 3, inv: 0,
-                      rocks: [], bolts: [], tRock: 1.5, tFire: 0, boss: null, nextBoss: 100, ebolts: [] };
+                      rocks: [], bolts: [], tRock: 1.5, tFire: 0, boss: null, nextBoss: 50, ebolts: [] };
                 pHud.classList.add('on'); scoreEl.classList.add('on');
                 pBtn.textContent = '■ QUIT GAME';
                 hud();
@@ -1873,11 +1873,6 @@
                 keys[keyMap[e.key]] = 1; e.preventDefault();
             });
             addEventListener('keyup', e => { if (keyMap[e.key]) keys[keyMap[e.key]] = 0; });
-            [['pad-l', 'l'], ['pad-r', 'r']].forEach(([id, k]) => {
-                const b = document.getElementById(id);
-                b.addEventListener('pointerdown', e => { e.preventDefault(); keys[k] = 1; });
-                ['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => b.addEventListener(ev, () => { keys[k] = 0; }));
-            });
             // Drag the ship directly: it follows the pointer's horizontal position
             const drag = { on: false, x: 0 };
             addEventListener('pointerdown', e => {
