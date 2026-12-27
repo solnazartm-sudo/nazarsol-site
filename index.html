@@ -91,13 +91,8 @@
         .pilot-hud { position: fixed; right: 18px; bottom: 18px; z-index: 70; display: none; flex-direction: column; align-items: center; gap: 8px; }
         .pilot-hud.on { display: flex; }
         .pilot-hint { font-family: 'Rajdhani', sans-serif; font-weight: 700; font-size: 0.95rem; color: #cfe6f7; text-shadow: 0 2px 8px #000; }
-        .joy { position: relative; width: 132px; height: 132px; border-radius: 50%; touch-action: none; user-select: none; -webkit-user-select: none;
-            border: 1px solid rgba(0,240,255,0.6); background: radial-gradient(circle, rgba(0,240,255,0.14), rgba(2,12,28,0.72) 70%);
-            box-shadow: 0 0 18px rgba(0,240,255,0.3), inset 0 0 20px rgba(0,240,255,0.12); }
-        .joy-knob { position: absolute; left: 50%; top: 50%; width: 52px; height: 52px; margin: -26px 0 0 -26px; border-radius: 50%;
-            background: radial-gradient(circle at 35% 30%, #e8fdff, #27d3ee 55%, #05577a); box-shadow: 0 0 16px rgba(0,240,255,0.8); pointer-events: none; }
         .rocket.idle .g-flame { opacity: 0.3; }
-        html.playing, html.playing body { overflow: hidden; height: 100%; }
+        html.playing, html.playing body { overflow: hidden; height: 100%; touch-action: none; }
         html.playing .hero-viewport, html.playing .section-container, html.playing .site-footer, html.playing #rockets-bg { visibility: hidden; }
         .g-bolt { position: absolute; left: 0; top: 0; width: 5px; height: 20px; border-radius: 3px; pointer-events: none; will-change: transform;
             background: linear-gradient(180deg, #fff, #00f0ff); box-shadow: 0 0 10px #00f0ff, 0 0 18px rgba(0,240,255,0.6); }
@@ -120,7 +115,6 @@
         .game-over p { font-size: 1rem; color: #cfe6f7; }
         .g-flame { transition: opacity 0.3s; }
         @media (max-width: 768px) {
-            .joy { width: 112px; height: 112px; }
             .pilot-btn { font-size: 0.62rem; padding: 9px 11px; left: 10px; bottom: 10px; }
             .pilot-hud { right: 10px; bottom: 10px; }
             .pilot-hint { display: none; }
@@ -767,8 +761,7 @@
     <div class="rockets burst" id="rockets-burst" aria-hidden="true"></div>
     <button class="pilot-btn" id="pilot-btn" type="button">🎮 PLAY THE GAME</button>
     <div class="pilot-hud" id="pilot-hud">
-        <div class="pilot-hint">Slide left / right • joystick, ← →, A D • auto-fire at asteroids</div>
-        <div class="joy" id="joy"><div class="joy-knob" id="joy-knob"></div></div>
+        <div class="pilot-hint">Drag the ship left / right • ← →, A D • auto-fire at asteroids</div>
     </div>
     <div class="game-score" id="game-score"></div>
     <div class="game-over" id="game-over">
@@ -1735,7 +1728,7 @@
                 g.el.remove(); g.rocks.forEach(o => o.el.remove()); g.bolts.forEach(o => o.el.remove());
                 g = null; gameOn = false;
                 document.documentElement.classList.remove('playing');
-                keys.l = keys.r = keys.fire = 0;
+                keys.l = keys.r = keys.fire = 0; drag.on = false;
                 pHud.classList.remove('on'); scoreEl.classList.remove('on');
                 pBtn.textContent = '🎮 PLAY THE GAME';
                 if (showOver) {
@@ -1759,10 +1752,11 @@
                 g.last = now;
                 const W = innerWidth, y = shipY(), S = g.size;
                 let input = keys.r - keys.l;
-                if (joy.mag > 0.15) input = joy.x;
-                const targetV = input * 420;
-                g.vx += (targetV - g.vx) * Math.min(1, dt * 9);
-                g.x = Math.min(W - S * 0.4, Math.max(S * 0.4, g.x + g.vx * dt));
+                const prevX = g.x;
+                if (drag.on) g.x += (drag.x - g.x) * Math.min(1, dt * 18);
+                else g.x += input * 420 * dt;
+                g.x = Math.min(W - S * 0.4, Math.max(S * 0.4, g.x));
+                g.vx = (g.x - prevX) / Math.max(dt, 0.001);
                 g.el.style.transform = `translate(${g.x - S / 2}px,${y - S / 2}px) rotate(-90deg)`;
                 g.el.classList.toggle('idle', Math.abs(g.vx) < 8);
                 g.inv = Math.max(0, g.inv - dt);
@@ -1823,21 +1817,14 @@
                 keys[keyMap[e.key]] = 1; e.preventDefault();
             });
             addEventListener('keyup', e => { if (keyMap[e.key]) keys[keyMap[e.key]] = 0; });
-            // Analog joystick
-            const joyEl = document.getElementById('joy'), knob = document.getElementById('joy-knob');
-            const joy = { x: 0, y: 0, mag: 0 };
-            function joyMove(e) {
-                const r = joyEl.getBoundingClientRect(), R = r.width / 2;
-                let x = e.clientX - (r.left + R), y = e.clientY - (r.top + R);
-                const d = Math.hypot(x, y);
-                if (d > R) { x = x / d * R; y = y / d * R; }
-                joy.x = x / R; joy.y = y / R; joy.mag = Math.min(1, d / R);
-                knob.style.transform = `translate(${x}px,${y}px)`;
-            }
-            function joyEnd() { joy.x = joy.y = joy.mag = 0; knob.style.transform = ''; }
-            joyEl.addEventListener('pointerdown', e => { e.preventDefault(); joyEl.setPointerCapture(e.pointerId); joyMove(e); });
-            joyEl.addEventListener('pointermove', e => { if (joyEl.hasPointerCapture(e.pointerId)) joyMove(e); });
-            ['pointerup', 'pointercancel'].forEach(ev => joyEl.addEventListener(ev, joyEnd));
+            // Drag the ship directly: it follows the pointer's horizontal position
+            const drag = { on: false, x: 0 };
+            addEventListener('pointerdown', e => {
+                if (!g || e.target.closest('button, a')) return;
+                drag.on = true; drag.x = e.clientX;
+            });
+            addEventListener('pointermove', e => { if (drag.on) drag.x = e.clientX; });
+            ['pointerup', 'pointercancel'].forEach(ev => addEventListener(ev, () => { drag.on = false; }));
         })();
     </script>
 </body>
