@@ -90,10 +90,12 @@
         .pilot-btn:hover { transform: translateY(-2px); box-shadow: 0 0 32px rgba(0,240,255,0.9); }
         .pilot-hud { position: fixed; right: 18px; bottom: 18px; z-index: 70; display: none; flex-direction: column; align-items: center; gap: 8px; }
         .pilot-hud.on { display: flex; }
-        .pilot-pad { display: flex; gap: 12px; }
-        .pad-btn { width: 72px; height: 72px; border-radius: 50%; border: 2px solid #00f0ff; background: rgba(0,20,40,0.6); color: #00f0ff;
-            font-size: 1.8rem; box-shadow: 0 0 18px rgba(0,240,255,0.5); touch-action: none; user-select: none; -webkit-user-select: none; }
-        .pad-btn:active { background: rgba(0,240,255,0.35); }
+        .g-boss { position: absolute; left: 0; top: 0; font-size: 90px; line-height: 1; pointer-events: none; will-change: transform; filter: drop-shadow(0 0 16px #ff3b3b); }
+        .g-bossbar { position: fixed; top: 118px; left: 50%; transform: translateX(-50%); width: min(300px, 70vw); height: 10px; z-index: 70; display: none;
+            border: 1px solid #ff6b6b; border-radius: 6px; background: rgba(0,0,0,0.5); overflow: hidden; }
+        .g-bossbar i { display: block; height: 100%; background: linear-gradient(90deg, #ff3b3b, #ffb199); }
+        .g-ebolt { position: absolute; left: 0; top: 0; width: 8px; height: 18px; border-radius: 4px; pointer-events: none; will-change: transform;
+            background: linear-gradient(180deg, #fff, #ff3b3b); box-shadow: 0 0 10px #ff3b3b; }
         .pilot-hint { font-family: 'Rajdhani', sans-serif; font-weight: 700; font-size: 0.95rem; color: #cfe6f7; text-shadow: 0 2px 8px #000; }
         .rocket.idle .g-flame { opacity: 0.3; }
         html.playing, html.playing body { overflow: hidden; height: 100%; touch-action: none; }
@@ -765,13 +767,10 @@
     <div class="rockets burst" id="rockets-burst" aria-hidden="true"></div>
     <button class="pilot-btn" id="pilot-btn" type="button">🎮 PLAY THE GAME</button>
     <div class="pilot-hud" id="pilot-hud">
-        <div class="pilot-pad">
-            <button class="pad-btn" id="pad-l" type="button" aria-label="Left">◀</button>
-            <button class="pad-btn" id="pad-r" type="button" aria-label="Right">▶</button>
-        </div>
-        <div class="pilot-hint">Use ◀ ▶ buttons or drag • ← →, A D • auto-fire at asteroids</div>
+        <div class="pilot-hint">The ship moves left / right: drag it • ← →, A D • auto-fire • defeat the boss at 100 pts</div>
     </div>
     <div class="game-score" id="game-score"></div>
+    <div class="g-bossbar" id="boss-bar"><i></i></div>
     <div class="game-over" id="game-over">
         <h3>GAME OVER</h3>
         <p id="game-over-text"></p>
@@ -1702,6 +1701,7 @@
             const pHud = document.getElementById('pilot-hud');
             const scoreEl = document.getElementById('game-score');
             const overEl = document.getElementById('game-over');
+            const bossBar = document.getElementById('boss-bar');
             const keys = { l: 0, r: 0, fire: 0 };
             const keyMap = { ArrowLeft: 'l', a: 'l', A: 'l', ArrowRight: 'r', d: 'r', D: 'r', ' ': 'fire' };
             let g = null, raf = 0;
@@ -1722,7 +1722,7 @@
                 el.innerHTML = GIANT_SVG;
                 burst.appendChild(el);
                 g = { el, size, x: innerWidth / 2, vx: 0, last: performance.now(), score: 0, lives: 3, inv: 0,
-                      rocks: [], bolts: [], tRock: 0.5, tFire: 0 };
+                      rocks: [], bolts: [], tRock: 1.5, tFire: 0, boss: null, nextBoss: 100, ebolts: [] };
                 pHud.classList.add('on'); scoreEl.classList.add('on');
                 pBtn.textContent = '■ QUIT GAME';
                 hud();
@@ -1733,6 +1733,7 @@
                 cancelAnimationFrame(raf);
                 if (g.score > best()) localStorage.setItem('nazarBest', g.score);
                 const finalScore = g.score, bestScore = best();
+                bossBar.style.display = 'none'; if (g.boss) g.boss.el.remove(); g.ebolts.forEach(o => o.el.remove());
                 g.el.remove(); g.rocks.forEach(o => o.el.remove()); g.bolts.forEach(o => o.el.remove());
                 g = null; gameOn = false;
                 document.documentElement.classList.remove('playing');
@@ -1770,20 +1771,67 @@
                 g.inv = Math.max(0, g.inv - dt);
                 g.el.classList.toggle('hit', g.inv > 0);
 
+                if (!g.boss && g.score >= g.nextBoss) {
+                    const el = document.createElement('div');
+                    el.className = 'g-boss';
+                    el.textContent = '👾';
+                    burst.appendChild(el);
+                    g.boss = { el, x: W / 2, y: 130, dir: 1, hp: 25, max: 25, tShot: 1.2 };
+                    bossBar.style.display = 'block'; bossBar.firstChild.style.width = '100%';
+                    g.rocks.forEach(o => { o.el.remove(); }); g.rocks = [];
+                }
+                if (g.boss) {
+                    const B = g.boss;
+                    B.x += B.dir * 130 * dt;
+                    if (B.x > W - 50) B.dir = -1;
+                    if (B.x < 50) B.dir = 1;
+                    B.el.style.transform = `translate(${B.x - 45}px,${B.y - 45}px)`;
+                    B.tShot -= dt;
+                    if (B.tShot <= 0) {
+                        const el = document.createElement('div');
+                        el.className = 'g-ebolt';
+                        burst.appendChild(el);
+                        g.ebolts.push({ el, x: B.x, y: B.y + 40 });
+                        B.tShot = 0.9;
+                    }
+                    for (let j = g.bolts.length - 1; j >= 0; j--) {
+                        const b = g.bolts[j];
+                        if (Math.abs(b.x - B.x) < 45 && Math.abs(b.y - B.y) < 45) {
+                            b.el.remove(); g.bolts.splice(j, 1); B.hp--;
+                            bossBar.firstChild.style.width = Math.max(0, B.hp / B.max * 100) + '%';
+                        }
+                    }
+                    if (B.hp <= 0) {
+                        boom(B.x, B.y, 90); B.el.remove(); g.boss = null; bossBar.style.display = 'none';
+                        g.score += 100; g.nextBoss = g.score + 150; g.tRock = 2; hud();
+                    }
+                }
+                for (let i = g.ebolts.length - 1; i >= 0; i--) {
+                    const e = g.ebolts[i];
+                    e.y += 380 * dt;
+                    e.el.style.transform = `translate(${e.x - 4}px,${e.y}px)`;
+                    let gone = e.y > innerHeight + 20;
+                    if (!gone && g.inv <= 0 && Math.abs(e.x - g.x) < S * 0.3 && Math.abs(e.y - (y - S * 0.2)) < S * 0.45) {
+                        g.lives--; g.inv = 1.5; hud(); boom(e.x, e.y, 30); gone = true;
+                        if (g.lives <= 0) { e.el.remove(); endGame(true); return; }
+                    }
+                    if (gone) { e.el.remove(); g.ebolts.splice(i, 1); }
+                }
+
                 g.tRock -= dt;
-                if (g.tRock <= 0) {
+                if (!g.boss && g.tRock <= 0) {
                     const r = rnd(18, 34);
                     const el = document.createElement('div');
                     el.className = 'g-obj g-rock';
                     el.style.width = el.style.height = r * 2 + 'px';
                     burst.appendChild(el);
                     g.rocks.push({ el, x: rnd(r, W - r), y: -r * 2, vx: rnd(-40, 40), vy: rnd(90, 170) + Math.min(130, g.score * 0.6), r });
-                    g.tRock = Math.max(0.5, 1.15 - g.score / 500);
+                    g.tRock = Math.max(1.1, 2.0 - g.score / 400);
                 }
 
                 // Auto-fire when an asteroid is in the ship's lane; Space fires manually
                 g.tFire -= dt;
-                const lane = g.rocks.some(o => o.y < y && Math.abs(o.x - g.x) < o.r + 16);
+                const lane = g.boss ? Math.abs(g.boss.x - g.x) < 50 : g.rocks.some(o => o.y < y && Math.abs(o.x - g.x) < o.r + 16);
                 if ((lane || keys.fire) && g.tFire <= 0) {
                     const el = document.createElement('div');
                     el.className = 'g-bolt';
