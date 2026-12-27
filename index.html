@@ -91,15 +91,11 @@
         .pilot-hud { position: fixed; right: 18px; bottom: 18px; z-index: 70; display: none; flex-direction: column; align-items: center; gap: 8px; }
         .pilot-hud.on { display: flex; }
         .pilot-hint { font-family: 'Rajdhani', sans-serif; font-weight: 700; font-size: 0.95rem; color: #cfe6f7; text-shadow: 0 2px 8px #000; }
-        .dpad { display: grid; grid-template-columns: repeat(3, 54px); grid-template-rows: repeat(3, 54px); gap: 6px; touch-action: none; }
-        .dpad button {
-            border-radius: 12px; border: 1px solid rgba(0,240,255,0.6); background: rgba(2,12,28,0.72);
-            color: #7df9ff; font-size: 1.2rem; cursor: pointer; box-shadow: 0 0 14px rgba(0,240,255,0.3);
-            touch-action: none; user-select: none; -webkit-user-select: none;
-        }
-        .dpad button:active { background: rgba(0,240,255,0.3); }
-        .dpad .u { grid-column: 2; grid-row: 1; } .dpad .l { grid-column: 1; grid-row: 2; }
-        .dpad .r { grid-column: 3; grid-row: 2; } .dpad .d { grid-column: 2; grid-row: 3; }
+        .joy { position: relative; width: 132px; height: 132px; border-radius: 50%; touch-action: none; user-select: none; -webkit-user-select: none;
+            border: 1px solid rgba(0,240,255,0.6); background: radial-gradient(circle, rgba(0,240,255,0.14), rgba(2,12,28,0.72) 70%);
+            box-shadow: 0 0 18px rgba(0,240,255,0.3), inset 0 0 20px rgba(0,240,255,0.12); }
+        .joy-knob { position: absolute; left: 50%; top: 50%; width: 52px; height: 52px; margin: -26px 0 0 -26px; border-radius: 50%;
+            background: radial-gradient(circle at 35% 30%, #e8fdff, #27d3ee 55%, #05577a); box-shadow: 0 0 16px rgba(0,240,255,0.8); pointer-events: none; }
         .rocket.idle .g-flame { opacity: 0.3; }
         .g-obj { position: absolute; left: 0; top: 0; border-radius: 50%; pointer-events: none; will-change: transform; }
         .g-coin { display: flex; align-items: center; justify-content: center; font: 900 15px 'Orbitron', sans-serif; color: #5a3a00;
@@ -118,7 +114,7 @@
         .game-over p { font-size: 1rem; color: #cfe6f7; }
         .g-flame { transition: opacity 0.3s; }
         @media (max-width: 768px) {
-            .dpad { grid-template-columns: repeat(3, 46px); grid-template-rows: repeat(3, 46px); }
+            .joy { width: 112px; height: 112px; }
             .pilot-btn { font-size: 0.62rem; padding: 9px 11px; left: 10px; bottom: 10px; }
             .pilot-hud { right: 10px; bottom: 10px; }
             .pilot-hint { display: none; }
@@ -765,13 +761,8 @@
     <div class="rockets burst" id="rockets-burst" aria-hidden="true"></div>
     <button class="pilot-btn" id="pilot-btn" type="button">🎮 PLAY THE GAME</button>
     <div class="pilot-hud" id="pilot-hud">
-        <div class="pilot-hint">Collect $ coins, dodge asteroids • Arrows / WASD</div>
-        <div class="dpad">
-            <button class="u" data-dir="u" aria-label="Up">▲</button>
-            <button class="l" data-dir="l" aria-label="Left">◀</button>
-            <button class="r" data-dir="r" aria-label="Right">▶</button>
-            <button class="d" data-dir="d" aria-label="Down">▼</button>
-        </div>
+        <div class="pilot-hint">Collect $ coins, dodge asteroids • Joystick / Arrows / WASD</div>
+        <div class="joy" id="joy"><div class="joy-knob" id="joy-knob"></div></div>
     </div>
     <div class="game-score" id="game-score"></div>
     <div class="game-over" id="game-over">
@@ -1713,7 +1704,7 @@
                 overEl.classList.remove('on');
                 bg.querySelectorAll('.giant').forEach(e => e.remove());
                 gameOn = true;
-                const size = Math.min(190, innerWidth * 0.3);
+                const size = Math.min(115, innerWidth * 0.22);
                 const el = document.createElement('div');
                 el.className = 'rocket giant idle';
                 el.style.fontSize = size + 'px';
@@ -1763,15 +1754,17 @@
                 if (!g) return;
                 const dt = Math.min((now - g.last) / 1000, 0.05);
                 g.last = now;
-                const dx = keys.r - keys.l, dy = keys.d - keys.u;
+                let dx = keys.r - keys.l, dy = keys.d - keys.u, mag = 1;
+                if (joy.mag > 0.15) { dx = joy.x; dy = joy.y; mag = joy.mag; }
                 const moving = dx !== 0 || dy !== 0;
                 if (moving) {
                     let diff = Math.atan2(dy, dx) - g.ang;
                     diff = Math.atan2(Math.sin(diff), Math.cos(diff));
-                    g.ang += diff * Math.min(1, dt * 8);
-                    g.v = Math.min(420, g.v + 900 * dt);
+                    g.ang += diff * Math.min(1, dt * 7);
+                    const target = 240 * mag;
+                    g.v = g.v < target ? Math.min(target, g.v + 500 * dt) : Math.max(target, g.v - 500 * dt);
                 } else {
-                    g.v = Math.max(0, g.v - 700 * dt);
+                    g.v = Math.max(0, g.v - 500 * dt);
                 }
                 g.x = Math.min(innerWidth - 20, Math.max(20, g.x + Math.cos(g.ang) * g.v * dt));
                 g.y = Math.min(innerHeight - 20, Math.max(20, g.y + Math.sin(g.ang) * g.v * dt));
@@ -1809,11 +1802,21 @@
                 keys[keyMap[e.key]] = 1; e.preventDefault();
             });
             addEventListener('keyup', e => { if (keyMap[e.key]) keys[keyMap[e.key]] = 0; });
-            pHud.querySelectorAll('.dpad button').forEach(b => {
-                const k = b.dataset.dir;
-                b.addEventListener('pointerdown', e => { e.preventDefault(); keys[k] = 1; });
-                ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => b.addEventListener(ev, () => { keys[k] = 0; }));
-            });
+            // Analog joystick
+            const joyEl = document.getElementById('joy'), knob = document.getElementById('joy-knob');
+            const joy = { x: 0, y: 0, mag: 0 };
+            function joyMove(e) {
+                const r = joyEl.getBoundingClientRect(), R = r.width / 2;
+                let x = e.clientX - (r.left + R), y = e.clientY - (r.top + R);
+                const d = Math.hypot(x, y);
+                if (d > R) { x = x / d * R; y = y / d * R; }
+                joy.x = x / R; joy.y = y / R; joy.mag = Math.min(1, d / R);
+                knob.style.transform = `translate(${x}px,${y}px)`;
+            }
+            function joyEnd() { joy.x = joy.y = joy.mag = 0; knob.style.transform = ''; }
+            joyEl.addEventListener('pointerdown', e => { e.preventDefault(); joyEl.setPointerCapture(e.pointerId); joyMove(e); });
+            joyEl.addEventListener('pointermove', e => { if (joyEl.hasPointerCapture(e.pointerId)) joyMove(e); });
+            ['pointerup', 'pointercancel'].forEach(ev => joyEl.addEventListener(ev, joyEnd));
         })();
     </script>
 </body>
