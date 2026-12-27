@@ -774,7 +774,7 @@
     <div class="rockets burst" id="rockets-burst" aria-hidden="true"></div>
     <button class="pilot-btn" id="pilot-btn" type="button">🎮 PLAY THE GAME</button>
     <div class="pilot-hud" id="pilot-hud">
-        <div class="pilot-hint">The ship moves left / right: drag it • ← →, A D • auto-fire • shoot the FUD • boss at 50 pts</div>
+        <div class="pilot-hint">The ship moves left / right: drag it • ← →, A D • auto-fire • shoot the FUD • HARD MODE • boss at 40 pts</div>
     </div>
     <div class="game-score" id="game-score"></div>
     <div class="g-bossbar" id="boss-bar"><i></i></div>
@@ -1789,7 +1789,7 @@
                 el.innerHTML = GIANT_SVG;
                 burst.appendChild(el);
                 g = { el, size, x: innerWidth / 2, vx: 0, last: performance.now(), score: 0, lives: 3, inv: 0,
-                      rocks: [], bolts: [], tRock: 1.5, tFire: 0, boss: null, nextBoss: 50, ebolts: [] };
+                      rocks: [], bolts: [], tRock: 0.6, tFire: 0, boss: null, nextBoss: 40, ebolts: [] };
                 pHud.classList.add('on'); scoreEl.classList.add('on');
                 pBtn.textContent = '■ QUIT GAME';
                 hud();
@@ -1843,13 +1843,13 @@
                     el.className = 'g-boss';
                     el.innerHTML = BOSS_SVG + '<span class="g-tag">📉 BEAR MARKET</span>';
                     burst.appendChild(el);
-                    g.boss = { el, x: W / 2, y: 130, dir: 1, hp: 25, max: 25, tShot: 1.2 };
+                    g.boss = { el, x: W / 2, y: 130, dir: 1, hp: 40, max: 40, tShot: 0.8 };
                     bossBar.style.display = 'block'; bossBar.firstChild.style.width = '100%';
                     g.rocks.forEach(o => { o.el.remove(); }); g.rocks = [];
                 }
                 if (g.boss) {
                     const B = g.boss;
-                    B.x += B.dir * 130 * dt;
+                    B.x += B.dir * 190 * dt;
                     if (B.x > W - 50) B.dir = -1;
                     if (B.x < 50) B.dir = 1;
                     B.el.style.transform = `translate(${B.x - 55}px,${B.y - 55}px)`;
@@ -1859,7 +1859,7 @@
                         el.className = 'g-ebolt';
                         burst.appendChild(el);
                         g.ebolts.push({ el, x: B.x, y: B.y + 40 });
-                        B.tShot = 0.9;
+                        B.tShot = 0.55;
                     }
                     for (let j = g.bolts.length - 1; j >= 0; j--) {
                         const b = g.bolts[j];
@@ -1870,12 +1870,12 @@
                     }
                     if (B.hp <= 0) {
                         boom(B.x, B.y, 90); B.el.remove(); g.boss = null; bossBar.style.display = 'none';
-                        g.score += 100; g.nextBoss = g.score + 150; g.tRock = 2; hud();
+                        g.score += 100; g.nextBoss = g.score + 100; g.tRock = 1; hud();
                     }
                 }
                 for (let i = g.ebolts.length - 1; i >= 0; i--) {
                     const e = g.ebolts[i];
-                    e.y += 380 * dt;
+                    e.y += 470 * dt;
                     e.el.style.transform = `translate(${e.x - 4}px,${e.y}px)`;
                     let gone = e.y > innerHeight + 20;
                     if (!gone && g.inv <= 0 && Math.abs(e.x - g.x) < S * 0.3 && Math.abs(e.y - (y - S * 0.2)) < S * 0.45) {
@@ -1894,8 +1894,8 @@
                     const f = FUDS[Math.floor(Math.random() * FUDS.length)];
                     el.innerHTML = f[1](f[2]) + `<span class="g-tag">📉 ${f[0]}</span>`;
                     burst.appendChild(el);
-                    g.rocks.push({ el, x: rnd(r, W - r), y: -r * 2, vx: rnd(-40, 40), vy: rnd(90, 170) + Math.min(130, g.score * 0.6), r });
-                    g.tRock = Math.max(1.1, 2.0 - g.score / 400);
+                    g.rocks.push({ el, x: rnd(r, W - r), y: -r * 2, vx: rnd(-40, 40), vy: rnd(160, 250) + Math.min(200, g.score * 0.8), r });
+                    g.tRock = Math.max(0.45, 0.85 - g.score / 600);
                 }
 
                 // Auto-fire when an asteroid is in the ship's lane; Space fires manually
