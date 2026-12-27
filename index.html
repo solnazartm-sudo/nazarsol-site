@@ -101,6 +101,21 @@
         .dpad .u { grid-column: 2; grid-row: 1; } .dpad .l { grid-column: 1; grid-row: 2; }
         .dpad .r { grid-column: 3; grid-row: 2; } .dpad .d { grid-column: 2; grid-row: 3; }
         .rocket.idle .g-flame { opacity: 0.3; }
+        .g-obj { position: absolute; left: 0; top: 0; border-radius: 50%; pointer-events: none; will-change: transform; }
+        .g-coin { display: flex; align-items: center; justify-content: center; font: 900 15px 'Orbitron', sans-serif; color: #5a3a00;
+            background: radial-gradient(circle at 35% 30%, #fff5cf, #e5b85c 60%, #9a6a1c); box-shadow: 0 0 16px rgba(229,184,92,0.9); }
+        .g-rock { background: radial-gradient(circle at 35% 30%, #8a96a6, #4a5565 60%, #1d2430); box-shadow: inset -6px -6px 12px rgba(0,0,0,0.5), 0 0 10px rgba(255,80,40,0.35); }
+        .rocket.hit { animation: hitBlink 0.18s linear infinite; }
+        @keyframes hitBlink { 50% { filter: brightness(2.5) drop-shadow(0 0 20px #ff3b3b); } }
+        .game-score { position: fixed; top: 78px; left: 50%; transform: translateX(-50%); z-index: 70; display: none;
+            font-family: 'Orbitron', sans-serif; font-weight: 800; font-size: 0.95rem; letter-spacing: 1.5px; color: #ffe299;
+            text-shadow: 0 0 14px rgba(229,184,92,0.7), 0 2px 8px #000; white-space: nowrap; pointer-events: none; }
+        .game-score.on { display: block; }
+        .game-over { position: fixed; inset: 0; z-index: 80; display: none; align-items: center; justify-content: center; flex-direction: column; gap: 14px;
+            background: rgba(2,6,15,0.72); text-align: center; font-family: 'Orbitron', sans-serif; }
+        .game-over.on { display: flex; }
+        .game-over h3 { font-size: clamp(1.6rem, 5vw, 2.6rem); color: #ffe299; text-shadow: 0 0 24px rgba(229,184,92,0.6); }
+        .game-over p { font-size: 1rem; color: #cfe6f7; }
         .g-flame { transition: opacity 0.3s; }
         @media (max-width: 768px) {
             .dpad { grid-template-columns: repeat(3, 46px); grid-template-rows: repeat(3, 46px); }
@@ -748,15 +763,21 @@
     <canvas id="galaxy-canvas"></canvas>
     <div class="rockets" id="rockets-bg" aria-hidden="true"></div>
     <div class="rockets burst" id="rockets-burst" aria-hidden="true"></div>
-    <button class="pilot-btn" id="pilot-btn" type="button">🚀 PILOT THE ROCKET</button>
+    <button class="pilot-btn" id="pilot-btn" type="button">🎮 PLAY THE GAME</button>
     <div class="pilot-hud" id="pilot-hud">
-        <div class="pilot-hint">Arrow keys / WASD or buttons</div>
+        <div class="pilot-hint">Collect $ coins, dodge asteroids • Arrows / WASD</div>
         <div class="dpad">
             <button class="u" data-dir="u" aria-label="Up">▲</button>
             <button class="l" data-dir="l" aria-label="Left">◀</button>
             <button class="r" data-dir="r" aria-label="Right">▶</button>
             <button class="d" data-dir="d" aria-label="Down">▼</button>
         </div>
+    </div>
+    <div class="game-score" id="game-score"></div>
+    <div class="game-over" id="game-over">
+        <h3>GAME OVER</h3>
+        <p id="game-over-text"></p>
+        <button class="pilot-btn" id="game-again" type="button" style="position:static">🚀 PLAY AGAIN</button>
     </div>
     <div class="bg-vignette"></div>
 
@@ -1611,6 +1632,7 @@
 <rect x="98" y="46" width="62" height="1.6" fill="#e5b85c"/><rect x="98" y="90" width="62" height="1.6" fill="#e5b85c"/>
 <circle cx="266" cy="60" r="13" fill="#1a2430"/><circle cx="266" cy="60" r="11.5" fill="#e5b85c"/><circle cx="266" cy="60" r="9.5" fill="#f4f9ff"/><circle cx="266" cy="60" r="7.6" fill="#1d4ed8"/><circle cx="266" cy="60" r="5.3" fill="#0b2a8a"/><circle cx="266" cy="60" r="3.3" fill="#02060f"/><circle cx="264.6" cy="58.6" r="1.2" fill="#fff" opacity="0.9"/><circle cx="266" cy="60" r="12.4" fill="none" stroke="#00f0ff" stroke-width="0.8" opacity="0.8"/>
 </svg>`;
+            let gameOn = false;
             const colors = ['#7df9ff', '#e5b85c', '#a855f7', '#14f195', '#ffffff'];
             const rnd = (a, b) => a + Math.random() * (b - a);
             // Wrapper's +x axis is the travel direction; the icon is pre-rotated to point along it
@@ -1618,6 +1640,7 @@
                 const el = document.createElement('div');
                 el.className = 'rocket';
                 if (giant) {
+                    if (gameOn) return;
                     el.classList.add('giant');
                     el.innerHTML = GIANT_SVG;
                 } else {
@@ -1676,13 +1699,20 @@
                     boom(r.left + r.width / 2, r.top + r.height / 2);
                 });
             });
-            // User-piloted giant rocket
+            // Game: steer the giant rocket, collect coins, dodge asteroids
             const pBtn = document.getElementById('pilot-btn');
             const pHud = document.getElementById('pilot-hud');
+            const scoreEl = document.getElementById('game-score');
+            const overEl = document.getElementById('game-over');
             const keys = { u: 0, d: 0, l: 0, r: 0 };
-            let pilot = null, raf = 0;
             const keyMap = { ArrowUp: 'u', w: 'u', W: 'u', ArrowDown: 'd', s: 'd', S: 'd', ArrowLeft: 'l', a: 'l', A: 'l', ArrowRight: 'r', d: 'r', D: 'r' };
-            function startPilot() {
+            let g = null, raf = 0;
+            const best = () => +(localStorage.getItem('nazarBest') || 0);
+            function hud() { scoreEl.textContent = `SCORE ${g.score}  •  LIVES ${'♥'.repeat(g.lives)}  •  BEST ${Math.max(best(), g.score)}`; }
+            function startGame() {
+                overEl.classList.remove('on');
+                bg.querySelectorAll('.giant').forEach(e => e.remove());
+                gameOn = true;
                 const size = Math.min(190, innerWidth * 0.3);
                 const el = document.createElement('div');
                 el.className = 'rocket giant idle';
@@ -1690,43 +1720,92 @@
                 el.style.opacity = 1;
                 el.innerHTML = GIANT_SVG;
                 burst.appendChild(el);
-                pilot = { el, size, x: innerWidth / 2, y: innerHeight / 2, ang: 0, v: 0, last: performance.now() };
-                pHud.classList.add('on');
-                pBtn.textContent = '🛬 LAND THE ROCKET';
+                g = { el, size, x: innerWidth * 0.3, y: innerHeight / 2, ang: 0, v: 0, last: performance.now(),
+                      score: 0, lives: 3, inv: 0, objs: [], tCoin: 0, tRock: 0 };
+                pHud.classList.add('on'); scoreEl.classList.add('on');
+                pBtn.textContent = '■ QUIT GAME';
+                hud();
+                cancelAnimationFrame(raf);
                 raf = requestAnimationFrame(tick);
             }
-            function stopPilot() {
+            function endGame(showOver) {
                 cancelAnimationFrame(raf);
-                pilot.el.remove(); pilot = null;
+                if (g.score > best()) localStorage.setItem('nazarBest', g.score);
+                const finalScore = g.score, bestScore = best();
+                g.el.remove(); g.objs.forEach(o => o.el.remove());
+                g = null; gameOn = false;
                 Object.keys(keys).forEach(k => keys[k] = 0);
-                pHud.classList.remove('on');
-                pBtn.textContent = '🚀 PILOT THE ROCKET';
+                pHud.classList.remove('on'); scoreEl.classList.remove('on');
+                pBtn.textContent = '🎮 PLAY THE GAME';
+                if (showOver) {
+                    document.getElementById('game-over-text').textContent = `Score: ${finalScore}  •  Best: ${bestScore}`;
+                    overEl.classList.add('on');
+                }
+                setTimeout(() => ambient(true), 3000);
+            }
+            function spawn(type) {
+                const w = innerWidth, h = innerHeight;
+                const side = Math.floor(Math.random() * 4);
+                let x, y;
+                if (side === 0) { x = -60; y = rnd(0, h); } else if (side === 1) { x = w + 60; y = rnd(0, h); }
+                else if (side === 2) { x = rnd(0, w); y = -60; } else { x = rnd(0, w); y = h + 60; }
+                const ang = Math.atan2(rnd(h * 0.2, h * 0.8) - y, rnd(w * 0.2, w * 0.8) - x);
+                const sp = type === 'coin' ? rnd(70, 130) : rnd(110, 230) + Math.min(120, g.score);
+                const r = type === 'coin' ? 17 : rnd(18, 32);
+                const el = document.createElement('div');
+                el.className = 'g-obj ' + (type === 'coin' ? 'g-coin' : 'g-rock');
+                el.style.width = el.style.height = r * 2 + 'px';
+                if (type === 'coin') el.textContent = '$';
+                burst.appendChild(el);
+                g.objs.push({ el, type, x, y, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp, r });
             }
             function tick(now) {
-                if (!pilot) return;
-                const dt = Math.min((now - pilot.last) / 1000, 0.05);
-                pilot.last = now;
+                if (!g) return;
+                const dt = Math.min((now - g.last) / 1000, 0.05);
+                g.last = now;
                 const dx = keys.r - keys.l, dy = keys.d - keys.u;
                 const moving = dx !== 0 || dy !== 0;
                 if (moving) {
-                    const target = Math.atan2(dy, dx);
-                    let diff = target - pilot.ang;
+                    let diff = Math.atan2(dy, dx) - g.ang;
                     diff = Math.atan2(Math.sin(diff), Math.cos(diff));
-                    pilot.ang += diff * Math.min(1, dt * 8);
-                    pilot.v = Math.min(420, pilot.v + 900 * dt);
+                    g.ang += diff * Math.min(1, dt * 8);
+                    g.v = Math.min(420, g.v + 900 * dt);
                 } else {
-                    pilot.v = Math.max(0, pilot.v - 700 * dt);
+                    g.v = Math.max(0, g.v - 700 * dt);
                 }
-                pilot.x = Math.min(innerWidth - 20, Math.max(20, pilot.x + Math.cos(pilot.ang) * pilot.v * dt));
-                pilot.y = Math.min(innerHeight - 20, Math.max(20, pilot.y + Math.sin(pilot.ang) * pilot.v * dt));
-                const flip = Math.cos(pilot.ang) < 0 ? ' scaleY(-1)' : '';
-                pilot.el.style.transform = `translate(${pilot.x - pilot.size / 2}px,${pilot.y - pilot.size / 2}px) rotate(${pilot.ang}rad)${flip}`;
-                pilot.el.classList.toggle('idle', !moving && pilot.v < 5);
+                g.x = Math.min(innerWidth - 20, Math.max(20, g.x + Math.cos(g.ang) * g.v * dt));
+                g.y = Math.min(innerHeight - 20, Math.max(20, g.y + Math.sin(g.ang) * g.v * dt));
+                const flip = Math.cos(g.ang) < 0 ? ' scaleY(-1)' : '';
+                g.el.style.transform = `translate(${g.x - g.size / 2}px,${g.y - g.size / 2}px) rotate(${g.ang}rad)${flip}`;
+                g.el.classList.toggle('idle', !moving && g.v < 5);
+                g.inv = Math.max(0, g.inv - dt);
+                g.el.classList.toggle('hit', g.inv > 0);
+
+                g.tCoin -= dt; g.tRock -= dt;
+                if (g.tCoin <= 0) { spawn('coin'); g.tCoin = 1.1; }
+                if (g.tRock <= 0) { spawn('rock'); g.tRock = Math.max(0.45, 1.2 - g.score / 400); }
+
+                // Hit circles along the rocket's body: tail, center, nose
+                const c = Math.cos(g.ang), sn = Math.sin(g.ang), S = g.size;
+                const pts = [[-0.3, 0.14], [0.05, 0.16], [0.45, 0.14]].map(([o, r]) => [g.x + c * o * S, g.y + sn * o * S, r * S]);
+                for (let i = g.objs.length - 1; i >= 0; i--) {
+                    const o = g.objs[i];
+                    o.x += o.vx * dt; o.y += o.vy * dt;
+                    o.el.style.transform = `translate(${o.x - o.r}px,${o.y - o.r}px)`;
+                    const out = o.x < -120 || o.x > innerWidth + 120 || o.y < -120 || o.y > innerHeight + 120;
+                    let hit = false;
+                    for (const [px, py, pr] of pts) if (Math.hypot(px - o.x, py - o.y) < pr + o.r) { hit = true; break; }
+                    if (hit && o.type === 'coin') { g.score += 10; hud(); }
+                    else if (hit && g.inv <= 0) { g.lives--; g.inv = 1.5; hud(); if (g.lives <= 0) { endGame(true); return; } }
+                    else hit = false;
+                    if (hit || out) { o.el.remove(); g.objs.splice(i, 1); }
+                }
                 raf = requestAnimationFrame(tick);
             }
-            pBtn.addEventListener('click', () => (pilot ? stopPilot() : startPilot()));
+            pBtn.addEventListener('click', () => (g ? endGame(false) : startGame()));
+            document.getElementById('game-again').addEventListener('click', startGame);
             addEventListener('keydown', e => {
-                if (!pilot || !keyMap[e.key]) return;
+                if (!g || !keyMap[e.key]) return;
                 keys[keyMap[e.key]] = 1; e.preventDefault();
             });
             addEventListener('keyup', e => { if (keyMap[e.key]) keys[keyMap[e.key]] = 0; });
