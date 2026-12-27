@@ -1711,20 +1711,34 @@
             const bossBar = document.getElementById('boss-bar');
             const keys = { l: 0, r: 0, fire: 0 };
             const keyMap = { ArrowLeft: 'l', a: 'l', A: 'l', ArrowRight: 'r', d: 'r', D: 'r', ' ': 'fire' };
-            const monster = h => `<svg viewBox="0 0 100 100"><g fill="hsl(${h},70%,45%)" stroke="hsl(${h},80%,25%)" stroke-width="3">
-                <path d="M30 22 L22 4 L42 16 Z M70 22 L78 4 L58 16 Z"/>
-                <path d="M50 14 C80 14 94 40 90 62 C88 80 72 90 66 84 L58 92 L50 84 L42 92 L34 84 C28 90 12 80 10 62 C6 40 20 14 50 14 Z"/></g>
-                <ellipse cx="34" cy="46" rx="11" ry="13" fill="#fff"/><ellipse cx="66" cy="46" rx="11" ry="13" fill="#fff"/>
-                <circle cx="36" cy="49" r="6" fill="#d00"/><circle cx="64" cy="49" r="6" fill="#d00"/>
-                <circle cx="37" cy="50" r="2.5" fill="#000"/><circle cx="63" cy="50" r="2.5" fill="#000"/>
-                <path d="M28 66 Q50 82 72 66 L66 70 L62 64 L56 72 L50 64 L44 72 L38 64 L34 70 Z" fill="#fff" stroke="#200" stroke-width="2"/></svg>`;
-            const BOSS_SVG = `<svg viewBox="0 0 120 120"><defs><radialGradient id="bg" cx="50%" cy="40%"><stop offset="0" stop-color="#b04bff"/><stop offset="1" stop-color="#3a0a6e"/></radialGradient></defs>
-                <path d="M26 34 C10 22 4 6 8 0 C22 6 34 14 42 24 Z M94 34 C110 22 116 6 112 0 C98 6 86 14 78 24 Z" fill="#ffd978" stroke="#7a4a00" stroke-width="2"/>
-                <path d="M14 70 L2 60 L16 56 L8 44 L24 48 L22 34 L40 42 L60 22 L80 42 L98 34 L96 48 L112 44 L104 56 L118 60 L106 70 C108 96 88 114 60 112 C32 114 12 96 14 70 Z" fill="url(#bg)" stroke="#ff3b8a" stroke-width="3"/>
-                <path d="M34 54 L52 62 L34 68 Z M86 54 L68 62 L86 68 Z" fill="#ff1744"/>
-                <circle cx="60" cy="52" r="13" fill="#fff"/><circle cx="60" cy="53" r="8" fill="#ff1744"/><ellipse cx="60" cy="53" rx="2.5" ry="7" fill="#000"/>
-                <circle cx="38" cy="64" r="6" fill="#ffe14d"/><circle cx="82" cy="64" r="6" fill="#ffe14d"/>
-                <path d="M30 82 Q60 104 90 82 L84 94 L76 84 L68 98 L60 86 L52 98 L44 84 L36 94 Z" fill="#fff" stroke="#200" stroke-width="2"/></svg>`;
+            const eyes = `<ellipse cx="36" cy="48" rx="8" ry="9" fill="#fff"/><ellipse cx="64" cy="48" rx="8" ry="9" fill="#fff"/>
+                <circle cx="37" cy="50" r="5" fill="#e00"/><circle cx="63" cy="50" r="5" fill="#e00"/>
+                <circle cx="37.5" cy="50.5" r="2" fill="#000"/><circle cx="62.5" cy="50.5" r="2" fill="#000"/>
+                <path d="M24 38 L44 46 M76 38 L56 46" stroke="#1a0a05" stroke-width="5" stroke-linecap="round"/>`;
+            const bear = h => `<svg viewBox="0 0 100 100"><g fill="hsl(${h},45%,32%)" stroke="#1a0a05" stroke-width="3">
+                <circle cx="20" cy="24" r="12"/><circle cx="80" cy="24" r="12"/><circle cx="50" cy="54" r="38"/></g>
+                <circle cx="20" cy="24" r="5" fill="#d98"/><circle cx="80" cy="24" r="5" fill="#d98"/>
+                <ellipse cx="50" cy="70" rx="19" ry="14" fill="#d9b48a" stroke="#1a0a05" stroke-width="2"/>${eyes}
+                <ellipse cx="50" cy="62" rx="7" ry="5" fill="#111"/>
+                <path d="M38 74 Q50 84 62 74 L58 82 L54 75 L50 84 L46 75 L42 82 Z" fill="#fff" stroke="#200" stroke-width="1.5"/></svg>`;
+            const bull = h => `<svg viewBox="0 0 100 100"><g fill="#f4e6c0" stroke="#5a4310" stroke-width="3">
+                <path d="M26 34 C4 34 0 12 10 4 C12 20 24 24 38 26 Z"/><path d="M74 34 C96 34 100 12 90 4 C88 20 76 24 62 26 Z"/></g>
+                <g fill="hsl(${h},45%,32%)" stroke="#1a0a05" stroke-width="3"><ellipse cx="14" cy="44" rx="11" ry="7" transform="rotate(-20 14 44)"/><ellipse cx="86" cy="44" rx="11" ry="7" transform="rotate(20 86 44)"/>
+                <path d="M24 30 Q50 18 76 30 Q84 60 66 88 L34 88 Q16 60 24 30 Z"/></g>
+                <ellipse cx="50" cy="76" rx="22" ry="14" fill="#e8a8a0" stroke="#1a0a05" stroke-width="2"/>
+                <ellipse cx="41" cy="74" rx="4" ry="5" fill="#511"/><ellipse cx="59" cy="74" rx="4" ry="5" fill="#511"/>
+                <circle cx="50" cy="88" r="7" fill="none" stroke="#ffd24d" stroke-width="3"/>${eyes}</svg>`;
+            const monster = h => (Math.random() < 0.5 ? bear : bull)(h);
+            const BOSS_SVG = `<svg viewBox="0 0 120 120"><defs><radialGradient id="bg" cx="50%" cy="40%"><stop offset="0" stop-color="#7a2a2a"/><stop offset="1" stop-color="#230808"/></radialGradient></defs>
+                <g fill="url(#bg)" stroke="#ff1744" stroke-width="3"><circle cx="22" cy="26" r="16"/><circle cx="98" cy="26" r="16"/>
+                <path d="M60 10 L70 22 L84 14 L86 30 L106 34 L98 52 L112 66 L96 76 C100 100 80 114 60 114 C40 114 20 100 24 76 L8 66 L22 52 L14 34 L34 30 L36 14 L50 22 Z"/></g>
+                <circle cx="22" cy="26" r="7" fill="#ff8a8a"/><circle cx="98" cy="26" r="7" fill="#ff8a8a"/>
+                <ellipse cx="60" cy="88" rx="26" ry="19" fill="#c89a78" stroke="#200" stroke-width="2"/>
+                <path d="M30 46 L52 58 L30 62 Z M90 46 L68 58 L90 62 Z" fill="#ff1744"/><circle cx="40" cy="55" r="5" fill="#ffe14d"/><circle cx="80" cy="55" r="5" fill="#ffe14d"/>
+                <path d="M30 40 L52 54 M90 40 L68 54" stroke="#000" stroke-width="6" stroke-linecap="round"/>
+                <ellipse cx="60" cy="74" rx="9" ry="6" fill="#111"/>
+                <path d="M40 88 Q60 108 80 88 L76 104 L70 92 L64 108 L60 94 L56 108 L50 92 L44 104 Z" fill="#fff" stroke="#200" stroke-width="2"/>
+                <path d="M48 32 L44 48 M56 30 L52 46 M64 30 L68 46" stroke="#ff1744" stroke-width="3" stroke-linecap="round"/></svg>`;
             const FUDS = [['RUG PULL', 0], ['FUD', 280], ['SCAM', 100], ['HACK', 200], ['DUMP', 330], ['SEC', 40], ['BEAR', 20]];
             let g = null, raf = 0;
             const best = () => +(localStorage.getItem('nazarBest') || 0);
