@@ -90,6 +90,10 @@
         .pilot-btn:hover { transform: translateY(-2px); box-shadow: 0 0 32px rgba(0,240,255,0.9); }
         .pilot-hud { position: fixed; right: 18px; bottom: 18px; z-index: 70; display: none; flex-direction: column; align-items: center; gap: 8px; }
         .pilot-hud.on { display: flex; }
+        .pilot-pad { display: flex; gap: 12px; }
+        .pad-btn { width: 72px; height: 72px; border-radius: 50%; border: 2px solid #00f0ff; background: rgba(0,20,40,0.6); color: #00f0ff;
+            font-size: 1.8rem; box-shadow: 0 0 18px rgba(0,240,255,0.5); touch-action: none; user-select: none; -webkit-user-select: none; }
+        .pad-btn:active { background: rgba(0,240,255,0.35); }
         .pilot-hint { font-family: 'Rajdhani', sans-serif; font-weight: 700; font-size: 0.95rem; color: #cfe6f7; text-shadow: 0 2px 8px #000; }
         .rocket.idle .g-flame { opacity: 0.3; }
         html.playing, html.playing body { overflow: hidden; height: 100%; touch-action: none; }
@@ -761,7 +765,11 @@
     <div class="rockets burst" id="rockets-burst" aria-hidden="true"></div>
     <button class="pilot-btn" id="pilot-btn" type="button">🎮 PLAY THE GAME</button>
     <div class="pilot-hud" id="pilot-hud">
-        <div class="pilot-hint">Drag the ship left / right • ← →, A D • auto-fire at asteroids</div>
+        <div class="pilot-pad">
+            <button class="pad-btn" id="pad-l" type="button" aria-label="Left">◀</button>
+            <button class="pad-btn" id="pad-r" type="button" aria-label="Right">▶</button>
+        </div>
+        <div class="pilot-hint">Use ◀ ▶ buttons or drag • ← →, A D • auto-fire at asteroids</div>
     </div>
     <div class="game-score" id="game-score"></div>
     <div class="game-over" id="game-over">
@@ -1817,6 +1825,11 @@
                 keys[keyMap[e.key]] = 1; e.preventDefault();
             });
             addEventListener('keyup', e => { if (keyMap[e.key]) keys[keyMap[e.key]] = 0; });
+            [['pad-l', 'l'], ['pad-r', 'r']].forEach(([id, k]) => {
+                const b = document.getElementById(id);
+                b.addEventListener('pointerdown', e => { e.preventDefault(); keys[k] = 1; });
+                ['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => b.addEventListener(ev, () => { keys[k] = 0; }));
+            });
             // Drag the ship directly: it follows the pointer's horizontal position
             const drag = { on: false, x: 0 };
             addEventListener('pointerdown', e => {
