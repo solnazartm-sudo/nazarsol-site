@@ -1789,7 +1789,7 @@
                 el.innerHTML = GIANT_SVG;
                 burst.appendChild(el);
                 g = { el, size, x: innerWidth / 2, vx: 0, last: performance.now(), score: 0, lives: 3, inv: 0,
-                      rocks: [], bolts: [], tRock: 0.6, tFire: 0, boss: null, nextBoss: 40, ebolts: [] };
+                      rocks: [], bolts: [], tRock: 0.6, tFire: 0, boss: null, nextBoss: 200, ebolts: [] };
                 pHud.classList.add('on'); scoreEl.classList.add('on');
                 pBtn.textContent = '■ QUIT GAME';
                 hud();
@@ -1870,7 +1870,7 @@
                     }
                     if (B.hp <= 0) {
                         boom(B.x, B.y, 90); B.el.remove(); g.boss = null; bossBar.style.display = 'none';
-                        g.score += 100; g.nextBoss = g.score + 100; g.tRock = 1; hud();
+                        g.score += 100; g.nextBoss = g.score + 250; g.tRock = 1; hud();
                     }
                 }
                 for (let i = g.ebolts.length - 1; i >= 0; i--) {
@@ -1933,6 +1933,12 @@
                         const b = g.bolts[j];
                         if (Math.hypot(b.x - o.x, b.y + 10 - o.y) < o.r + 8) {
                             b.el.remove(); g.bolts.splice(j, 1);
+                            o.hp = (o.hp ?? 2) - 1;
+                            if (o.hp > 0) {
+                                boom(o.x, o.y, o.r * 0.7);
+                                o.el.animate([{ filter: 'brightness(3)' }, { filter: 'none' }], { duration: 180 });
+                                continue;
+                            }
                             g.score += o.gen ? 5 : 10; hud(); boom(o.x, o.y, o.r * 1.4); dead = true;
                             if (!o.gen) {
                                 // Split into two smaller enemies that fly apart
