@@ -1789,7 +1789,7 @@
                 el.innerHTML = GIANT_SVG;
                 burst.appendChild(el);
                 g = { el, size, x: innerWidth / 2, vx: 0, last: performance.now(), score: 0, lives: 3, inv: 0,
-                      rocks: [], bolts: [], tRock: 0.6, tFire: 0, boss: null, nextBoss: 40, ebolts: [] };
+                      rocks: [], bolts: [], tRock: 0.6, tFire: 0, boss: null, nextBoss: 200, ebolts: [] };
                 pHud.classList.add('on'); scoreEl.classList.add('on');
                 pBtn.textContent = '■ QUIT GAME';
                 hud();
@@ -1870,7 +1870,7 @@
                     }
                     if (B.hp <= 0) {
                         boom(B.x, B.y, 90); B.el.remove(); g.boss = null; bossBar.style.display = 'none';
-                        g.score += 100; g.nextBoss = g.score + 100; g.tRock = 1; hud();
+                        g.score += 100; g.nextBoss = g.score + 250; g.tRock = 1; hud();
                     }
                 }
                 for (let i = g.ebolts.length - 1; i >= 0; i--) {
