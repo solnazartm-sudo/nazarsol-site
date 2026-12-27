@@ -1911,7 +1911,7 @@
                     const f = FUDS[Math.floor(Math.random() * FUDS.length)];
                     el.innerHTML = f[1](f[2]) + `<span class="g-tag">📉 ${f[0]}</span>`;
                     burst.appendChild(el);
-                    g.rocks.push({ el, x: rnd(r, W - r), y: -r * 2, vx: rnd(-40, 40), vy: rnd(160, 250) + Math.min(200, g.score * 0.8), r, gen: 0, tShot: rnd(1.2, 3) });
+                    g.rocks.push({ el, x: rnd(r, W - r), y: -r * 2, vx: rnd(-40, 40), vy: (rnd(160, 250) + Math.min(200, g.score * 0.8)) * 0.85, r, gen: 0, tShot: rnd(1.2, 3) });
                     g.tRock = Math.max(0.45, 0.85 - g.score / 600);
                 }
 
@@ -1923,7 +1923,7 @@
                     el.className = 'g-bolt';
                     burst.appendChild(el);
                     g.bolts.push({ el, x: g.x, y: y - S * 0.7 });
-                    g.tFire = 0.26;
+                    g.tFire = 0.17;
                 }
                 for (let i = g.bolts.length - 1; i >= 0; i--) {
                     const b = g.bolts[i];
