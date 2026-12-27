@@ -61,6 +61,19 @@
                 transparent 130deg, rgba(245, 158, 11, 0.14) 220deg, transparent 275deg);
             filter: blur(50px); transform: rotate(-14deg);
         }
+        .rockets { position: fixed; inset: 0; z-index: -3; pointer-events: none; overflow: hidden; }
+        .rocket {
+            position: absolute; left: var(--x); bottom: -60px; font-size: var(--s);
+            opacity: 0; filter: drop-shadow(0 0 8px rgba(0,240,255,0.6));
+            animation: rocketFly var(--d) linear var(--delay) infinite;
+        }
+        @keyframes rocketFly {
+            0% { transform: translate(0, 0) rotate(0deg); opacity: 0; }
+            8% { opacity: 0.75; }
+            92% { opacity: 0.75; }
+            100% { transform: translate(var(--dx), -115vh) rotate(0deg); opacity: 0; }
+        }
+        @media (prefers-reduced-motion: reduce) { .rockets { display: none; } }
         #galaxy-canvas {
             position: fixed; inset: 0; width: 100%; height: 100%;
             z-index: -3; pointer-events: none;
@@ -699,6 +712,14 @@
     <div class="nebula-clouds"></div>
     <div class="cosmic-ribbon"></div>
     <canvas id="galaxy-canvas"></canvas>
+    <div class="rockets" aria-hidden="true">
+        <i class="fa-solid fa-rocket rocket" style="--x:8%;--s:16px;--d:19s;--delay:0s;--dx:12vw;color:#7df9ff"></i>
+        <i class="fa-solid fa-rocket rocket" style="--x:22%;--s:12px;--d:24s;--delay:5s;--dx:-8vw;color:#e5b85c"></i>
+        <i class="fa-solid fa-rocket rocket" style="--x:40%;--s:18px;--d:21s;--delay:9s;--dx:10vw;color:#a855f7"></i>
+        <i class="fa-solid fa-rocket rocket" style="--x:58%;--s:13px;--d:26s;--delay:2s;--dx:-12vw;color:#7df9ff"></i>
+        <i class="fa-solid fa-rocket rocket" style="--x:74%;--s:15px;--d:20s;--delay:12s;--dx:8vw;color:#e5b85c"></i>
+        <i class="fa-solid fa-rocket rocket" style="--x:90%;--s:11px;--d:23s;--delay:7s;--dx:-10vw;color:#14f195"></i>
+    </div>
     <div class="bg-vignette"></div>
 
     <div class="hero-viewport">
