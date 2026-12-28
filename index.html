@@ -4,6 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="google" content="notranslate">
+    <meta name="description" content="NAZARSOL ($NAZAR): a community-driven cyberpunk Web3 shield against the evil eye and rug-pulls on Solana.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="NAZARSOL ($NAZAR) | Cyber Shield Protocol on Solana">
+    <meta property="og:description" content="Cyber shield against the evil eye and rug-pulls. Play the game, beat the bear market.">
+    <meta property="og:url" content="https://solnazartm-sudo.github.io/nazarsol-site/">
+    <meta property="og:image" content="https://solnazartm-sudo.github.io/nazarsol-site/assets/nazar-eye.svg">
+    <meta name="twitter:card" content="summary_large_image">
     <title>NAZARSOL ($NAZAR) | Cyber Shield Protocol on Solana</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -79,7 +86,7 @@
         .g-puff.p2 { animation-delay: 0.5s; } .g-puff.p3 { animation-delay: 1s; }
         @keyframes gPuff { 0% { transform: translateX(0) scale(0.4); opacity: 0.6; } 100% { transform: translateX(-90px) scale(2); opacity: 0; } }
         @keyframes flameFlicker { from { transform: scaleX(0.75) scaleY(0.85); } to { transform: scaleX(1.15) scaleY(1.1); } }
-        @media (prefers-reduced-motion: reduce) { .rockets { display: none; } }
+        @media (prefers-reduced-motion: reduce) { .rockets { display: none; } *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }
         .pilot-btn {
             position: fixed; left: 18px; bottom: 18px; z-index: 70; cursor: pointer;
             font-family: 'Orbitron', sans-serif; font-weight: 800; font-size: 0.72rem; letter-spacing: 1px;
@@ -128,6 +135,22 @@
         .game-over h3 { font-size: clamp(1.6rem, 5vw, 2.6rem); color: #ffe299; text-shadow: 0 0 24px rgba(229,184,92,0.6); }
         .game-over p { font-size: 1rem; color: #cfe6f7; }
         .g-flame { transition: opacity 0.3s; }
+        .lb-bar { position: fixed; top: 104px; left: 50%; transform: translateX(-50%); z-index: 70; display: none; gap: 14px; white-space: nowrap;
+            font: 700 0.72rem 'Orbitron', sans-serif; letter-spacing: 1px; color: #cfe6f7; text-shadow: 0 2px 8px #000; pointer-events: none; }
+        .lb-bar.on { display: flex; }
+        .lb-bar b { color: #ffe299; }
+        .lb-save { display: none; gap: 8px; align-items: center; }
+        .lb-save.on { display: flex; }
+        .lb-save input { font: 700 0.9rem 'Orbitron', sans-serif; padding: 9px 12px; border-radius: 10px; border: 1px solid #29d8ff; background: rgba(6,25,46,0.9); color: #fff; width: 150px; text-transform: uppercase; }
+        .lb-over { font: 700 0.9rem 'Orbitron', sans-serif; color: #cfe6f7; line-height: 1.8; }
+        .lb-over b { color: #ffe299; }
+        .g-pup { position: absolute; left: 0; top: 0; width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            font-size: 18px; background: rgba(6,25,46,0.85); border: 2px solid #ffe299; box-shadow: 0 0 14px rgba(255,226,153,0.7); pointer-events: none; will-change: transform; }
+        .rocket.shielded { filter: drop-shadow(0 0 16px #29d8ff) drop-shadow(0 0 6px #fff); }
+        .faq-list { max-width: 820px; margin: 0 auto; display: grid; gap: 12px; }
+        .faq-list details { background: rgba(6,25,46,0.6); border: 1px solid rgba(41,216,255,0.35); border-radius: 14px; padding: 14px 18px; }
+        .faq-list summary { cursor: pointer; font-family: 'Orbitron', sans-serif; font-weight: 700; color: #ffe299; }
+        .faq-list p { margin-top: 10px; color: #cfe6f7; line-height: 1.6; }
         @media (max-width: 768px) {
             .pilot-btn { font-size: 0.62rem; padding: 9px 11px; left: 10px; bottom: 10px; }
             .pilot-hud { right: 10px; bottom: 10px; }
@@ -775,13 +798,19 @@
     <div class="rockets burst" id="rockets-burst" aria-hidden="true"></div>
     <button class="pilot-btn" id="pilot-btn" type="button">🎮 PLAY THE GAME</button>
     <div class="pilot-hud" id="pilot-hud">
-        <div class="pilot-hint">The ship moves left / right: drag it • ← →, A D • auto-fire • shoot the FUD • HARD MODE • boss at 40 pts</div>
+        <div class="pilot-hint">The ship moves left / right: drag it • ← →, A D • auto-fire • shoot the FUD • HARD MODE • boss at 300 pts</div>
     </div>
     <div class="game-score" id="game-score"></div>
+    <div class="lb-bar" id="lb-bar" aria-label="Top 3 players"></div>
     <div class="g-bossbar" id="boss-bar"><i></i></div>
     <div class="game-over" id="game-over">
         <h3>GAME OVER</h3>
         <p id="game-over-text"></p>
+        <div class="lb-save" id="lb-save">
+            <input id="lb-name" maxlength="12" placeholder="YOUR NAME" autocomplete="off">
+            <button class="pilot-btn" id="lb-submit" type="button" style="position:static">SAVE SCORE</button>
+        </div>
+        <div class="lb-over" id="lb-over"></div>
         <button class="pilot-btn" id="game-again" type="button" style="position:static">🚀 PLAY AGAIN</button>
     </div>
     <div class="bg-vignette"></div>
@@ -1362,6 +1391,19 @@
         </div>
     </section>
 
+    <section class="section-container reveal" id="faq">
+        <div class="section-header">
+            <span class="section-tag">QUESTIONS</span>
+            <h2 class="section-title">FREQUENTLY <span>ASKED</span></h2>
+        </div>
+        <div class="faq-list">
+            <details><summary>What is $NAZAR?</summary><p>A community-driven cyberpunk Web3 project on Solana, built around the nazar talisman that protects against the evil eye.</p></details>
+            <details><summary>How do I buy $NAZAR?</summary><p>Create a Solana wallet, fund it with SOL, then swap SOL for $NAZAR. See the "How to Buy" section above for step-by-step instructions.</p></details>
+            <details><summary>Is liquidity locked?</summary><p>Yes. Liquidity is locked and contract authorities are permanently revoked, with zero hidden taxes.</p></details>
+            <details><summary>How does the game work?</summary><p>Press PLAY THE GAME, drag the ship or use the arrow keys / A D, and shoot the FUD. Every enemy takes two hits. Catch power-ups and defeat the Bear Market boss at 300 points. Save your score to reach the top 3.</p></details>
+        </div>
+    </section>
+
     <footer class="site-footer">
         <div class="social-pill" style="margin-bottom:10px; justify-content:center;">
             <a href="https://x.com/NAZARSOLni" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-x-twitter"></i> X: @NAZARSOLni</a>
@@ -1725,11 +1767,61 @@
                 <path d="M48 32 L44 48 M56 30 L52 46 M64 30 L68 46" stroke="#ff1744" stroke-width="3" stroke-linecap="round"/></svg>`;
             const FUDS = [['RUG PULL', rug, 0], ['FUD', ghost, 0], ['SCAM', robber, 0], ['HACK', hacker, 0], ['DUMP', whale, 0], ['SEC', agent, 0], ['BEAR', bear, 20], ['BULL TRAP', bull, 30]];
             let g = null, raf = 0;
+            // Shared leaderboard: paste your Firebase Realtime Database URL here (https://<project>-default-rtdb.firebaseio.com). Empty = local-only.
+            const FIREBASE_DB_URL = '';
+            const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+            const lbBar = document.getElementById('lb-bar'), lbOver = document.getElementById('lb-over');
+            const lbSave = document.getElementById('lb-save'), lbName = document.getElementById('lb-name'), lbSubmit = document.getElementById('lb-submit');
+            let top3 = [];
+            async function loadTop() {
+                try {
+                    if (FIREBASE_DB_URL) {
+                        const r = await fetch(`${FIREBASE_DB_URL}/scores.json?orderBy="score"&limitToLast=3`);
+                        top3 = Object.values(await r.json() || {});
+                    } else top3 = JSON.parse(localStorage.getItem('nazarTop') || '[]');
+                } catch (e) { top3 = JSON.parse(localStorage.getItem('nazarTop') || '[]'); }
+                top3 = top3.filter(t => t && typeof t.score === 'number').sort((a, b) => b.score - a.score).slice(0, 3);
+                renderTop();
+            }
+            function renderTop() {
+                const medals = ['🥇', '🥈', '🥉'];
+                lbBar.innerHTML = top3.length ? top3.map((t, i) => `${medals[i]} ${esc(t.name)} <b>${t.score}</b>`).join('') : '🏆 TOP 3: be the first!';
+                lbOver.innerHTML = top3.map((t, i) => `${medals[i]} ${esc(t.name)} <b>${t.score}</b>`).join('<br>');
+            }
+            async function submitScore(score) {
+                const name = (lbName.value.trim().toUpperCase().replace(/[^A-Z0-9_ ]/g, '') || 'ANON').slice(0, 12);
+                localStorage.setItem('nazarName', name);
+                const entry = { name, score };
+                if (FIREBASE_DB_URL) {
+                    try { await fetch(`${FIREBASE_DB_URL}/scores.json`, { method: 'POST', body: JSON.stringify(entry) }); } catch (e) {}
+                } else {
+                    const l = JSON.parse(localStorage.getItem('nazarTop') || '[]'); l.push(entry);
+                    localStorage.setItem('nazarTop', JSON.stringify(l.sort((a, b) => b.score - a.score).slice(0, 3)));
+                }
+                await loadTop();
+            }
+            let pendingScore = 0;
+            lbSubmit.addEventListener('click', async () => { lbSubmit.disabled = true; await submitScore(pendingScore); lbSave.classList.remove('on'); lbSubmit.disabled = false; });
+            loadTop();
+            // Sound effects (WebAudio, created on first play)
+            let actx = null;
+            function sfx(f, d, type = 'square', v = 0.05) {
+                if (!actx) return;
+                const o = actx.createOscillator(), a = actx.createGain();
+                o.type = type; o.frequency.setValueAtTime(f, actx.currentTime);
+                o.frequency.exponentialRampToValueAtTime(Math.max(40, f * 0.4), actx.currentTime + d);
+                a.gain.setValueAtTime(v, actx.currentTime); a.gain.exponentialRampToValueAtTime(0.001, actx.currentTime + d);
+                o.connect(a); a.connect(actx.destination); o.start(); o.stop(actx.currentTime + d);
+            }
+            const hurt = () => { sfx(120, 0.3, 'sawtooth', 0.08); if (navigator.vibrate) navigator.vibrate(120); };
+            const PUPS = [['⚡', 'dbl'], ['🛡', 'shield'], ['❤', 'life']];
             const best = () => +(localStorage.getItem('nazarBest') || 0);
             function hud() { scoreEl.textContent = `SCORE ${g.score}  •  LIVES ${'♥'.repeat(g.lives)}  •  BEST ${Math.max(best(), g.score)}`; }
             const shipY = () => innerHeight - (innerWidth <= 768 ? 170 : 110);
             function startGame() {
                 overEl.classList.remove('on');
+                try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { actx = null; }
+                loadTop();
                 bg.querySelectorAll('.giant').forEach(e => e.remove());
                 gameOn = true;
                 document.documentElement.classList.add('playing');
@@ -1742,8 +1834,8 @@
                 el.innerHTML = GIANT_SVG;
                 burst.appendChild(el);
                 g = { el, size, x: innerWidth / 2, vx: 0, last: performance.now(), score: 0, lives: 3, inv: 0,
-                      rocks: [], bolts: [], tRock: 0.6, tFire: 0, boss: null, kills: 0, nextBoss: 300, ebolts: [] };
-                pHud.classList.add('on'); scoreEl.classList.add('on');
+                      rocks: [], bolts: [], tRock: 0.6, tFire: 0, boss: null, kills: 0, nextBoss: 300, ebolts: [], pups: [], dbl: 0, shield: 0 };
+                pHud.classList.add('on'); scoreEl.classList.add('on'); lbBar.classList.add('on');
                 pBtn.textContent = '■ QUIT GAME';
                 hud();
                 cancelAnimationFrame(raf);
@@ -1754,14 +1846,17 @@
                 if (g.score > best()) localStorage.setItem('nazarBest', g.score);
                 const finalScore = g.score, bestScore = best();
                 bossBar.style.display = 'none'; if (g.boss) g.boss.el.remove(); g.ebolts.forEach(o => o.el.remove());
-                g.el.remove(); g.rocks.forEach(o => o.el.remove()); g.bolts.forEach(o => o.el.remove());
+                g.pups.forEach(o => o.el.remove()); g.el.remove(); g.rocks.forEach(o => o.el.remove()); g.bolts.forEach(o => o.el.remove());
                 g = null; gameOn = false;
                 document.documentElement.classList.remove('playing');
                 keys.l = keys.r = keys.fire = 0; drag.on = false;
-                pHud.classList.remove('on'); scoreEl.classList.remove('on');
+                pHud.classList.remove('on'); scoreEl.classList.remove('on'); lbBar.classList.remove('on');
                 pBtn.textContent = '🎮 PLAY THE GAME';
                 if (showOver) {
                     document.getElementById('game-over-text').textContent = `Score: ${finalScore}  •  Best: ${bestScore}`;
+                    pendingScore = finalScore;
+                    lbName.value = localStorage.getItem('nazarName') || '';
+                    lbSave.classList.toggle('on', finalScore > 0);
                     overEl.classList.add('on');
                 }
                 setTimeout(() => ambient(true), 3000);
@@ -1789,7 +1884,24 @@
                 g.el.style.transform = `translate(${g.x - S / 2}px,${y - S / 2}px) rotate(-90deg)`;
                 g.el.classList.toggle('idle', Math.abs(g.vx) < 8);
                 g.inv = Math.max(0, g.inv - dt);
-                g.el.classList.toggle('hit', g.inv > 0);
+                g.dbl = Math.max(0, g.dbl - dt); g.shield = Math.max(0, g.shield - dt);
+                if (g.shield > 0) g.inv = Math.max(g.inv, 0.05);
+                g.el.classList.toggle('hit', g.inv > 0 && g.shield <= 0);
+                g.el.classList.toggle('shielded', g.shield > 0);
+                for (let i = g.pups.length - 1; i >= 0; i--) {
+                    const u = g.pups[i];
+                    u.y += 170 * dt;
+                    u.el.style.transform = `translate(${u.x - 17}px,${u.y - 17}px)`;
+                    let gone = u.y > innerHeight + 30;
+                    if (!gone && Math.abs(u.x - g.x) < S * 0.5 && Math.abs(u.y - y) < S * 0.5) {
+                        gone = true; sfx(900, 0.25, 'triangle', 0.07);
+                        if (u.k === 'dbl') g.dbl = 8;
+                        else if (u.k === 'shield') g.shield = 6;
+                        else g.lives = Math.min(5, g.lives + 1);
+                        hud();
+                    }
+                    if (gone) { u.el.remove(); g.pups.splice(i, 1); }
+                }
 
                 if (!g.boss && g.score >= g.nextBoss) {
                     const el = document.createElement('div');
@@ -1848,7 +1960,7 @@
                     e.el.style.transform = `translate(${e.x - 4}px,${e.y}px)`;
                     let gone = e.y > innerHeight + 20;
                     if (!gone && g.inv <= 0 && Math.abs(e.x - g.x) < S * 0.3 && Math.abs(e.y - (y - S * 0.2)) < S * 0.45) {
-                        g.lives--; g.inv = 1.5; hud(); boom(e.x, e.y, 30); gone = true;
+                        g.lives--; hurt(); g.inv = 1.5; hud(); boom(e.x, e.y, 30); gone = true;
                         if (g.lives <= 0) { e.el.remove(); endGame(true); return; }
                     }
                     if (gone) { e.el.remove(); g.ebolts.splice(i, 1); }
@@ -1874,7 +1986,13 @@
                     const el = document.createElement('div');
                     el.className = 'g-bolt';
                     burst.appendChild(el);
-                    g.bolts.push({ el, x: g.x, y: y - S * 0.7 });
+                    sfx(620, 0.08, 'square', 0.03);
+                    if (g.dbl > 0) {
+                        const el2 = document.createElement('div');
+                        el2.className = 'g-bolt';
+                        burst.appendChild(el2);
+                        g.bolts.push({ el, x: g.x - 12, y: y - S * 0.7 }, { el: el2, x: g.x + 12, y: y - S * 0.7 });
+                    } else g.bolts.push({ el, x: g.x, y: y - S * 0.7 });
                     g.tFire = 0.17;
                 }
                 for (let i = g.bolts.length - 1; i >= 0; i--) {
@@ -1909,6 +2027,13 @@
                                 continue;
                             }
                             g.kills++; g.score += o.gen ? 5 : 10; hud(); boom(o.x, o.y, o.r * 1.4); dead = true;
+                            sfx(220, 0.2, 'sawtooth', 0.05);
+                            if (Math.random() < 0.12) {
+                                const [ic, k] = PUPS[Math.floor(Math.random() * PUPS.length)], ue = document.createElement('div');
+                                ue.className = 'g-pup'; ue.textContent = ic;
+                                burst.appendChild(ue);
+                                g.pups.push({ el: ue, x: o.x, y: o.y, k });
+                            }
                             if (!o.gen) {
                                 // Split into two smaller enemies that fly apart
                                 for (const dir of [-1, 1]) {
@@ -1923,7 +2048,7 @@
                         }
                     }
                     if (!dead && g.inv <= 0 && pts.some(([px, py, pr]) => Math.hypot(px - o.x, py - o.y) < pr + o.r)) {
-                        g.lives--; g.inv = 1.5; hud(); boom(o.x, o.y, o.r * 1.4); dead = true;
+                        g.lives--; hurt(); g.inv = 1.5; hud(); boom(o.x, o.y, o.r * 1.4); dead = true;
                         if (g.lives <= 0) { o.el.remove(); endGame(true); return; }
                     }
                     if (dead) { o.el.remove(); g.rocks.splice(i, 1); }
